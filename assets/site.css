@@ -1,4 +1,4 @@
-/* Slenva V11 — Restrained Spacious Darkroom Shell */
+/* Slenva V12 — Calibrated Spacing & Restrained Darkroom Shell */
 
 :root {
   --bg: #070709;
@@ -93,7 +93,7 @@ button {
   padding: 0 28px;
 }
 
-/* Spacious First-Fold Breathing Room on Desktop (>= 900px) */
+/* Calibrated First-Fold Rhythm on Desktop (>= 900px) */
 @media (min-width: 900px) {
   .above-fold {
     min-height: 100vh;
@@ -104,10 +104,29 @@ button {
 
   .above-fold .hero {
     flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 32px 0 48px;
+    padding: 50px 0 36px;
+  }
+
+  .above-fold .hero-top {
+    margin-bottom: 60px;
+  }
+
+  .above-fold .stage-bar {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 980px) {
+  .above-fold .hero {
+    padding: 58px 0 44px;
+  }
+
+  .above-fold .hero-top {
+    margin-bottom: 66px;
+  }
+
+  .above-fold .stage-bar {
+    margin-top: 26px;
   }
 }
 

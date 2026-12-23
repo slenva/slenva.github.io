@@ -12,15 +12,17 @@
       saveWorkspace: '+ 存为工作区', saveWsTitle: '保存当前图钉为工作区',
       saveWsDefaultName: '核心联调现场', saveWsConfirm: '保存', saveWsCancel: '取消',
       wsRestore: '恢复', wsActiveLabel: '收起', wsMetaPins: '个图钉', wsMetaDocs: '篇文档', wsMetaNotes: '条便签', wsJustNow: '刚刚',
-      capRect: '矩形', capArrow: '箭头', capDone: '完成', capCancel: '取消', emptySearch: '未找到匹配的记录',
+      capRect: '矩形', capEllipse: '椭圆', capPen: '画笔', capArrow: '箭头', capText: '文字', capMosaic: '马赛克',
+      capUndo: '撤销', capRedo: '重做', capSave: '保存', capPin: '钉住', capOcr: '识文', capCancel: '取消', capDone: '完成',
+      emptySearch: '未找到匹配的记录',
       toastCopied: '已复制到剪贴板', toastPinned: '已置顶到桌面', toastDeleted: '已移除记录',
       toastImported: '支持拖入图片或 Markdown 文件', toastPasted: '已从剪贴板创建记录',
       toastDockedAll: '已收纳全部图钉', toastRestoredAll: '已恢复全部图钉', toastClosedAll: '已清空图钉会话',
       toastSavedWs: '已保存工作区：', toastRestoredWs: '已恢复工作区布局', toastClosedWs: '已收起工作区图钉',
       toastSettings: '原生夜间主题 · 本地目录就绪', toastCaptured: '新截图已保存到工作台',
       toastSavedMd: '已存为 Markdown 文档', toastSavedNote: '已保存便签',
-      npTitlePlaceholder: '输入标题...', npSave: '保存', npClose: '关闭', npFooterLeft: 'UTF-8 · 本地实时保存',
-      npBadgeMd: '≥ 350 字 · Markdown', npBadgeShort: '纯文本便签',
+      npTitlePlaceholder: '无标题', npTranslateTip: '翻译', npSaveTip: '保存', npPinTip: '置顶为图钉',
+      npTime: '今天 14:20', npBadgeMd: 'Markdown',
       npDemoTyping: '\n- 透传 AbortSignal，客户端取消时立即中止重试链路',
       wsNpTitle: 'cache-invalidation.md',
       wsNpBase: '# 分布式缓存失效策略\n\n## 1. 一致性边界\n- 写库完成后异步广播版本号，避免热点 key 并发击穿\n- 本地 L1 缓存 TTL 设为 15s，兜底防脏读\n\n## 2. 降级与观测\n- 监控命中率低于 92% 时自动输出分片追踪快照',
@@ -34,11 +36,10 @@
       aiManualPlainReply: '已收到纯文本片段（无临时路径污染），整理实现如下：',
       aiManualMdReply: '已读取 Markdown 附件并保留完整标题层级，建议实现如下：',
       aiManualImgReply: '已接收原图附件，给出核心排查步骤：',
-      ocrWinTitle: '实况识文 · 离线 PP-OCRv5', ocrWinMeta: '112 ms · 100% 本地',
+      ocrDocLabel: 'architecture-rfc.pdf · Page 4', ocrDocMeta: 'PP-OCRv5 · 112 ms',
       ocrCopy: '复制', ocrCopied: '已复制', ocrTranslate: '贴面翻译', ocrOriginal: '原文', ocrSaveNote: '存为便签',
-      ocrBarCopy: '复制', ocrBarToggleToZh: '译文', ocrBarToggleToEn: '原文',
-      pinTitle: 'API 网关架构与延迟基准 · 截图 #1', wsPinFloatTitle: '标注截图_231508.png',
-      pinOpacityPrefix: '透明度', popTitle: '截图 #1', ideProject: 'gateway-service'
+      ocrBarCopy: '复制', ocrBarTranslate: '翻译', ocrBarOriginal: '原文',
+      pinTitle: 'API Gateway Latency Spec', pinOpacityPrefix: '透明度', popTitle: '截图 #1', ideProject: 'gateway-service'
     },
     en: {
       all: 'All', images: 'Captures', notes: 'Notes', docs: 'Docs', workspaces: 'Workspaces', settings: 'Settings',
@@ -50,15 +51,17 @@
       saveWorkspace: '+ Save Workspace', saveWsTitle: 'Save active pins as workspace',
       saveWsDefaultName: 'Core Debug Session', saveWsConfirm: 'Save', saveWsCancel: 'Cancel',
       wsRestore: 'Restore', wsActiveLabel: 'Close', wsMetaPins: 'pins', wsMetaDocs: 'doc', wsMetaNotes: 'note', wsJustNow: 'Just now',
-      capRect: 'Rect', capArrow: 'Arrow', capDone: 'Done', capCancel: 'Cancel', emptySearch: 'No matching items',
+      capRect: 'Rectangle', capEllipse: 'Ellipse', capPen: 'Pen', capArrow: 'Arrow', capText: 'Text', capMosaic: 'Mosaic',
+      capUndo: 'Undo', capRedo: 'Redo', capSave: 'Save', capPin: 'Pin', capOcr: 'Live Text', capCancel: 'Cancel', capDone: 'Done',
+      emptySearch: 'No matching items',
       toastCopied: 'Copied to clipboard', toastPinned: 'Pinned always-on-top', toastDeleted: 'Item removed',
       toastImported: 'Drop images or Markdown files to import', toastPasted: 'Created from clipboard',
       toastDockedAll: 'Docked all pins', toastRestoredAll: 'Restored all pins', toastClosedAll: 'Closed active pins',
       toastSavedWs: 'Workspace saved: ', toastRestoredWs: 'Workspace restored', toastClosedWs: 'Workspace pins closed',
       toastSettings: 'Native Dark theme · Local storage ready', toastCaptured: 'Capture saved to gallery',
       toastSavedMd: 'Saved as Markdown', toastSavedNote: 'Note saved',
-      npTitlePlaceholder: 'Note title...', npSave: 'Save', npClose: 'Close', npFooterLeft: 'UTF-8 · Local-first',
-      npBadgeMd: '≥ 350 chars · Markdown', npBadgeShort: 'Plain-text note',
+      npTitlePlaceholder: 'Untitled', npTranslateTip: 'Translate', npSaveTip: 'Save', npPinTip: 'Pin to desktop',
+      npTime: 'Today 14:20', npBadgeMd: 'Markdown',
       npDemoTyping: '\n- Forward AbortSignal to cancel in-flight retries cleanly',
       wsNpTitle: 'cache-invalidation.md',
       wsNpBase: '# Distributed Cache Invalidation\n\n## 1. Consistency Boundary\n- Broadcast version ticks after DB commit to avoid hot-key stampedes\n- Cap local L1 TTL at 15s as a stale-read safeguard\n\n## 2. Observability\n- Emit shard trace snapshot automatically when hit ratio drops below 92%',
@@ -72,11 +75,10 @@
       aiManualPlainReply: 'Received clean plain text (zero temp path noise). Suggested solution:',
       aiManualMdReply: 'Parsed full Markdown attachment with headings intact. Implementation:',
       aiManualImgReply: 'Received lossless PNG attachment. Key findings and next steps:',
-      ocrWinTitle: 'Live Text · Offline PP-OCRv5', ocrWinMeta: '112 ms · 100% Local',
+      ocrDocLabel: 'architecture-rfc.pdf · Page 4', ocrDocMeta: 'PP-OCRv5 · 112 ms',
       ocrCopy: 'Copy', ocrCopied: 'Copied', ocrTranslate: 'Translate', ocrOriginal: 'Original', ocrSaveNote: 'Save Note',
-      ocrBarCopy: 'Copy', ocrBarToggleToZh: 'Translated', ocrBarToggleToEn: 'Original',
-      pinTitle: 'API Gateway Latency Spec · Capture #1', wsPinFloatTitle: 'annotated-capture.png',
-      pinOpacityPrefix: 'Opacity', popTitle: 'Capture #1', ideProject: 'gateway-service'
+      ocrBarCopy: 'Copy', ocrBarTranslate: 'Translate', ocrBarOriginal: 'Original',
+      pinTitle: 'API Gateway Latency Spec', pinOpacityPrefix: 'Opacity', popTitle: 'Capture #1', ideProject: 'gateway-service'
     }
   };
 
@@ -92,7 +94,21 @@
     pasteBtn: 'M7,2 H13 V4.5 H7 Z M7,3.5 H4.5 A1.5,1.5 0 0 0 3,5 V16.5 A1.5,1.5 0 0 0 4.5,18 H15.5 A1.5,1.5 0 0 0 17,16.5 V5 A1.5,1.5 0 0 0 15.5,3.5 H13 M6.5,9 H13.5 M6.5,12.5 H11.5',
     copy: 'M4,4 H12 V12 H4 Z M6,2 H14 V10',
     pin: 'M7,3 H13 V6.5 L15,9.5 H5 L7,6.5 Z M10,9.5 V16.5',
-    del: 'M5,7 H19 M9,4 H15 M7,7 V19 H17 V7 M10,11 V16 M14,11 V16'
+    del: 'M5,7 H19 M9,4 H15 M7,7 V19 H17 V7 M10,11 V16 M14,11 V16',
+    save: 'M3,3 H12 L15,6 V15 H3 Z M5,3 V6 H10 V3 M5,10 H13 V15 H5 Z',
+    translate: 'M2.5,4.5 H10.5 M6.5,2.5 V4.5 M4,4.5 C4.5,8 6.8,10.5 10,12 M9.5,4.5 C8.8,7.8 6.5,10.2 3.2,12 M11,14.5 L13.5,8.5 L16,14.5 M11.8,12.8 H15.2',
+    rect: 'M3,3 H15 V15 H3 Z',
+    ellipse: 'M9,3 A6,6 0 1 1 8.99,3 Z',
+    pen: 'M3,15 L5,11 L12,4 L14,6 L7,13 Z',
+    arrow: 'M3,15 L15,3 M7,3 H15 V11',
+    text: 'M3,4 H15 M9,4 V15 M6,15 H12',
+    mosaic: 'M4,4 H8 V8 H4 Z M10,10 H14 V14 H10 Z M10,4 H14 V8 H10 Z M4,10 H8 V14 H4 Z',
+    undo: 'M6,4 L2,8 L6,12 M2,8 H11 A5,5 0 0 1 16,13',
+    redo: 'M12,4 L16,8 L12,12 M16,8 H7 A5,5 0 0 0 2,13',
+    download: 'M3,14 H15 M9,3 V11 M5,7 L9,11 L13,7',
+    ocr: 'M2,6 V2 H6 M12,2 H16 V6 M16,12 V16 H12 M6,16 H2 V12 M5,6 H13 M9,6 V13',
+    close: 'M4,4 L14,14 M14,4 L4,14',
+    check: 'M3,9 L7,13 L15,5'
   };
 
   var OCR_BLOCKS = [
@@ -137,17 +153,17 @@
   function initialItems() {
     return [
       { id: 'api-spec', kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', textZh: '# API 指数退避重试规范\n- 初始延迟 200ms 逐次翻倍\n- 叠加 Jitter ≤ 15% 防并发雪崩', textEn: '# API Backoff Spec\n- Start 200ms, double per retry\n- Add Jitter <= 15% against spikes', chars: 464 },
-      { id: 'shot-annotate', kind: 'image', src: 'assets/thumb-annotate.webp', titleZh: '矢量标注_101420.png', titleEn: 'vector-markup.png' },
+      { id: 'shot-code', kind: 'image', src: 'assets/thumb-code.webp', titleZh: 'retry-client-diff.png', titleEn: 'retry-client-diff.png' },
       { id: 'short-prompt', kind: 'note', titleZh: '精简 Prompt 片段', titleEn: 'Quick Prompt', textZh: '把重试函数改成支持 AbortSignal，遇到 429 优先按 Retry-After 等待。', textEn: 'Refactor retry helper for AbortSignal and honor HTTP 429 Retry-After.', chars: 82 },
-      { id: 'shot-ocr', kind: 'image', src: 'assets/thumb-ocr.webp', titleZh: '实况识文_095812.png', titleEn: 'live-text-ocr.png' },
+      { id: 'shot-term', kind: 'image', src: 'assets/thumb-term.webp', titleZh: 'benchmark-log.png', titleEn: 'benchmark-log.png' },
       { id: 'gateway-doc', kind: 'doc', titleZh: 'stream-protocol.md', titleEn: 'stream-protocol.md', textZh: 'SSE 流式响应分片规范：\n按 UTF-8 行缓冲解析 data: 前缀，断线按 Last-Event-ID 续传。', textEn: 'SSE Stream Framing:\nParse UTF-8 data: chunks incrementally and resume via Last-Event-ID.', chars: 628 },
-      { id: 'shot-notepad', kind: 'image', src: 'assets/thumb-notepad.webp', titleZh: 'Markdown 双栏.png', titleEn: 'markdown-split.png' },
-      { id: 'tokens-doc', kind: 'doc', titleZh: 'obsidian-tokens.md', titleEn: 'obsidian-tokens.md', textZh: '暗色主题令牌：\n#121212 主窗、#181818 侧栏、#1E1E1E 卡片与 1px 描边。', textEn: 'Dark Tokens:\n#121212 window, #181818 rail, #1E1E1E cards with 1px hairline border.', chars: 512 },
-      { id: 'shot-models', kind: 'image', src: 'assets/thumb-models.webp', titleZh: '离线模型管理.png', titleEn: 'ocr-models.png' },
-      { id: 'checklist-note', kind: 'note', titleZh: '发布核对便签', titleEn: 'Release Checklist', textZh: '- 验证 350 字自动转 .md\n- 核对右缘贴边收纳与悬停预览', textEn: '- Verify 350-char auto .md split\n- Check edge docking & hover preview', chars: 64 },
-      { id: 'shot-dark', kind: 'image', src: 'assets/thumb-dark.webp', titleZh: '夜间工作台.png', titleEn: 'dark-dashboard.png' },
-      { id: 'ole-doc', kind: 'doc', titleZh: 'ole-routing.md', titleEn: 'ole-routing.md', textZh: '跨窗拖放分流：\n短于阈值隐藏文件句柄直贴纯文本，长文自动携带 .md 文件。', textEn: 'OLE Drop Routing:\nHide file handle below threshold for plain text; attach .md above.', chars: 418 },
-      { id: 'shot-light', kind: 'image', src: 'assets/thumb-light.webp', titleZh: '浅色玻璃主题.png', titleEn: 'light-glass-theme.png' }
+      { id: 'shot-arch', kind: 'image', src: 'assets/thumb-arch.webp', titleZh: 'gateway-routing.png', titleEn: 'gateway-routing.png' },
+      { id: 'tokens-doc', kind: 'doc', titleZh: 'cache-policy.md', titleEn: 'cache-policy.md', textZh: '二级缓存策略：\n本地 L1 TTL 15s 兜底，写库后异步广播版本号避免击穿。', textEn: 'L1/L2 Cache Policy:\nCap local L1 TTL at 15s and broadcast commit version ticks.', chars: 512 },
+      { id: 'shot-chart', kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'latency-p95.png', titleEn: 'latency-p95.png' },
+      { id: 'checklist-note', kind: 'note', titleZh: '联调核对便签', titleEn: 'Debug Checklist', textZh: '- 验证 429 Retry-After 退避\n- 确认客户端取消后立刻释放连接', textEn: '- Verify 429 Retry-After backoff\n- Ensure socket closes on AbortSignal', chars: 64 },
+      { id: 'shot-pr', kind: 'image', src: 'assets/thumb-pr.webp', titleZh: 'pr-418-review.png', titleEn: 'pr-418-review.png' },
+      { id: 'ole-doc', kind: 'doc', titleZh: 'context-routing.md', titleEn: 'context-routing.md', textZh: '上下文分流规则：\n短片段直贴纯文本进对话窗，长文档自动挂载 .md 附件。', textEn: 'Context Routing:\nDrop short snippets as plain text; attach longer specs as .md files.', chars: 418 },
+      { id: 'shot-json', kind: 'image', src: 'assets/thumb-json.webp', titleZh: 'trace-response.png', titleEn: 'trace-response.png' }
     ];
   }
 
@@ -157,17 +173,17 @@
         id: 'ws-api', nameZh: 'API 架构联调', nameEn: 'API Gateway Debug',
         pinCount: 3, docCount: 1, noteCount: 1, active: false, timeZh: '今天 14:20', timeEn: 'Today 14:20',
         tiles: [
-          { kind: 'image', src: 'assets/thumb-annotate.webp' },
+          { kind: 'image', src: 'assets/thumb-arch.webp' },
           { kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', excerptZh: '200ms 指数退避 + 15% 抖动', excerptEn: '200ms backoff + 15% jitter' },
           { kind: 'note', titleZh: 'Prompt 片段', titleEn: 'Prompt Snippet', excerptZh: '透传 AbortSignal 中止链路', excerptEn: 'Forward AbortSignal cleanly' }
         ]
       },
       {
-        id: 'ws-review', nameZh: '视觉走查与标注', nameEn: 'UI Review Pack',
+        id: 'ws-perf', nameZh: '延迟基准排查', nameEn: 'Latency Investigation',
         pinCount: 2, docCount: 0, noteCount: 1, active: false, timeZh: '昨天 19:05', timeEn: 'Yesterday 19:05',
         tiles: [
-          { kind: 'image', src: 'assets/thumb-ocr.webp' },
-          { kind: 'image', src: 'assets/thumb-light.webp' }
+          { kind: 'image', src: 'assets/thumb-chart.webp' },
+          { kind: 'image', src: 'assets/thumb-json.webp' }
         ]
       }
     ];
@@ -199,7 +215,7 @@
   function T(k) { return I18N[state.lang][k]; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function svgIcon(d, size, vb) {
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + (vb || '24 24') + '" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + (vb || '24 24') + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
   }
   function highlightTs(str) {
     return esc(str)
@@ -274,9 +290,7 @@
   }
 
   function buildRailHtml(scope) {
-    var cats = [
-      ['all', 'all'], ['image', 'images'], ['note', 'notes'], ['doc', 'docs'], ['workspaces', 'workspaces']
-    ];
+    var cats = [['all', 'all'], ['image', 'images'], ['note', 'notes'], ['doc', 'docs'], ['workspaces', 'workspaces']];
     var nav = cats.map(function (c) {
       return '<button type="button" class="app-rail-btn' + (c[0] === 'all' ? ' is-active' : '') + '" data-rail-cat="' + c[0] + '" data-rail-scope="' + scope + '" data-tip-key="' + c[1] + '" title="' + esc(T(c[1])) + '">' + svgIcon(ICONS[c[0]], 17) + '</button>';
     }).join('');
@@ -292,6 +306,42 @@
       '<button type="button" class="app-tool-btn" id="' + prefix + 'NewNoteBtn" data-tip-key="newNoteTip" title="' + esc(T('newNoteTip')) + '">' + svgIcon(ICONS.newNote, 13, '20 20') + '</button>' +
       '<button type="button" class="app-tool-btn" data-hdr-act="import" data-scope="' + prefix + '" data-tip-key="importTip" title="' + esc(T('importTip')) + '">' + svgIcon(ICONS.importBtn, 13, '20 20') + '</button>' +
       '<button type="button" class="app-tool-btn" data-hdr-act="paste" data-scope="' + prefix + '" data-tip-key="pasteTip" title="' + esc(T('pasteTip')) + '">' + svgIcon(ICONS.pasteBtn, 13, '20 20') + '</button>' +
+    '</div>';
+  }
+
+  function buildNotepadHtml(id, cls, titleId, taId, saveId, closeId, statusId, timeId) {
+    return '<div class="np-win ' + cls + '" id="' + id + '">' +
+      '<div class="np-titlebar">' +
+        '<div class="np-title-left">' + svgIcon(ICONS.doc, 13) + '<input type="text" class="np-title-input" id="' + titleId + '"></div>' +
+        '<div class="np-win-caps"><span>—</span><span>□</span><span id="' + closeId + '" style="cursor:pointer;">×</span></div>' +
+      '</div>' +
+      '<div class="np-action-strip">' +
+        '<button type="button" class="np-icon-btn" data-tip-key="npTranslateTip">' + svgIcon(ICONS.translate, 13, '18 18') + '</button>' +
+        '<button type="button" class="np-icon-btn" id="' + saveId + '" data-tip-key="npSaveTip">' + svgIcon(ICONS.save, 13, '18 18') + '</button>' +
+        '<button type="button" class="np-icon-btn" data-tip-key="npPinTip">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
+      '</div>' +
+      '<textarea class="np-editor-area" id="' + taId + '" spellcheck="false"></textarea>' +
+      '<div class="np-status-bar"><span class="np-status-count" id="' + statusId + '"></span><span id="' + timeId + '"></span></div>' +
+    '</div>';
+  }
+
+  function buildCaptureToolbarHtml() {
+    return '<div class="capture-toolbar" id="captureToolbar">' +
+      '<button type="button" class="cap-ico-btn is-active" id="capRectBtn" data-tip-key="capRect">' + svgIcon(ICONS.rect, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capEllipse">' + svgIcon(ICONS.ellipse, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capPen">' + svgIcon(ICONS.pen, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" id="capArrowBtn" data-tip-key="capArrow">' + svgIcon(ICONS.arrow, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capText">' + svgIcon(ICONS.text, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capMosaic">' + svgIcon(ICONS.mosaic, 13, '18 18') + '</button>' +
+      '<span class="cap-sep"></span>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capUndo">' + svgIcon(ICONS.undo, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capRedo">' + svgIcon(ICONS.redo, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capSave">' + svgIcon(ICONS.download, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capPin">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-tip-key="capOcr">' + svgIcon(ICONS.ocr, 13, '18 18') + '</button>' +
+      '<span class="cap-sep"></span>' +
+      '<button type="button" class="cap-ico-btn is-cancel" id="capCancelBtn" data-tip-key="capCancel">' + svgIcon(ICONS.close, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn is-done" id="capDoneBtn" data-tip-key="capDone">' + svgIcon(ICONS.check, 14, '18 18') + '</button>' +
     '</div>';
   }
 
@@ -314,7 +364,7 @@
                   buildQuickActionBtns('ws') +
                 '</div>' +
                 '<div class="app-header-right">' +
-                  '<div class="app-search-box" id="wsSearchBox">' +
+                  '<div class="app-search-box">' +
                     '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
                     '<input type="text" class="app-search-input" id="wsSearchInput" autocomplete="off" spellcheck="false">' +
                   '</div>' +
@@ -348,38 +398,23 @@
             '</div>' +
           '</div>' +
 
-          '<div class="ws-quick-notepad" id="wsQuickNotepad">' +
-            '<div class="np-head">' +
-              '<input type="text" class="np-title-input" id="wsNpTitleInput">' +
-              '<div class="np-actions">' +
-                '<button type="button" class="np-save-btn" id="wsNpSaveBtn"></button>' +
-                '<button type="button" class="np-save-btn" id="wsNpCloseBtn"></button>' +
-              '</div>' +
-            '</div>' +
-            '<textarea class="np-editor-area" id="wsNpTextarea" spellcheck="false"></textarea>' +
-            '<div class="np-foot"><span id="wsNpFooterLeft"></span><span class="np-threshold-pill" id="wsNpThresholdPill"></span></div>' +
-          '</div>' +
+          buildNotepadHtml('wsQuickNotepad', 'ws-quick-notepad', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpStatus', 'wsNpTime') +
 
           '<div class="ws-float-pin" id="wsFloatPin">' +
-            '<div class="ws-float-pin-head"><span id="wsFloatPinTitle"></span><span class="pin-hud-pill" id="wsFloatPinHud" style="opacity:1;">100%</span></div>' +
-            '<img class="ws-float-pin-img" src="assets/thumb-annotate.webp" alt="" draggable="false">' +
+            '<img class="ws-float-pin-img" src="assets/thumb-chart.webp" alt="" draggable="false">' +
+            '<span class="ws-float-pin-hud" id="wsFloatPinHud">100%</span>' +
           '</div>' +
 
-          '<div class="ws-dock-mini" id="wsDockMini">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5e7eb" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
-            '<div class="dock-grab-bar" style="height:20px;"></div>' +
+          '<div class="dock-capsule ws-dock-mini" id="wsDockMini">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<div class="dock-stripe"></div>' +
           '</div>' +
 
           '<div class="snip-mask" id="snipMask">' +
             '<div class="capture-selection" id="captureSel" style="left:360px;top:174px;width:520px;height:296px;">' +
-              '<span class="capture-dim-pill" id="captureDim">520 × 296</span>' +
+              '<span class="capture-dim-pill" id="captureDim">520 × 296 px</span>' +
               '<svg class="capture-svg" id="captureSvg" viewBox="0 0 520 296"></svg>' +
-              '<div class="capture-toolbar" id="captureToolbar">' +
-                '<button type="button" class="cap-tool-btn is-active" data-cap-tool="rect" id="capRectBtn"></button>' +
-                '<button type="button" class="cap-tool-btn" data-cap-tool="arrow" id="capArrowBtn"></button>' +
-                '<button type="button" class="cap-tool-btn is-done" id="capDoneBtn"></button>' +
-                '<button type="button" class="cap-tool-btn" id="capCancelBtn"></button>' +
-              '</div>' +
+              buildCaptureToolbarHtml() +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -409,14 +444,7 @@
             '</div>' +
           '</div>' +
 
-          '<div class="dark-notepad" id="darkNotepad">' +
-            '<div class="np-head">' +
-              '<input type="text" class="np-title-input" id="npTitleInput" value="api-retry-spec.md">' +
-              '<div class="np-actions"><button type="button" class="np-save-btn" id="npSaveBtn"></button></div>' +
-            '</div>' +
-            '<textarea class="np-editor-area" id="npTextarea" spellcheck="false"></textarea>' +
-            '<div class="np-foot"><span id="npFooterLeft"></span><span class="np-threshold-pill" id="npThresholdPill"></span></div>' +
-          '</div>' +
+          buildNotepadHtml('darkNotepad', 'dark-notepad', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npCloseBtn', 'npStatus', 'npTime') +
 
           '<div class="ai-win">' +
             '<div class="ai-head">' +
@@ -439,15 +467,12 @@
           '<div class="md-drag-ghost" id="mdDragGhost"></div>' +
         '</div>' +
 
-        /* SCENE 3: LIVE TEXT OCR & IN-PLACE TRANSLATION */
+        /* SCENE 3: FRAMELESS PIN + LIVE TEXT SELECTION + BOTTOM-RIGHT 3-ITEM BAR */
         '<div class="md-scene" id="sceneOcr">' +
           '<div class="ocr-stage-wrap">' +
             '<div class="ocr-pin-card">' +
-              '<div class="ocr-pin-topbar">' +
-                '<div style="display:flex;align-items:center;gap:8px;font-weight:600;"><span style="width:6px;height:6px;border-radius:50%;background:#60a5fa;"></span><span id="ocrWinTitle"></span></div>' +
-                '<span style="font-family:var(--md-font-mono);font-size:10.5px;color:#808080;" id="ocrWinMeta"></span>' +
-              '</div>' +
               '<div class="ocr-pin-paper" id="ocrPaper">' +
+                '<div class="ocr-doc-eyebrow"><span id="ocrDocLabel"></span><span id="ocrDocMeta"></span></div>' +
                 '<div id="ocrBlocksHost"></div>' +
                 '<div class="ocr-capsule is-shown" id="ocrCapsule">' +
                   '<button type="button" class="ocr-cap-btn" id="ocrCopyBtn"></button>' +
@@ -456,7 +481,7 @@
                 '</div>' +
               '</div>' +
               '<div class="ocr-bottom-bar">' +
-                '<button type="button" class="ocr-bar-btn" id="ocrBarCopyBtn"></button>' +
+                '<button type="button" class="ocr-bar-btn is-primary" id="ocrBarCopyBtn"></button>' +
                 '<button type="button" class="ocr-bar-btn" id="ocrBarToggleBtn"></button>' +
                 '<button type="button" class="ocr-bar-btn" id="ocrBarClearBtn">✕</button>' +
               '</div>' +
@@ -464,7 +489,7 @@
           '</div>' +
         '</div>' +
 
-        /* SCENE 4: DARK IDE + HIGH-CONTRAST PIN + EDGE DOCK */
+        /* SCENE 4: DARK IDE + FRAMELESS PIN + 28x42 EDGE CAPSULE & PREVIEW POPOVER */
         '<div class="md-scene" id="scenePin">' +
           '<div class="ide-win">' +
             '<div class="ide-tabs">' +
@@ -516,14 +541,10 @@
           '</div>' +
 
           '<div class="pin-card" id="pinCard">' +
-            '<div class="pin-card-head">' +
-              '<div class="pin-card-name"><span style="width:6px;height:6px;border-radius:50%;background:#2f6bff;"></span><span id="pinCardTitle"></span></div>' +
-              '<div class="pin-head-right">' +
-                '<input type="range" class="pin-opacity-slider" id="pinOpacitySlider" min="25" max="100" value="100" aria-label="Opacity">' +
-                '<span class="pin-hud-pill" id="pinHudPill">100%</span>' +
-              '</div>' +
-            '</div>' +
+            '<span class="pin-hud-pill" id="pinHudPill">100%</span>' +
+            '<div class="pin-hover-caption"><input type="range" class="pin-opacity-slider" id="pinOpacitySlider" min="15" max="100" step="5" value="100" aria-label="Opacity"></div>' +
             '<div class="pin-body">' +
+              '<div class="pin-doc-title"><span id="pinCardTitle"></span><span style="font-family:var(--md-font-mono);font-size:10px;color:#2f6bff;">200 OK · 14 ms</span></div>' +
               '<div class="diag-row">' +
                 '<div class="diag-node is-blue"><div class="diag-k">Edge Ingress</div><div class="diag-v">14 ms</div></div>' +
                 '<span style="color:#94a3b8;font-weight:700;">→</span>' +
@@ -543,13 +564,13 @@
 
           '<div class="dock-glow-bar" id="dockGlowBar"></div>' +
           '<div class="dock-capsule" id="dockCapsule">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e5e7eb" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
-            '<div class="dock-grab-bar"></div>' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<div class="dock-stripe"></div>' +
           '</div>' +
           '<div class="dock-popover" id="dockPopover">' +
             '<div class="dock-pop-thumb">' +
               '<div style="font-size:10px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;"><span>API Gateway Spec</span><span style="color:#2f6bff;font-family:var(--md-font-mono);">200 OK</span></div>' +
-              '<div class="diag-row" style="transform:scale(0.94);transform-origin:left;">' +
+              '<div class="diag-row" style="transform:scale(0.92);transform-origin:left;">' +
                 '<div class="diag-node is-blue" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Ingress</div></div>' +
                 '<div class="diag-node" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Backoff</div></div>' +
                 '<div class="diag-node is-green" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Stream</div></div>' +
@@ -571,13 +592,13 @@
       'mdScaler', 'mdCursor', 'wsTitle', 'wsCount', 'wsSearchInput', 'wsCaptureBtn', 'wsCaptureText',
       'wsGrid', 'wsPinStatus', 'wsBtnRestore', 'wsBtnDock', 'wsBtnClose', 'wsBtnSaveWs',
       'wsSavePopover', 'wsSavePopTitle', 'wsSavePopMeta', 'wsSaveNameInput', 'wsSaveCancelBtn', 'wsSaveConfirmBtn', 'wsToast',
-      'wsQuickNotepad', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpFooterLeft', 'wsNpThresholdPill',
-      'wsFloatPin', 'wsFloatPinTitle', 'wsFloatPinHud', 'wsDockMini', 'wsNewNoteBtn',
+      'wsQuickNotepad', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpStatus', 'wsNpTime',
+      'wsFloatPin', 'wsFloatPinHud', 'wsDockMini', 'wsNewNoteBtn',
       'snipMask', 'captureSel', 'captureDim', 'captureSvg', 'captureToolbar', 'capRectBtn', 'capArrowBtn', 'capDoneBtn', 'capCancelBtn',
       'mdWsTitle', 'mdWsCount', 'mdNewNoteBtn', 'mdSearchInput', 'mdGrid', 'mdToast',
-      'darkNotepad', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npFooterLeft', 'npThresholdPill',
+      'darkNotepad', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npCloseBtn', 'npStatus', 'npTime',
       'aiHeaderTitle', 'aiHeaderMeta', 'aiThread', 'aiComposer', 'aiDropMaskText', 'aiAttachChip', 'aiAttachChipText', 'aiInput', 'aiSendBtn', 'mdDragGhost',
-      'ocrWinTitle', 'ocrWinMeta', 'ocrPaper', 'ocrBlocksHost', 'ocrCapsule', 'ocrCopyBtn', 'ocrTranslateBtn', 'ocrSaveNoteBtn', 'ocrBarCopyBtn', 'ocrBarToggleBtn', 'ocrBarClearBtn',
+      'ocrDocLabel', 'ocrDocMeta', 'ocrPaper', 'ocrBlocksHost', 'ocrCapsule', 'ocrCopyBtn', 'ocrTranslateBtn', 'ocrSaveNoteBtn', 'ocrBarCopyBtn', 'ocrBarToggleBtn', 'ocrBarClearBtn',
       'ideProject', 'pinCard', 'pinCardTitle', 'pinOpacitySlider', 'pinHudPill', 'dockGlowBar', 'dockCapsule', 'dockPopover', 'dockPopTitle'
     ];
     $ = {};
@@ -642,9 +663,9 @@
       pinCount: Math.max(2, state.activePins), docCount: 1, noteCount: 1, active: false,
       timeZh: I18N.zh.wsJustNow, timeEn: I18N.en.wsJustNow,
       tiles: [
-        { kind: 'image', src: 'assets/thumb-annotate.webp' },
+        { kind: 'image', src: 'assets/thumb-chart.webp' },
         { kind: 'doc', titleZh: 'cache-invalidation.md', titleEn: 'cache-invalidation.md', excerptZh: '写库后广播版本号，L1 15s 兜底', excerptEn: 'Broadcast version ticks, 15s L1 cap' },
-        { kind: 'image', src: 'assets/thumb-ocr.webp' },
+        { kind: 'image', src: 'assets/thumb-code.webp' },
         { kind: 'note', titleZh: 'Prompt 片段', titleEn: 'Prompt Snippet', excerptZh: '透传 AbortSignal 与退避阈值', excerptEn: 'Forward AbortSignal & backoff' }
       ]
     });
@@ -661,7 +682,7 @@
     }).join('');
     $.ocrCapsule.classList.toggle('is-shown', OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; }));
     $.ocrTranslateBtn.textContent = state.ocrTranslated ? T('ocrOriginal') : T('ocrTranslate');
-    $.ocrBarToggleBtn.textContent = state.ocrTranslated ? T('ocrBarToggleToEn') : T('ocrBarToggleToZh');
+    $.ocrBarToggleBtn.textContent = state.ocrTranslated ? T('ocrBarOriginal') : T('ocrBarTranslate');
     $.ocrBarToggleBtn.classList.toggle('is-active', state.ocrTranslated);
   }
 
@@ -669,11 +690,11 @@
     $.aiThread.innerHTML = '<div class="ai-row"><div class="ai-badge">AI</div><div style="font-size:12px;line-height:1.58;color:#9ba0ae;">' + esc(T('aiWelcome')) + '</div></div>';
   }
 
-  function syncNotepadBadge(ta, pill) {
+  function syncNotepadStatus(ta, statusEl) {
     var len = ta.value.trim().length;
     var isMd = len >= 350;
-    pill.classList.toggle('is-md', isMd);
-    pill.textContent = isMd ? T('npBadgeMd') : (len + ' ' + T('charsUnit') + ' · ' + T('npBadgeShort'));
+    statusEl.classList.toggle('is-md', isMd);
+    statusEl.textContent = isMd ? (len + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (len + ' ' + T('charsUnit'));
   }
 
   function syncComposerState() {
@@ -691,15 +712,14 @@
       $.dockCapsule.style.transform = 'translate3d(0,0,0)';
       $.dockCapsule.classList.add('is-interactive');
       $.dockPopover.style.opacity = state.pinHoverPop ? '1' : '0';
-      $.dockPopover.style.transform = state.pinHoverPop ? 'translate3d(0,0,0)' : 'translate3d(8px,0,0)';
+      $.dockPopover.style.transform = state.pinHoverPop ? 'translate3d(0,0,0)' : 'translate3d(6px,0,0)';
     } else {
       $.pinCard.style.pointerEvents = 'auto';
       $.pinCard.style.left = state.pinPos.x.toFixed(1) + 'px';
       $.pinCard.style.top = state.pinPos.y.toFixed(1) + 'px';
       $.pinCard.style.opacity = String(state.pinOpacity);
-      $.pinCard.style.transform = 'none';
       $.dockCapsule.style.opacity = '0';
-      $.dockCapsule.style.transform = 'translate3d(44px,0,0)';
+      $.dockCapsule.style.transform = 'translate3d(32px,0,0)';
       $.dockCapsule.classList.remove('is-interactive');
       $.dockPopover.style.opacity = '0';
     }
@@ -719,10 +739,9 @@
     var textMap = {
       wsCaptureText: 'captureBtn', wsBtnRestore: 'restoreAll', wsBtnDock: 'dockAll', wsBtnClose: 'closeAll',
       wsBtnSaveWs: 'saveWorkspace', wsSavePopTitle: 'saveWsTitle', wsSaveConfirmBtn: 'saveWsConfirm', wsSaveCancelBtn: 'saveWsCancel',
-      wsNpSaveBtn: 'npSave', wsNpCloseBtn: 'npClose', wsNpFooterLeft: 'npFooterLeft', wsFloatPinTitle: 'wsPinFloatTitle',
-      capRectBtn: 'capRect', capArrowBtn: 'capArrow', capDoneBtn: 'capDone', capCancelBtn: 'capCancel',
-      npSaveBtn: 'npSave', npFooterLeft: 'npFooterLeft', aiHeaderTitle: 'aiHeader', aiHeaderMeta: 'aiHeaderMeta',
-      ocrWinTitle: 'ocrWinTitle', ocrWinMeta: 'ocrWinMeta', ocrCopyBtn: 'ocrCopy', ocrSaveNoteBtn: 'ocrSaveNote', ocrBarCopyBtn: 'ocrBarCopy',
+      wsNpTime: 'npTime', npTime: 'npTime',
+      aiHeaderTitle: 'aiHeader', aiHeaderMeta: 'aiHeaderMeta',
+      ocrDocLabel: 'ocrDocLabel', ocrDocMeta: 'ocrDocMeta', ocrCopyBtn: 'ocrCopy', ocrSaveNoteBtn: 'ocrSaveNote', ocrBarCopyBtn: 'ocrBarCopy',
       pinCardTitle: 'pinTitle', dockPopTitle: 'popTitle', ideProject: 'ideProject'
     };
     for (var id in textMap) $[id].textContent = T(textMap[id]);
@@ -732,12 +751,15 @@
     $.aiInput.placeholder = T('aiInputPlaceholder');
     $.npTitleInput.placeholder = T('npTitlePlaceholder');
     $.wsNpTitleInput.placeholder = T('npTitlePlaceholder');
-    if (!state.manual) $.wsNpTitleInput.value = T('wsNpTitle');
+    if (!state.manual) {
+      $.wsNpTitleInput.value = T('wsNpTitle');
+      $.npTitleInput.value = 'api-retry-spec.md';
+    }
     renderGalleries(false);
     renderOcrBlocks();
     if (!state.manual || $.aiThread.children.length <= 1) renderAiWelcome();
-    syncNotepadBadge($.npTextarea, $.npThresholdPill);
-    syncNotepadBadge($.wsNpTextarea, $.wsNpThresholdPill);
+    syncNotepadStatus($.npTextarea, $.npStatus);
+    syncNotepadStatus($.wsNpTextarea, $.wsNpStatus);
     syncPinManualVisual();
   }
 
@@ -747,7 +769,7 @@
   }
 
   /* =========================================================================
-     NATIVE-MOTION AUTO-DIRECTORS (ZERO ZOOM, ZERO TILT, ZERO RIPPLE, ZERO SPRING)
+     1:1 WPF-CALIBRATED AUTO-DIRECTORS
      ========================================================================= */
   function renderDirectorWorkspace(t) {
     var phase = t < 2.45 ? 'all-init'
@@ -778,7 +800,7 @@
         renderGalleries(false);
       } else if (phase === 'captured') {
         state.category = 'all';
-        state.items.unshift({ id: 'demo-cap-1', kind: 'image', src: 'assets/thumb-annotate.webp', titleZh: '标注截图_231508.png', titleEn: 'annotated-capture.png' });
+        state.items.unshift({ id: 'demo-cap-1', kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'p95-spike-marked.png', titleEn: 'p95-spike-marked.png' });
         renderGalleries(true);
       } else if (phase === 'noted') {
         state.category = 'all';
@@ -822,8 +844,10 @@
       $.captureSel.style.top = '174px';
       $.captureSel.style.width = w + 'px';
       $.captureSel.style.height = h + 'px';
-      $.captureDim.textContent = w + ' × ' + h;
+      $.captureDim.textContent = w + ' × ' + h + ' px';
       $.captureToolbar.style.opacity = t >= 7.3 ? '1' : '0';
+      $.capRectBtn.classList.toggle('is-active', t < 8.75);
+      $.capArrowBtn.classList.toggle('is-active', t >= 8.75);
       var rP = easeOutCubic(seg(t, 7.65, 8.65)), aP = easeOutCubic(seg(t, 8.8, 9.7));
       var svg = rP > 0.01 ? '<rect x="78" y="62" width="' + (218 * rP).toFixed(1) + '" height="' + (120 * rP).toFixed(1) + '" rx="4" fill="rgba(248,113,113,0.06)" stroke="#f87171" stroke-width="2.2"/>' : '';
       if (aP > 0.01) {
@@ -840,12 +864,12 @@
       var typP = seg(t, 12.55, 15.2);
       $.wsNpTextarea.value = T('wsNpBase') + T('wsNpExtra').slice(0, Math.floor(typP * T('wsNpExtra').length));
       var len = Math.round(lerp(298, 386, typP));
-      $.wsNpThresholdPill.classList.toggle('is-md', len >= 350);
-      $.wsNpThresholdPill.textContent = len >= 350 ? T('npBadgeMd') : (len + ' ' + T('charsUnit'));
+      $.wsNpStatus.classList.toggle('is-md', len >= 350);
+      $.wsNpStatus.textContent = len >= 350 ? (len + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (len + ' ' + T('charsUnit'));
       $.wsNpSaveBtn.classList.toggle('is-pressed', t >= 15.95 && t < 16.18);
     }
 
-    var fpOp = 0, fpX = 720, fpY = 172, fpPct = 100, dockOp = 0, dockTx = 36;
+    var fpOp = 0, fpX = 720, fpY = 172, fpPct = 100, dockOp = 0, dockTx = 30;
     if (t >= 18.0 && t < 18.7) {
       fpOp = easeOutCubic(seg(t, 18.0, 18.22));
     } else if (t >= 18.7 && t < 20.0) {
@@ -853,23 +877,24 @@
       fpOp = 1; fpX = lerp(720, 796, dp); fpY = lerp(172, 224, dp);
     } else if (t >= 20.0 && t < 21.3) {
       fpX = 796; fpY = 224;
-      fpOp = lerp(1.0, 0.45, easeOutCubic(seg(t, 20.05, 21.05)));
-      fpPct = Math.round(fpOp * 100);
+      fpPct = Math.round(lerp(100, 45, easeOutCubic(seg(t, 20.05, 21.05))) / 5) * 5;
+      fpOp = fpPct / 100;
     } else if (t >= 21.3 && t < 22.3) {
       var ep = easeOutQuint(seg(t, 21.35, 22.05));
-      fpX = lerp(796, 1140, ep); fpY = lerp(224, 314, ep); fpOp = lerp(0.9, 0, ep);
+      fpX = lerp(796, 1140, ep); fpY = lerp(224, 309, ep); fpOp = lerp(0.9, 0, ep);
       var cp = easeOutQuint(seg(t, 21.85, 22.15));
-      dockOp = cp; dockTx = lerp(36, 0, cp);
+      dockOp = cp; dockTx = lerp(30, 0, cp);
     } else if (t >= 22.3 && t < 28.4) {
       dockOp = 1; dockTx = 0;
     } else if (t >= 28.4 && t < 28.9) {
       var outP = easeOutCubic(seg(t, 28.4, 28.8));
-      dockOp = 1 - outP; dockTx = lerp(0, 36, outP);
+      dockOp = 1 - outP; dockTx = lerp(0, 30, outP);
     }
     $.wsFloatPin.style.opacity = String(fpOp.toFixed(3));
     $.wsFloatPin.style.left = fpX.toFixed(1) + 'px';
     $.wsFloatPin.style.top = fpY.toFixed(1) + 'px';
     $.wsFloatPinHud.textContent = fpPct + '%';
+    $.wsFloatPinHud.style.opacity = fpPct < 99 ? '1' : '0';
     $.wsDockMini.style.opacity = String(dockOp.toFixed(3));
     $.wsDockMini.style.transform = 'translate3d(' + dockTx.toFixed(1) + 'px,0,0)';
 
@@ -891,15 +916,15 @@
     else if (t < 7.35) { p = easeOutQuint(seg(t, 6.2, 7.35)); cx = lerp(360, 880, p); cy = lerp(174, 470, p); }
     else if (t < 8.65) { p = easeOutCubic(seg(t, 7.65, 8.65)); cx = lerp(438, 656, p); cy = lerp(236, 356, p); }
     else if (t < 9.75) { p = easeOutCubic(seg(t, 8.8, 9.7)); cx = lerp(780, 676, p); cy = lerp(390, 308, p); }
-    else if (t < 10.65) { p = easeOutQuint(seg(t, 9.85, 10.48)); cx = lerp(676, 792, p); cy = lerp(308, 496, p); }
-    else if (t < 12.35) { p = easeOutQuint(seg(t, 11.45, 12.2)); cx = lerp(792, 276, p); cy = lerp(496, 78, p); }
-    else if (t < 16.2) { p = easeOutQuint(seg(t, 15.25, 16.0)); cx = lerp(620, 804, p); cy = lerp(310, 160, p); }
-    else if (t < 18.0) { p = easeOutQuint(seg(t, 17.0, 17.85)); cx = lerp(804, 626, p); cy = lerp(160, 124, p); }
+    else if (t < 10.65) { p = easeOutQuint(seg(t, 9.85, 10.48)); cx = lerp(676, 862, p); cy = lerp(308, 496, p); }
+    else if (t < 12.35) { p = easeOutQuint(seg(t, 11.45, 12.2)); cx = lerp(862, 276, p); cy = lerp(496, 78, p); }
+    else if (t < 16.2) { p = easeOutQuint(seg(t, 15.25, 16.0)); cx = lerp(620, 834, p); cy = lerp(310, 182, p); }
+    else if (t < 18.0) { p = easeOutQuint(seg(t, 17.0, 17.85)); cx = lerp(834, 626, p); cy = lerp(182, 124, p); }
     else if (t < 18.9) { p = easeOutCubic(seg(t, 18.2, 18.85)); cx = lerp(626, 878, p); cy = lerp(124, 186, p); }
     else if (t < 20.0) { p = easeOutQuint(seg(t, 18.85, 19.9)); cx = lerp(878, 954, p); cy = lerp(186, 238, p); }
     else if (t < 21.35) { cx = 954; cy = 266; }
-    else if (t < 22.15) { p = easeOutQuint(seg(t, 21.35, 22.05)); cx = lerp(954, 1168, p); cy = lerp(266, 330, p); }
-    else if (t < 23.35) { p = easeOutQuint(seg(t, 22.45, 23.2)); cx = lerp(1168, 1118, p); cy = lerp(330, 672, p); }
+    else if (t < 22.15) { p = easeOutQuint(seg(t, 21.35, 22.05)); cx = lerp(954, 1168, p); cy = lerp(266, 326, p); }
+    else if (t < 23.35) { p = easeOutQuint(seg(t, 22.45, 23.2)); cx = lerp(1168, 1118, p); cy = lerp(326, 672, p); }
     else if (t < 24.75) { p = easeOutCubic(seg(t, 24.1, 24.6)); cx = lerp(1118, 1122, p); cy = lerp(672, 626, p); }
     else if (t < 25.95) { p = easeOutQuint(seg(t, 24.95, 25.8)); cx = lerp(1122, 126, p); cy = lerp(626, 300, p); }
     else if (t < 28.2) { p = easeOutQuint(seg(t, 26.2, 26.95)); cx = lerp(126, 216, p); cy = lerp(300, 294, p); }
@@ -911,10 +936,10 @@
     var typeP = seg(t, 0.15, 1.55);
     $.npTextarea.value = NP_BASE[state.lang] + T('npDemoTyping').slice(0, Math.floor(typeP * T('npDemoTyping').length));
     var count = Math.round(lerp(334, 464, typeP));
-    var saved = t >= 1.65;
+    var isMd = count >= 350;
     $.npSaveBtn.classList.toggle('is-pressed', t >= 1.6 && t < 1.85);
-    $.npThresholdPill.classList.toggle('is-md', saved);
-    $.npThresholdPill.textContent = saved ? T('npBadgeMd') : (count + ' ' + T('charsUnit'));
+    $.npStatus.classList.toggle('is-md', isMd);
+    $.npStatus.textContent = isMd ? (count + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (count + ' ' + T('charsUnit'));
 
     if (t < 2.2) {
       $.darkNotepad.style.display = 'flex';
@@ -931,8 +956,8 @@
     }
 
     var cx = 420, cy = 260, gOp = 0, p;
-    if (t < 1.65) { p = easeOutQuint(seg(t, 0.35, 1.55)); cx = lerp(420, 600, p); cy = lerp(260, 116, p); }
-    else if (t < 3.55) { p = easeOutQuint(seg(t, 2.35, 3.45)); cx = lerp(600, 198, p); cy = lerp(116, 178, p); }
+    if (t < 1.65) { p = easeOutQuint(seg(t, 0.35, 1.55)); cx = lerp(420, 582, p); cy = lerp(260, 140, p); }
+    else if (t < 3.55) { p = easeOutQuint(seg(t, 2.35, 3.45)); cx = lerp(582, 198, p); cy = lerp(140, 178, p); }
     else if (t < 6.15) { p = easeOutQuint(seg(t, 3.55, 6.08)); cx = lerp(198, 976, p); cy = lerp(178, 600, p); gOp = 1; }
     else if (t < 6.85) { p = easeOutCubic(seg(t, 6.22, 6.75)); cx = lerp(976, 1208, p); cy = lerp(600, 634, p); }
     else { p = easeOutQuint(seg(t, 6.95, 8.0)); cx = lerp(1208, 1080, p); cy = lerp(634, 420, p); }
@@ -974,45 +999,45 @@
       state.ocrTranslated = ocrState === 'b1b2-zh';
       renderOcrBlocks();
     }
-    var cx = 310, cy = 220, p;
-    if (t < 2.6) { p = easeOutQuint(seg(t, 0.45, 2.45)); cx = lerp(310, 845, p); cy = lerp(220, 324, p); }
-    else if (t < 4.25) { p = easeOutQuint(seg(t, 2.85, 4.02)); cx = lerp(845, 640, p); cy = lerp(324, 398, p); }
-    else if (t < 7.45) { cx = lerp(640, 722, easeOutCubic(seg(t, 6.1, 7.25))); cy = 398; }
-    else { p = easeOutQuint(seg(t, 7.55, 8.6)); cx = lerp(722, 780, p); cy = lerp(398, 456, p); }
+    var cx = 310, cy = 228, p;
+    if (t < 2.6) { p = easeOutQuint(seg(t, 0.45, 2.45)); cx = lerp(310, 845, p); cy = lerp(228, 336, p); }
+    else if (t < 4.25) { p = easeOutQuint(seg(t, 2.85, 4.02)); cx = lerp(845, 640, p); cy = lerp(336, 408, p); }
+    else if (t < 7.45) { cx = lerp(640, 718, easeOutCubic(seg(t, 6.1, 7.25))); cy = 408; }
+    else { p = easeOutQuint(seg(t, 7.55, 8.6)); cx = lerp(718, 780, p); cy = lerp(408, 466, p); }
     $.mdCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   }
 
   function renderDirectorPin(t) {
-    var px = 180, py = 124, pOp = 1.0, hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 44, popOp = 0, popTx = 10, p;
+    var px = 180, py = 124, pOp = 1.0, hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 32, popOp = 0, popTx = 6, p;
     if (t >= 0.95 && t < 2.15) {
       p = easeOutQuint(seg(t, 0.95, 2.1));
       px = lerp(180, 420, p); py = lerp(124, 212, p);
     } else if (t >= 2.15 && t < 4.45) {
       px = 420; py = 212;
-      pOp = lerp(1.0, 0.4, easeOutCubic(seg(t, 2.25, 3.85)));
-      hudPct = Math.round(pOp * 100); hudOp = 1;
+      hudPct = Math.round(lerp(100, 40, easeOutCubic(seg(t, 2.25, 3.85))) / 5) * 5;
+      pOp = hudPct / 100; hudOp = 1;
     } else if (t >= 4.45 && t < 6.05) {
-      pOp = lerp(0.4, 0.98, easeOutCubic(seg(t, 4.45, 4.85)));
-      hudPct = Math.round(pOp * 100); hudOp = t < 4.9 ? 1 : 0;
+      hudPct = Math.round(lerp(40, 100, easeOutCubic(seg(t, 4.45, 4.85))) / 5) * 5;
+      pOp = hudPct / 100; hudOp = t < 4.9 ? 1 : 0;
       p = easeOutQuint(seg(t, 4.85, 6.0));
       px = lerp(420, 868, p); py = lerp(212, 236, p);
     } else if (t >= 6.05 && t < 7.15) {
       glowOp = t < 6.45 ? easeOutCubic(seg(t, 5.95, 6.35)) : 1 - easeOutCubic(seg(t, 6.45, 6.8));
       var mp = easeOutQuint(seg(t, 6.1, 6.68));
-      px = lerp(868, 1236, mp); py = lerp(236, 308, mp); pOp = lerp(0.98, 0, mp);
-      var cp = easeOutQuint(seg(t, 6.5, 6.9));
-      capOp = cp; capTx = lerp(44, 0, cp);
+      px = lerp(868, 1244, mp); py = lerp(236, 309, mp); pOp = lerp(1.0, 0, mp);
+      var cp = easeOutQuint(seg(t, 6.5, 6.82));
+      capOp = cp; capTx = lerp(32, 0, cp);
     } else if (t >= 7.15 && t < 10.2) {
       pOp = 0; capOp = 1; capTx = 0;
-      if (t >= 7.55) {
-        var sp = easeOutQuint(seg(t, 7.55, 7.8));
-        popOp = sp; popTx = lerp(10, 0, sp);
+      if (t >= 7.64) {
+        var sp = easeOutQuint(seg(t, 7.64, 7.78));
+        popOp = sp; popTx = lerp(6, 0, sp);
       }
     } else if (t >= 10.2) {
-      var tp = easeOutCubic(seg(t, 10.2, 10.5));
-      popOp = 1 - tp; popTx = lerp(0, 10, tp);
-      var rp = easeOutQuint(seg(t, 10.5, 11.2));
-      capOp = 1 - rp; capTx = lerp(0, 44, rp);
+      var tp = easeOutCubic(seg(t, 10.2, 10.4));
+      popOp = 1 - tp; popTx = lerp(0, 6, tp);
+      var rp = easeOutQuint(seg(t, 10.45, 11.1));
+      capOp = 1 - rp; capTx = lerp(0, 32, rp);
       px = lerp(780, 180, rp); py = lerp(220, 124, rp); pOp = rp;
     }
 
@@ -1024,7 +1049,6 @@
     $.pinCard.style.left = px.toFixed(1) + 'px';
     $.pinCard.style.top = py.toFixed(1) + 'px';
     $.pinCard.style.opacity = String(pOp.toFixed(3));
-    $.pinCard.style.transform = 'none';
     $.pinHudPill.style.opacity = String(hudOp);
     $.pinHudPill.textContent = T('pinOpacityPrefix') + ' ' + hudPct + '%';
     $.dockGlowBar.style.opacity = String(glowOp.toFixed(3));
@@ -1039,9 +1063,9 @@
     else if (t < 2.15) { p = easeOutQuint(seg(t, 0.95, 2.1)); cx = lerp(326, 566, p); cy = lerp(142, 232, p); }
     else if (t < 4.55) { p = easeOutCubic(seg(t, 2.15, 2.45)); cx = lerp(566, 624, p); cy = lerp(232, 286, p); }
     else if (t < 6.05) { p = easeOutQuint(seg(t, 4.85, 6.0)); cx = lerp(624, 1080, p); cy = lerp(286, 256, p); }
-    else if (t < 7.6) { p = easeOutQuint(seg(t, 6.85, 7.5)); cx = lerp(1080, 1256, p); cy = lerp(256, 334, p); }
-    else if (t < 10.2) { cx = 1256; cy = 334; }
-    else { p = easeOutQuint(seg(t, 10.2, 11.0)); cx = lerp(1256, 980, p); cy = lerp(334, 420, p); }
+    else if (t < 7.6) { p = easeOutQuint(seg(t, 6.85, 7.5)); cx = lerp(1080, 1264, p); cy = lerp(256, 330, p); }
+    else if (t < 10.2) { cx = 1264; cy = 330; }
+    else { p = easeOutQuint(seg(t, 10.2, 11.0)); cx = lerp(1264, 980, p); cy = lerp(330, 420, p); }
     $.mdCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   }
 
@@ -1260,11 +1284,11 @@
     $.wsNewNoteBtn.addEventListener('click', function () {
       $.wsNpTitleInput.value = T('wsNpTitle');
       $.wsNpTextarea.value = T('wsNpBase');
-      syncNotepadBadge($.wsNpTextarea, $.wsNpThresholdPill);
+      syncNotepadStatus($.wsNpTextarea, $.wsNpStatus);
       $.wsQuickNotepad.classList.add('is-open');
       $.wsNpTextarea.focus();
     });
-    $.wsNpTextarea.addEventListener('input', function () { syncNotepadBadge($.wsNpTextarea, $.wsNpThresholdPill); });
+    $.wsNpTextarea.addEventListener('input', function () { syncNotepadStatus($.wsNpTextarea, $.wsNpStatus); });
     $.wsNpCloseBtn.addEventListener('click', function () { $.wsQuickNotepad.classList.remove('is-open'); $.wsNpTextarea.blur(); scheduleIdleResume(); });
     $.wsNpSaveBtn.addEventListener('click', function () {
       var text = $.wsNpTextarea.value.trim();
@@ -1294,7 +1318,7 @@
     $.wsCaptureBtn.addEventListener('click', function () {
       state.captureShapes = [{ type: 'rect', x: 78, y: 62, w: 218, h: 120 }];
       $.captureSel.style.left = '360px'; $.captureSel.style.top = '174px'; $.captureSel.style.width = '520px'; $.captureSel.style.height = '296px';
-      $.captureDim.textContent = '520 × 296';
+      $.captureDim.textContent = '520 × 296 px';
       $.captureToolbar.style.opacity = '1';
       redrawManualCapture();
       $.snipMask.classList.add('is-open');
@@ -1314,7 +1338,7 @@
       var h = Math.max(60, Math.abs(pt.y - manualCaptureDrag.startY));
       $.captureSel.style.left = x.toFixed(0) + 'px'; $.captureSel.style.top = y.toFixed(0) + 'px';
       $.captureSel.style.width = w.toFixed(0) + 'px'; $.captureSel.style.height = h.toFixed(0) + 'px';
-      $.captureDim.textContent = Math.round(w) + ' × ' + Math.round(h);
+      $.captureDim.textContent = Math.round(w) + ' × ' + Math.round(h) + ' px';
       $.captureSvg.setAttribute('viewBox', '0 0 ' + Math.round(w) + ' ' + Math.round(h));
     });
     $.snipMask.addEventListener('pointerup', function () { manualCaptureDrag = null; });
@@ -1332,7 +1356,7 @@
     $.capDoneBtn.addEventListener('click', function () {
       $.snipMask.classList.remove('is-open');
       if (state.category === 'workspaces') state.category = 'all';
-      state.items.unshift({ id: 'cap-' + Date.now(), kind: 'image', src: 'assets/thumb-annotate.webp', titleZh: '标注截图_' + (state.items.length + 1) + '.png', titleEn: 'capture-' + (state.items.length + 1) + '.png' });
+      state.items.unshift({ id: 'cap-' + Date.now(), kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'capture-' + (state.items.length + 1) + '.png', titleEn: 'capture-' + (state.items.length + 1) + '.png' });
       renderGalleries(true);
       showToast($.wsToast, T('toastCaptured'));
     });
@@ -1343,11 +1367,12 @@
       if (!open) {
         $.darkNotepad.style.opacity = '1';
         if (!$.npTextarea.value.trim()) $.npTextarea.value = NP_BASE[state.lang];
-        syncNotepadBadge($.npTextarea, $.npThresholdPill);
+        syncNotepadStatus($.npTextarea, $.npStatus);
         $.npTextarea.focus();
       }
     });
-    $.npTextarea.addEventListener('input', function () { syncNotepadBadge($.npTextarea, $.npThresholdPill); });
+    $.npCloseBtn.addEventListener('click', function () { $.darkNotepad.style.display = 'none'; $.npTextarea.blur(); scheduleIdleResume(); });
+    $.npTextarea.addEventListener('input', function () { syncNotepadStatus($.npTextarea, $.npStatus); });
     $.npSaveBtn.addEventListener('click', function () {
       var text = $.npTextarea.value.trim();
       if (!text) return;
@@ -1491,10 +1516,10 @@
     });
     $.pinCard.addEventListener('wheel', function (e) {
       e.preventDefault();
-      state.pinOpacity = clamp(state.pinOpacity + (e.deltaY > 0 ? -0.08 : 0.08), 0.25, 1.0);
+      state.pinOpacity = clamp(Math.round((state.pinOpacity + (e.deltaY > 0 ? -0.05 : 0.05)) * 20) / 20, 0.15, 1.0);
       syncPinManualVisual();
     }, { passive: false });
-    $.pinOpacitySlider.addEventListener('input', function () { state.pinOpacity = clamp(Number($.pinOpacitySlider.value) / 100, 0.25, 1.0); syncPinManualVisual(); });
+    $.pinOpacitySlider.addEventListener('input', function () { state.pinOpacity = clamp(Number($.pinOpacitySlider.value) / 100, 0.15, 1.0); syncPinManualVisual(); });
     $.dockCapsule.addEventListener('pointerenter', function () { if (state.manual && state.pinDocked) { state.pinHoverPop = true; syncPinManualVisual(); } });
     $.dockCapsule.addEventListener('pointerleave', function () { if (state.manual && state.pinDocked) { state.pinHoverPop = false; syncPinManualVisual(); } });
     $.dockCapsule.addEventListener('click', function () { state.pinDocked = false; state.pinHoverPop = false; state.pinPos = { x: 420, y: 180 }; syncPinManualVisual(); });
