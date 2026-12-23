@@ -1175,6 +1175,8 @@
 /* Authentic 3-Button Floating Live-Text Capsule */
 .ocr-capsule {
   position: absolute;
+  left: 50%;
+  top: 238px;
   z-index: 35;
   display: inline-flex;
   align-items: center;
@@ -1182,18 +1184,18 @@
   padding: 4px;
   border-radius: 9px;
   background: rgba(26, 28, 36, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 14px 32px rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 14px 32px rgba(0, 0, 0, 0.65);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(6px) scale(0.96);
+  transform: translate(-50%, 6px) scale(0.96);
   transition: opacity 180ms var(--md-ease), transform 180ms var(--md-ease);
 }
 
 .ocr-capsule.is-shown {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
+  transform: translate(-50%, 0) scale(1);
 }
 
 .ocr-cap-btn {

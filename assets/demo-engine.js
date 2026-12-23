@@ -438,10 +438,6 @@
      ========================================================================= */
   function buildDom() {
     root.innerHTML =
-      '<button type="button" class="md-replay-btn" id="mdReplayBtn">' +
-        '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>' +
-        '<span id="mdReplayLabel"></span>' +
-      '</button>' +
       '<div class="md-scaler" id="mdScaler">' +
         '<div class="md-camera" id="mdCamera">' +
           '<div class="md-wallpaper"></div>' +
@@ -587,7 +583,7 @@
                 '<div class="ocr-pin-paper" id="ocrPaper">' +
                   '<div class="ocr-scan-beam" id="ocrScanBeam"></div>' +
                   '<div id="ocrBlocksHost"></div>' +
-                  '<div class="ocr-capsule" id="ocrCapsule" style="left:210px;top:248px;">' +
+                  '<div class="ocr-capsule is-shown" id="ocrCapsule">' +
                     '<button type="button" class="ocr-cap-btn" id="ocrCopyBtn"></button>' +
                     '<button type="button" class="ocr-cap-btn is-primary" id="ocrTranslateBtn"></button>' +
                     '<button type="button" class="ocr-cap-btn" id="ocrSaveNoteBtn"></button>' +
@@ -1299,14 +1295,13 @@
     }
     applyCamera(cScale, cX, cY, fade);
 
-    var ocrState = t < 0.75 ? 'none'
-      : t < 1.55 ? 'b1'
-      : t < 3.65 ? 'b1b2'
+    var ocrState = t < 1.15 ? 'b1'
+      : t < 3.45 ? 'b1b2'
       : 'b1b2-zh';
     if (ocrState !== lastOcrDemoState) {
       lastOcrDemoState = ocrState;
       state.ocrSelected = {
-        b1: ocrState !== 'none',
+        b1: true,
         b2: ocrState === 'b1b2' || ocrState === 'b1b2-zh',
         b3: false
       };
@@ -1362,24 +1357,24 @@
   }
 
   /* =========================================================================
-     SCENE 4 AUTO-DIRECTOR: IDE + LIGHT PIN + WHEEL OPACITY + MAGNETIC DOCK (8.2s)
+     SCENE 4 AUTO-DIRECTOR: IDE + LIGHT PIN + WHEEL OPACITY + MAGNETIC DOCK (7.4s)
      ========================================================================= */
   function renderDirectorPin(t) {
-    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.75, 8.2)));
+    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.0, 7.4)));
 
     var cScale = 1.0, cX = 640, cY = 360, p;
-    if (t < 1.2) {
+    if (t < 0.85) {
       cScale = 1.0;
-    } else if (t < 2.9) {
-      p = easeInOutCubic(seg(t, 1.55, 2.25));
+    } else if (t < 2.75) {
+      p = easeInOutCubic(seg(t, 1.15, 1.85));
       cScale = lerp(1.0, 1.16, p); cX = lerp(640, 630, p); cY = lerp(360, 330, p);
-    } else if (t < 4.9) {
-      p = easeInOutCubic(seg(t, 3.25, 4.35));
+    } else if (t < 4.35) {
+      p = easeInOutCubic(seg(t, 2.95, 3.9));
       cScale = lerp(1.16, 1.15, p); cX = lerp(630, 1020, p); cY = lerp(330, 336, p);
-    } else if (t < 7.1) {
+    } else if (t < 6.45) {
       cScale = 1.15; cX = 1020; cY = 336;
     } else {
-      p = easeInOutCubic(seg(t, 7.1, 7.95));
+      p = easeInOutCubic(seg(t, 6.45, 7.2));
       cScale = lerp(1.15, 1.0, p); cX = lerp(1020, 640, p); cY = lerp(336, 360, p);
     }
     applyCamera(cScale, cX, cY, fade);
@@ -1393,52 +1388,57 @@
     var px = 176, py = 112, pOp = 1.0, pScale = 1.0, pTilt = 0;
     var hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 48, popOp = 0, popScale = 0.88, popTx = 14;
 
-    if (t < 1.2) {
+    if (t < 0.8) {
       px = 176; py = 112;
-    } else if (t < 1.8) {
-      p = easeOutCubic(seg(t, 1.2, 1.8));
+    } else if (t < 1.45) {
+      p = easeOutCubic(seg(t, 0.8, 1.45));
       px = lerp(176, 412, p); py = lerp(112, 214, p);
       pTilt = -1.4 * Math.sin(p * Math.PI);
-    } else if (t < 2.95) {
+    } else if (t < 2.75) {
       px = 412; py = 214;
-      p = easeInOutCubic(seg(t, 1.85, 2.75));
+      p = easeInOutCubic(seg(t, 1.5, 2.45));
       pOp = lerp(1.0, 0.4, p);
       hudPct = Math.round(pOp * 100);
       hudOp = 1;
-    } else if (t < 4.0) {
-      var opP = easeOutCubic(seg(t, 2.95, 3.25));
+    } else if (t < 3.65) {
+      var opP = easeOutCubic(seg(t, 2.75, 3.05));
       pOp = lerp(0.4, 0.98, opP);
       hudPct = Math.round(pOp * 100);
-      hudOp = t < 3.3 ? 1 : 0;
-      var dp = easeInOutCubic(seg(t, 3.25, 3.98));
+      hudOp = t < 3.1 ? 1 : 0;
+      var dp = easeInOutCubic(seg(t, 3.0, 3.65));
       px = lerp(412, 860, dp); py = lerp(214, 240, dp);
       pTilt = 1.7 * Math.sin(dp * Math.PI);
-    } else if (t < 4.9) {
-      glowOp = t < 4.2 ? easeOutCubic(seg(t, 3.95, 4.18)) : 1 - easeOutCubic(seg(t, 4.2, 4.5));
-      var mp = easeInOutCubic(seg(t, 4.08, 4.5));
+    } else if (t < 4.4) {
+      glowOp = t < 3.9 ? easeOutCubic(seg(t, 3.6, 3.85)) : 1 - easeOutCubic(seg(t, 3.9, 4.15));
+      var mp = easeInOutCubic(seg(t, 3.72, 4.15));
       px = lerp(860, 1244, mp); py = lerp(240, 306, mp);
       pScale = lerp(1.0, 0.14, mp); pOp = lerp(0.98, 0, mp);
-      var cp = easeOutBack(seg(t, 4.3, 4.68));
+      var cp = easeOutBack(seg(t, 3.95, 4.32));
       capOp = clamp01(cp); capTx = lerp(48, 0, clamp01(cp));
-    } else if (t < 7.1) {
+    } else if (t < 6.45) {
       pOp = 0; capOp = 1; capTx = 0;
-      if (t >= 5.2) {
-        var sp = easeOutBack(seg(t, 5.2, 5.56));
-        popOp = easeOutCubic(seg(t, 5.2, 5.44));
+      if (t >= 4.65) {
+        var sp = easeOutBack(seg(t, 4.65, 5.02));
+        popOp = easeOutCubic(seg(t, 4.65, 4.92));
         popScale = lerp(0.88, 1.0, clamp01(sp));
         popTx = lerp(16, 0, clamp01(sp));
       }
     } else {
-      var tp = easeInOutCubic(seg(t, 7.1, 7.45));
+      var tp = easeInOutCubic(seg(t, 6.45, 6.75));
       popOp = 1 - tp; popScale = lerp(1.0, 0.9, tp); popTx = lerp(0, 14, tp);
-      var rp = easeInOutCubic(seg(t, 7.35, 7.95));
+      var rp = easeInOutCubic(seg(t, 6.65, 7.25));
       capOp = 1 - rp; capTx = lerp(0, 48, rp);
       px = lerp(780, 176, rp); py = lerp(220, 112, rp);
       pOp = rp; pScale = lerp(0.86, 1.0, rp);
     }
 
+    state.pinPos.x = px;
+    state.pinPos.y = py;
+    state.pinOpacity = pOp > 0.1 ? pOp : 1.0;
+    state.pinDocked = capOp > 0.5;
+
     if (pinCard) {
-      pinCard.style.pointerEvents = 'auto';
+      pinCard.style.pointerEvents = pOp > 0.1 ? 'auto' : 'none';
       pinCard.style.left = px.toFixed(1) + 'px';
       pinCard.style.top = py.toFixed(1) + 'px';
       pinCard.style.opacity = String(pOp.toFixed(3));
@@ -1460,34 +1460,34 @@
     }
 
     var cx = 680, cy = 440;
-    if (t < 1.2) {
-      p = easeOutCubic(seg(t, 0.15, 1.15));
+    if (t < 0.8) {
+      p = easeOutCubic(seg(t, 0.1, 0.78));
       cx = lerp(680, 326, p); cy = lerp(440, 130, p);
-    } else if (t < 1.8) {
-      p = easeOutCubic(seg(t, 1.2, 1.8));
+    } else if (t < 1.45) {
+      p = easeOutCubic(seg(t, 0.8, 1.45));
       cx = lerp(326, 566, p); cy = lerp(130, 234, p);
-    } else if (t < 2.95) {
-      p = easeOutCubic(seg(t, 1.8, 2.0));
+    } else if (t < 2.75) {
+      p = easeOutCubic(seg(t, 1.45, 1.65));
       cx = lerp(566, 624, p); cy = lerp(234, 290, p);
-    } else if (t < 4.0) {
-      p = easeInOutCubic(seg(t, 3.25, 3.98));
+    } else if (t < 3.65) {
+      p = easeInOutCubic(seg(t, 3.0, 3.65));
       cx = lerp(624, 1080, p); cy = lerp(290, 260, p);
-    } else if (t < 5.25) {
-      p = easeInOutCubic(seg(t, 4.8, 5.2));
+    } else if (t < 4.7) {
+      p = easeInOutCubic(seg(t, 4.25, 4.65));
       cx = lerp(1080, 1256, p); cy = lerp(260, 332, p);
-    } else if (t < 7.1) {
+    } else if (t < 6.45) {
       cx = 1256; cy = 332;
     } else {
-      p = easeOutCubic(seg(t, 7.1, 7.7));
+      p = easeOutCubic(seg(t, 6.45, 7.0));
       cx = lerp(1256, 980, p); cy = lerp(332, 420, p);
     }
 
     cursorEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-    var r1 = applyRipple(t, 1.2, 326, 130);
-    var r2 = !r1 && applyRipple(t, 3.25, 624, 290);
+    var r1 = applyRipple(t, 0.8, 326, 130);
+    var r2 = !r1 && applyRipple(t, 3.0, 624, 290);
     if (!r1 && !r2) rippleEl.style.opacity = '0';
 
-    if (t >= 1.85 && t <= 2.85) {
+    if (t >= 1.5 && t <= 2.65) {
       wheelPillEl.style.opacity = '1';
       wheelPillEl.style.transform = 'translate3d(' + (cx + 22).toFixed(1) + 'px,' + (cy - 6).toFixed(1) + 'px,0)';
       wheelTextEl.textContent = T('wheelPrefix') + ' · ' + hudPct + '%';
@@ -1499,15 +1499,20 @@
   /* =========================================================================
      Manual Takeover Transition & Real Hands-On Interactions
      ========================================================================= */
-  function enterManualMode() {
+  function enterManualMode(target) {
     if (state.manual) return;
     state.manual = true;
     root.classList.add('is-manual');
+    if (replayBtn) {
+      replayBtn.classList.add('is-visible');
+      replayBtn.setAttribute('aria-hidden', 'false');
+    }
     rippleEl.style.opacity = '0';
     wheelPillEl.style.opacity = '0';
 
     var capOverlay = document.getElementById('snipMask');
-    if (capOverlay && state.tab === 'workspace') capOverlay.classList.remove('is-open');
+    var clickedCap = target && target.closest && target.closest('#snipMask');
+    if (capOverlay && state.tab === 'workspace' && !clickedCap) capOverlay.classList.remove('is-open');
 
     if (state.tab === 'workspace') {
       state.search = '';
@@ -1516,8 +1521,9 @@
     }
 
     var notepad = document.getElementById('darkNotepad');
+    var clickedNotepad = target && target.closest && target.closest('#darkNotepad');
     if (notepad && state.tab === 'md') {
-      notepad.style.display = 'none';
+      notepad.style.display = clickedNotepad ? 'flex' : 'none';
       notepad.style.opacity = '1';
       notepad.style.transform = 'none';
     }
@@ -1534,10 +1540,10 @@
     }
 
     if (state.tab === 'pin') {
-      state.pinPos = { x: 240, y: 146 };
-      state.pinOpacity = 1.0;
-      state.pinDocked = false;
-      state.pinHoverPop = false;
+      if (!state.pinDocked) {
+        state.pinPos.x = clamp(state.pinPos.x, 40, 780);
+        state.pinPos.y = clamp(state.pinPos.y, 40, 320);
+      }
       var glowBar = document.getElementById('dockGlowBar');
       if (glowBar) glowBar.style.opacity = '0';
       syncPinManualVisual();
@@ -1548,6 +1554,9 @@
       if (beam) beam.style.opacity = '0';
       var fly = document.getElementById('ocrFlyChip');
       if (fly) fly.style.opacity = '0';
+      if (!OCR_BLOCKS.some(function (b) { return !!state.ocrSelected[b.id]; })) {
+        state.ocrSelected = { b1: true, b2: true, b3: false };
+      }
       renderOcrBlocks();
     }
 
@@ -1557,6 +1566,10 @@
   function resumeDirector() {
     state.manual = false;
     root.classList.remove('is-manual');
+    if (replayBtn) {
+      replayBtn.classList.remove('is-visible');
+      replayBtn.setAttribute('aria-hidden', 'true');
+    }
     directorTime = 0;
     lastTs = null;
     lastWsDemoPhase = '';
@@ -1646,7 +1659,7 @@
 
     root.addEventListener('pointerdown', function (e) {
       if (e.target.closest('#mdReplayBtn')) return;
-      enterManualMode();
+      enterManualMode(e.target);
     }, true);
 
     root.addEventListener('click', function (e) {
@@ -2071,7 +2084,7 @@
   /* =========================================================================
      Main 60fps Loop + Viewport Intersection Pausing
      ========================================================================= */
-  var DURATIONS = { workspace: 8.4, md: 8.2, ocr: 8.0, pin: 8.2 };
+  var DURATIONS = { workspace: 8.4, md: 8.2, ocr: 8.0, pin: 7.4 };
 
   function tick(ts) {
     if (!state.visible) {
@@ -2079,7 +2092,7 @@
       return;
     }
     if (lastTs === null) lastTs = ts;
-    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    var dt = Math.min(0.35, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
 
     if (state.manual) {

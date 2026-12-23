@@ -350,13 +350,47 @@ html[lang="en"] .hero-subtitle {
   box-shadow: 0 1px 0 var(--stage-rim) inset, var(--stage-shadow);
 }
 
-/* Pure 4-Tab Bar Below Stage — Zero Redundant Descriptions or Shortcut Badges */
+/* Pure 4-Tab Bar Below Stage — Quiet Replay Pill Appears Only On Manual Takeover */
 .stage-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 18px;
   padding: 0 10px;
+  min-height: 32px;
+}
+
+.stage-replay-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), color 150ms ease, border-color 150ms ease;
+}
+
+.stage-replay-btn.is-visible {
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+.stage-replay-btn:hover {
+  opacity: 1;
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .stage-tabs {
@@ -768,13 +802,27 @@ html[lang="en"] .doc-title {
   }
 
   .stage-bar {
-    justify-content: flex-start;
+    justify-content: space-between;
+    gap: 10px;
     padding: 0 4px;
   }
 
   .stage-tabs {
-    width: 100%;
-    gap: 22px;
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    gap: 18px;
+  }
+
+  .stage-replay-btn {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    display: none;
+  }
+
+  .stage-replay-btn.is-visible {
+    display: inline-flex;
   }
 
   .arch-section {
