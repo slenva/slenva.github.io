@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN"
-      data-title-zh="Slenva · 截图，但不只是截图"
-      data-title-en="Slenva · Screenshot, and beyond">
+      data-title-zh="Slenva · 屏幕上下文，一拖即入对话"
+      data-title-en="Slenva · Screen context, straight into chat">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slenva · 截图，但不只是截图</title>
-  <meta name="description" content="捕捉屏幕上的一切，留住碎片化的思考。专为 Windows 11 打造的轻量级截图、桌面图钉、Fluent 便签与进程内离线 PP-OCRv5 识文工具。">
+  <title>Slenva · 屏幕上下文，一拖即入对话</title>
+  <meta name="description" content="面向 AI 时代多窗口工作流的 Windows 11 桌面上下文中转台：截图、短文本与长文档按场景自动分流为纯文本或 Markdown，一拖即入任意 AI 对话窗口。">
   <meta name="theme-color" content="#070709">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Slenva · 截图，但不只是截图">
-  <meta property="og:description" content="捕捉屏幕上的一切，留住碎片化的思考。专为 Windows 11 打造的轻量级截图、桌面图钉与离线识文工具。">
+  <meta property="og:title" content="Slenva · 屏幕上下文，一拖即入对话">
+  <meta property="og:description" content="截图、短文本与长文档按场景自动分流为纯文本或 Markdown，一拖即入任意 AI 对话窗口。">
   <meta property="og:url" content="https://slenva.github.io/">
   <meta property="og:image" content="https://slenva.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v5a">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v6">
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +27,7 @@
       </a>
 
       <div class="header-controls">
-        <a class="header-nav-link" href="#questions" data-zh="常见问题" data-en="Questions">常见问题</a>
+        <a class="header-nav-link" href="#routing" data-zh="机制与问答" data-en="How it works">机制与问答</a>
         <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
       </div>
     </div>
@@ -38,10 +38,10 @@
       <div class="wrap-wide">
         <div class="hero-top">
           <div class="hero-headline-col">
-            <h1 class="hero-title" data-zh="截图，但不只是截图。" data-en="Screenshot, and beyond.">截图，但不只是截图。</h1>
+            <h1 class="hero-title" data-zh="屏幕上下文，一拖即入对话。" data-en="Screen context, straight into chat.">屏幕上下文，一拖即入对话。</h1>
             <p class="hero-subtitle"
-               data-zh="捕捉屏幕上的一切，留住碎片化的思考。"
-               data-en="Capture everything on screen, keep your fleeting thoughts.">捕捉屏幕上的一切，留住碎片化的思考。</p>
+               data-zh="为 AI 时代的多窗口工作流而生：截图、片段与长文按场景自动分流为纯文本或 Markdown，拖进任意对话窗口即用。"
+               data-en="Built for multi-window AI workflows. Captures, snippets, and long docs auto-route as plain text or Markdown, ready to drag straight into any chat.">为 AI 时代的多窗口工作流而生：截图、片段与长文按场景自动分流为纯文本或 Markdown，拖进任意对话窗口即用。</p>
           </div>
 
           <div class="install-box" aria-label="Download Slenva">
@@ -89,49 +89,75 @@
               <button type="button" id="stageZoomBtn" class="stage-img-btn"
                       data-aria-zh="点击查看大图" data-aria-en="Click to inspect full screenshot"
                       aria-label="点击查看大图">
-                <img id="stageImg" class="stage-img" src="assets/05-dashboard-dark.webp" alt="Slenva Windows 11 夜间工作台" width="1920" height="1080" fetchpriority="high">
+                <img id="stageImg" class="stage-img" src="assets/05-dashboard-dark.webp" alt="Slenva AI 桌面上下文工作台" width="1920" height="1080" fetchpriority="high">
               </button>
             </div>
           </div>
 
           <div class="stage-bar">
-            <div class="stage-tabs" role="tablist" data-aria-zh="核心界面视图" data-aria-en="Product views" aria-label="核心界面视图">
-              <button type="button" class="stage-tab" role="tab" data-stage-view="workspace" aria-selected="true" data-zh="工作台" data-en="Workspace">工作台</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="annotate" aria-selected="false" data-zh="矢量标注" data-en="Annotations">矢量标注</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="图钉识文" data-en="Pin &amp; OCR">图钉识文</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="notes" aria-selected="false" data-zh="便签文档" data-en="Notes">便签文档</button>
+            <div class="stage-tabs" role="tablist" data-aria-zh="工作流视图" data-aria-en="Workflow views" aria-label="工作流视图">
+              <button type="button" class="stage-tab" role="tab" data-stage-view="workspace" aria-selected="true" data-zh="上下文台" data-en="Context Tray">上下文台</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="routing" aria-selected="false" data-zh="文本 / MD 分流" data-en="Text / MD Split">文本 / MD 分流</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="离线提字" data-en="Offline Extract">离线提字</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="capture" aria-selected="false" data-zh="瞬时捕获" data-en="Quick Capture">瞬时捕获</button>
             </div>
 
             <div class="stage-meta-right">
-              <span id="stageCaption">原生夜间工作台 · 点击放大原图</span>
+              <span id="stageCaption">截图、片段与长文统一收拢 · 任意卡片一拖即入 AI 对话窗</span>
               <button type="button" id="keycapSnap" class="keycap-btn"
-                      data-aria-zh="触发取景框快门预览" data-aria-en="Trigger capture shutter preview"
-                      aria-label="触发取景框快门预览">Ctrl + Alt + A</button>
+                      data-aria-zh="触发捕获就绪预览" data-aria-en="Trigger capture ready preview"
+                      aria-label="触发捕获就绪预览">Ctrl + Alt + A</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="questions" class="arch-section">
+    <section id="routing" class="arch-section">
       <div class="wrap-narrow">
         <div class="arch-block">
           <div class="spec-row">
             <div class="spec-cell">
-              <span class="spec-num">14 ms</span>
-              <span class="spec-label" data-zh="截屏唤醒" data-en="Capture launch">截屏唤醒</span>
+              <span class="spec-num" data-zh="&lt; 350 字" data-en="&lt; 350 chars">&lt; 350 字</span>
+              <span class="spec-label" data-zh="直贴纯文本 · 零路径污染" data-en="Clean plain-text drop">直贴纯文本 · 零路径污染</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-num">112 ms</span>
-              <span class="spec-label" data-zh="离线 PP-OCRv5" data-en="Offline PP-OCRv5">离线 PP-OCRv5</span>
+              <span class="spec-num" data-zh="&ge; 350 字" data-en="&ge; 350 chars">&ge; 350 字</span>
+              <span class="spec-label" data-zh="自动转 .md 附件 · 阈值可调" data-en="Auto .md file · Configurable">自动转 .md 附件 · 阈值可调</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-num">PNG + MD</span>
-              <span class="spec-label" data-zh="本地开放格式" data-en="Open local files">本地开放格式</span>
+              <span class="spec-num">0.05 ms</span>
+              <span class="spec-label" data-zh="NTFS 零拷贝直拖 .png" data-en="Zero-copy NTFS .png drop">NTFS 零拷贝直拖 .png</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-num">0 · 0</span>
-              <span class="spec-label" data-zh="零账号 · 零遥测" data-en="No account · No telemetry">零账号 · 零遥测</span>
+              <span class="spec-num" data-zh="100% 本地" data-en="100% Local">100% 本地</span>
+              <span class="spec-label" data-zh="离线 OCR · 零账号零云端" data-en="Offline OCR · Zero cloud">离线 OCR · 零账号零云端</span>
+            </div>
+          </div>
+
+          <div class="route-grid">
+            <div class="route-cell">
+              <span class="route-tag">TEXT &rarr; INPUT</span>
+              <h2 class="route-title" data-zh="短片段直落对话框" data-en="Snippets land as clean text">短片段直落对话框</h2>
+              <p class="route-desc"
+                 data-zh="低于阈值时自动隐藏文件句柄，拖进输入框直接贴入纯文本，绝不糊进临时路径；按住 Ctrl 可强制按文件拖出。"
+                 data-en="Below your threshold, Slenva drops pure text directly into chat inputs without leaking temp paths. Hold Ctrl to force a file drop.">低于阈值时自动隐藏文件句柄，拖进输入框直接贴入纯文本，绝不糊进临时路径；按住 Ctrl 可强制按文件拖出。</p>
+            </div>
+
+            <div class="route-cell">
+              <span class="route-tag">DOC &rarr; .MD FILE</span>
+              <h2 class="route-title" data-zh="长文自动升格 Markdown" data-en="Long context routes as .md">长文自动升格 Markdown</h2>
+              <p class="route-desc"
+                 data-zh="长文本或含 Markdown 结构的内容自动落盘为标准 .md，拖给 ChatGPT、Claude 或 Cursor 时作为附件挂载，不撑爆输入框。"
+                 data-en="Long or structured notes materialize as standard .md files. Drag them into ChatGPT, Claude, or Cursor as clean attachments.">长文本或含 Markdown 结构的内容自动落盘为标准 .md，拖给 ChatGPT、Claude 或 Cursor 时作为附件挂载，不撑爆输入框。</p>
+            </div>
+
+            <div class="route-cell">
+              <span class="route-tag">CAPTURE &rarr; .PNG / OCR</span>
+              <h2 class="route-title" data-zh="截图图钉皆可外拖" data-en="Captures &amp; pins drag anywhere">截图图钉皆可外拖</h2>
+              <p class="route-desc"
+                 data-zh="工作台卡片与桌面置顶图钉均支持直接拖进对话窗或 IDE；也能原地离线 PP-OCRv5 划词提字，省去反复上传原图。"
+                 data-en="Drag any tray card or floating desktop pin directly into chat or IDEs, or pull text offline with PP-OCRv5 before sending.">工作台卡片与桌面置顶图钉均支持直接拖进对话窗或 IDE；也能原地离线 PP-OCRv5 划词提字，省去反复上传原图。</p>
             </div>
           </div>
 
@@ -142,52 +168,52 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span data-zh="Slenva 是免费的吗？" data-en="Is Slenva free?">Slenva 是免费的吗？</span>
+              <span data-zh="为什么按字数自动区分纯文本与 Markdown？" data-en="Why auto-split between plain text and Markdown?">为什么按字数自动区分纯文本与 Markdown？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-zh="免费提供给 Windows 11 用户使用，无广告、无订阅捆绑。Slenva 为闭源专有软件，保留所有权利。"
-                   data-en="Free for Windows 11 users with no ads and no subscriptions. Slenva is proprietary closed-source software with all rights reserved.">免费提供给 Windows 11 用户使用，无广告、无订阅捆绑。Slenva 为闭源专有软件，保留所有权利。</p>
+                <p data-zh="和 AI 对话时，几句话直接贴进输入框最高效，而大段日志、代码或文档贴进输入栏会挤爆排版并丢失结构。Slenva 默认以 350 字为界（可在设置中 10～100,000 自由调整），短内容直贴纯文本，长内容自动以 .md 文件随拖随传。"
+                   data-en="Short prompts belong inline in the chat box, while long logs or specs break formatting when pasted raw. Slenva defaults to 350 chars (configurable from 10 to 100,000), dropping short items as plain text and longer context as clean .md attachments.">和 AI 对话时，几句话直接贴进输入框最高效，而大段日志、代码或文档贴进输入栏会挤爆排版并丢失结构。Slenva 默认以 350 字为界（可在设置中 10～100,000 自由调整），短内容直贴纯文本，长内容自动以 .md 文件随拖随传。</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span data-zh="核心功能是否完全离线运行？" data-en="Does it run completely offline?">核心功能是否完全离线运行？</span>
+              <span data-zh="支持拖进哪些 AI 对话窗口与桌面软件？" data-en="Which AI chats and desktop apps support drag-and-drop?">支持拖进哪些 AI 对话窗口与桌面软件？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-zh="核心截图、桌面图钉、便签与内置中英 PP-OCRv5 全部在本机离线运行，图片与笔记从不上传云端。仅在您主动使用在线翻译或下载多语种扩展 OCR 模型包时发起网络请求。"
-                   data-en="Core screen capture, desktop pins, notes, and built-in English/Chinese PP-OCRv5 run 100% locally offline. Network access is triggered only when you invoke online translation or download optional OCR language packs.">核心截图、桌面图钉、便签与内置中英 PP-OCRv5 全部在本机离线运行，图片与笔记从不上传云端。仅在您主动使用在线翻译或下载多语种扩展 OCR 模型包时发起网络请求。</p>
+                <p data-zh="基于 Windows 标准 OLE 拖放协议构建，直接支持 Chrome / Edge 中的 ChatGPT、Claude、Gemini、DeepSeek，以及 Cursor、VS Code、飞书、微信与资源管理器。任何接受文本或文件拖入的窗口皆可即拖即用。"
+                   data-en="Built on native Windows OLE Drag &amp; Drop. Works directly with ChatGPT, Claude, Gemini, and DeepSeek in any browser, plus Cursor, VS Code, Slack, and File Explorer, anywhere text or files can be dropped.">基于 Windows 标准 OLE 拖放协议构建，直接支持 Chrome / Edge 中的 ChatGPT、Claude、Gemini、DeepSeek，以及 Cursor、VS Code、飞书、微信与资源管理器。任何接受文本或文件拖入的窗口皆可即拖即用。</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span data-zh="运行 .exe 安装包出现 SmartScreen 提示怎么办？" data-en="Why does Windows SmartScreen appear on the .exe installer?">运行 .exe 安装包出现 SmartScreen 提示怎么办？</span>
+              <span data-zh="数据安全吗？核心能力是否完全离线？" data-en="Is my context private and offline?">数据安全吗？核心能力是否完全离线？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-zh="独立直装包暂未购置商业代码签名证书，首次运行点击「更多信息 → 仍要运行」即可。您可在 GitHub Releases 核对 SHA-256 校验值，或待 Microsoft Store 官方签名版过审后直接安装。"
-                   data-en="The standalone installer is not yet signed with a commercial certificate. Click More info → Run anyway on first launch, verify the SHA-256 checksum on GitHub Releases, or install the Microsoft Store edition once certified.">独立直装包暂未购置商业代码签名证书，首次运行点击「更多信息 → 仍要运行」即可。您可在 GitHub Releases 核对 SHA-256 校验值，或待 Microsoft Store 官方签名版过审后直接安装。</p>
+                <p data-zh="所有截图（.png）与文档（.md）仅保存于您的本机目录，内置中英 PP-OCRv5 识文 100% 本地离线执行，无账号、无遥测、无云端中转。仅在您主动使用在线翻译或下载多语种扩展模型时发起网络请求。"
+                   data-en="All captures (.png) and docs (.md) stay exclusively on your local disk, and built-in PP-OCRv5 runs 100% offline with zero accounts or telemetry. Network access occurs only when you explicitly invoke online translation or download extra OCR packs.">所有截图（.png）与文档（.md）仅保存于您的本机目录，内置中英 PP-OCRv5 识文 100% 本地离线执行，无账号、无遥测、无云端中转。仅在您主动使用在线翻译或下载多语种扩展模型时发起网络请求。</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span data-zh="文件保存在哪里？为什么仅支持 Windows 11？" data-en="Where are my files stored, and why Windows 11 only?">文件保存在哪里？为什么仅支持 Windows 11？</span>
+              <span data-zh="免费提供吗？运行 .exe 出现 SmartScreen 提示怎么办？" data-en="Is it free, and why does SmartScreen appear on the .exe?">免费提供吗？运行 .exe 出现 SmartScreen 提示怎么办？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-zh="所有截图（.png）与笔记（.md）均以开放格式保存在本机数据目录，可在设置中一键打开并自由备份。Slenva 深度集成 Windows 11 原生 Mica(2) 材质与 DWM 合成，专注单一系统以保证纯净与流畅。"
-                   data-en="Every capture (.png) and note (.md) stays in your local data folder with zero cloud lock-in. Slenva builds directly on Windows 11 Mica(2) materials and DWM composition for native speed and clarity.">所有截图（.png）与笔记（.md）均以开放格式保存在本机数据目录，可在设置中一键打开并自由备份。Slenva 深度集成 Windows 11 原生 Mica(2) 材质与 DWM 合成，专注单一系统以保证纯净与流畅。</p>
+                <p data-zh="免费提供给 Windows 11 用户，无广告无订阅（闭源专有软件，保留所有权利）。独立直装包暂未购置商业代码签名证书，首次运行点「更多信息 → 仍要运行」即可，亦可在 GitHub Releases 核验 SHA-256 或待 Microsoft Store 官方签名版过审后直接安装。"
+                   data-en="Free for Windows 11 with no ads or subscriptions (proprietary software, all rights reserved). The standalone .exe is not yet commercially signed; click More info → Run anyway, verify SHA-256 on GitHub Releases, or install via Microsoft Store once certified.">免费提供给 Windows 11 用户，无广告无订阅（闭源专有软件，保留所有权利）。独立直装包暂未购置商业代码签名证书，首次运行点「更多信息 → 仍要运行」即可，亦可在 GitHub Releases 核验 SHA-256 或待 Microsoft Store 官方签名版过审后直接安装。</p>
               </div>
             </div>
           </div>
@@ -225,6 +251,6 @@
     </div>
   </div>
 
-  <script src="assets/site.js?v=0.4.1-v5a"></script>
+  <script src="assets/site.js?v=0.4.1-v6"></script>
 </body>
 </html>

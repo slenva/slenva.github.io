@@ -6,23 +6,23 @@
   var VIEW_META = {
     workspace: {
       src: 'assets/05-dashboard-dark.webp',
-      zh: '原生夜间工作台 · 点击放大原图',
-      en: 'Native dark workspace · Click to zoom'
+      zh: '截图、片段与长文统一收拢 · 任意卡片一拖即入 AI 对话窗',
+      en: 'Captures, snippets & docs in one tray · Drag straight into any AI chat'
     },
-    annotate: {
-      src: 'assets/02-capture-annotation.webp',
-      zh: '14 ms 唤醒 · 窗口吸附与纯矢量标注',
-      en: '14 ms launch · Window snap & vector markup'
+    routing: {
+      src: 'assets/04-fluent-notepad-markdown.webp',
+      zh: '< 350 字直贴纯文本 · ≥ 350 字自动转 .md 附件（阈值可调）',
+      en: '< 350 chars drops as plain text · ≥ 350 chars routes as .md file'
     },
     ocr: {
       src: 'assets/03-pin-ocr-livetext.webp',
-      zh: '112 ms 离线 PP-OCRv5 · 图钉原位识文',
-      en: '112 ms offline PP-OCRv5 · Live Text on pins'
+      zh: '112 ms 本地离线 PP-OCRv5 · 截图原地提字再拖入对话',
+      en: '112 ms offline PP-OCRv5 · Extract text from screenshots before sending'
     },
-    notes: {
-      src: 'assets/04-fluent-notepad-markdown.webp',
-      zh: '对照图钉写笔记 · 本地 .png / .md 同步',
-      en: 'Markdown beside pins · Open local .png & .md'
+    capture: {
+      src: 'assets/02-capture-annotation.webp',
+      zh: '14 ms 唤醒截取报错或界面 · 标出重点直拖原图 .png',
+      en: '14 ms capture · Mark the issue and drop crisp .png directly'
     }
   };
 
@@ -142,8 +142,8 @@
       stage.classList.add('is-snapping');
       if (toast) {
         toast.textContent = currentLang === 'en'
-          ? '1920 × 1080 · Captured'
-          : '1920 × 1080 · 已定格';
+          ? 'Ready to drop · .png / .md / text'
+          : '已捕获就绪 · 可直接拖入对话窗';
         toast.classList.add('is-shown');
       }
       clearTimeout(snapTimer);
