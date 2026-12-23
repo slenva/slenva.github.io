@@ -13,7 +13,7 @@
   }
 
   var currentLang = detectInitialLang();
-  var currentTheme = 'dark';
+  var currentTheme = 'default';
 
   function applyLanguage(lang) {
     currentLang = lang === 'en' ? 'en' : 'zh';
@@ -60,7 +60,7 @@
   function updateThemeCaption() {
     var caption = document.getElementById('themeCaptionText');
     if (!caption) return;
-    var key = currentTheme === 'light' ? 'data-light-' + currentLang : 'data-dark-' + currentLang;
+    var key = 'data-' + currentTheme + '-' + currentLang;
     var val = caption.getAttribute(key);
     if (val) caption.textContent = val;
   }
@@ -109,7 +109,10 @@
     var slides = document.querySelectorAll('[data-theme-slide]');
 
     function selectTheme(choice) {
-      currentTheme = choice === 'light' ? 'light' : 'dark';
+      if (choice !== 'default' && choice !== 'pure-light' && choice !== 'dark') {
+        choice = 'default';
+      }
+      currentTheme = choice;
       seg.setAttribute('data-active', currentTheme);
       for (var i = 0; i < tabs.length; i++) {
         var isSel = tabs[i].getAttribute('data-theme-choice') === currentTheme;
@@ -127,7 +130,7 @@
       });
     }
 
-    selectTheme('dark');
+    selectTheme('default');
   }
 
   function initLightbox() {
