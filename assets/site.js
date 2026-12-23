@@ -12,6 +12,7 @@
     },
     md: {
       panel: 'demo-md',
+      videoId: 'videoMd',
       zh: '≥ 350 字一键存 .md · 拖入 AI 对话窗即挂附件',
       en: '≥ 350 chars saves as .md · Drag straight into AI chat'
     },
@@ -23,6 +24,7 @@
     },
     pin: {
       panel: 'demo-pin',
+      videoId: 'videoPin',
       zh: '始终置顶 · 滚轮透底对照 · 贴边自动收纳',
       en: 'Always on top · Scroll opacity · Edge-docking preview'
     }
@@ -54,6 +56,23 @@
       var match = panels[i].getAttribute('data-stage-panel') === meta.panel;
       panels[i].classList.toggle('is-active', match);
       panels[i].setAttribute('aria-hidden', match ? 'false' : 'true');
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var videos = document.querySelectorAll('.stage-video');
+    for (var v = 0; v < videos.length; v++) {
+      var isTarget = meta.videoId && videos[v].id === meta.videoId;
+      if (isTarget) {
+        if (!prefersReduced) {
+          try {
+            videos[v].currentTime = 0;
+            var p = videos[v].play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } catch (_) {}
+        }
+      } else {
+        try { videos[v].pause(); } catch (_) {}
+      }
     }
 
     if (meta.panel === 'image') {

@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v7a">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v8">
 </head>
 <body>
   <header class="site-header">
@@ -96,135 +96,26 @@
                 </button>
               </div>
 
-              <!-- Panel 2: Quiet Motion Demo — One-Click MD -> Drag to AI Chat -->
+              <!-- Panel 2: Real-UI Motion Video — One-Click MD -> Drag to AI Chat -->
               <div class="stage-panel" data-stage-panel="demo-md" aria-hidden="true">
-                <div class="demo-stage">
-                  <div class="demo-grid-bg" aria-hidden="true"></div>
-                  <div class="md-layout">
-                    <div class="mock-win">
-                      <div class="mock-win-bar">
-                        <span>SLENVA</span>
-                        <span class="mock-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                      </div>
-                      <div class="mock-win-body">
-                        <div class="md-source-card">
-                          <div class="md-source-top">
-                            <span class="md-file-badge">context.md</span>
-                            <span class="md-ext-pill" data-zh="≥ 350 字 → .md" data-en="≥ 350 chars → .md">≥ 350 字 → .md</span>
-                          </div>
-                          <div class="md-lines" aria-hidden="true">
-                            <span class="md-line is-heading"></span>
-                            <span class="md-line w-92"></span>
-                            <span class="md-line w-86"></span>
-                            <span class="md-line w-78"></span>
-                            <span class="md-line w-64"></span>
-                          </div>
-                          <div class="md-source-foot">
-                            <span>UTF-8 · MARKDOWN</span>
-                            <span data-zh="612 字" data-en="612 chars">612 字</span>
-                          </div>
-                        </div>
-
-                        <div class="md-secondary-card" aria-hidden="true">
-                          <span class="md-line w-64"></span>
-                          <span class="md-line w-86"></span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="mock-win">
-                      <div class="mock-win-bar">
-                        <span data-zh="AI 对话窗口" data-en="AI CHAT">AI 对话窗口</span>
-                        <span>OLE DROP</span>
-                      </div>
-                      <div class="mock-win-body">
-                        <div class="chat-messages">
-                          <div class="chat-reply">
-                            <span class="chat-reply-tag" data-zh="已接收 context.md" data-en="RECEIVED context.md">已接收 context.md</span>
-                            <div class="md-lines" aria-hidden="true">
-                              <span class="md-line w-92"></span>
-                              <span class="md-line w-78"></span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="chat-composer">
-                          <div class="chat-chip">
-                            <span class="chat-chip-dot" aria-hidden="true"></span>
-                            <span>context.md</span>
-                          </div>
-                          <div class="chat-input-row">
-                            <span class="chat-placeholder" data-zh="拖入 Markdown 附件或直接提问…" data-en="Drop Markdown attachment or ask...">拖入 Markdown 附件或直接提问…</span>
-                            <span class="chat-send-dot" aria-hidden="true">↑</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="drag-ghost" aria-hidden="true">
-                    <span class="chat-chip-dot"></span>
-                    <span>context.md</span>
-                  </div>
-
-                  <svg class="demo-cursor" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M5 3l13 10.2-5.4 1.1 2.9 6-2.3 1.1-2.9-6L5 19.6V3z"/>
-                  </svg>
-                </div>
+                <video id="videoMd" class="stage-video" muted loop playsinline preload="metadata"
+                       poster="assets/demo-instant-md-poster.webp"
+                       data-aria-zh="Slenva 一键转 Markdown 并拖入 AI 对话窗实机演示"
+                       data-aria-en="Slenva Instant Markdown and drag-to-AI-chat real UI demo"
+                       aria-label="Slenva 一键转 Markdown 并拖入 AI 对话窗实机演示">
+                  <source src="assets/demo-instant-md.mp4?v=0.4.1-v8" type="video/mp4">
+                </video>
               </div>
 
-              <!-- Panel 3: Quiet Motion Demo — Desktop Pin (Float, Opacity, Edge Dock) -->
+              <!-- Panel 3: Real-UI Motion Video — Desktop Pin (Float, Opacity, Edge Dock) -->
               <div class="stage-panel" data-stage-panel="demo-pin" aria-hidden="true">
-                <div class="demo-stage">
-                  <div class="demo-grid-bg" aria-hidden="true"></div>
-                  <div class="pin-backdrop">
-                    <div class="pin-ide">
-                      <div class="mock-win-bar">
-                        <span>workspace / api-client.ts</span>
-                        <span class="mock-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                      </div>
-                      <div class="pin-ide-grid">
-                        <div class="pin-ide-side" aria-hidden="true">
-                          <span class="md-line w-78"></span>
-                          <span class="md-line w-64"></span>
-                          <span class="md-line w-86"></span>
-                          <span class="md-line w-64"></span>
-                        </div>
-                        <div class="pin-ide-code" aria-hidden="true">
-                          <div class="code-row"><span class="code-ln">14</span><span>export async function <span class="code-hi">dispatchContext</span>(payload: ContextItem) {</span></div>
-                          <div class="code-row"><span class="code-ln">15</span><span>  const mode = payload.length &gt;= 350 ? 'markdown' : 'plain';</span></div>
-                          <div class="code-row"><span class="code-ln">16</span><span>  const target = await <span class="code-hi">resolveActiveChatWindow</span>();</span></div>
-                          <div class="code-row"><span class="code-ln">17</span><span>  return target.attach({ mode, encoding: 'utf-8' });</span></div>
-                          <div class="code-row"><span class="code-ln">18</span><span>}</span></div>
-                          <div class="code-row"><span class="code-ln">19</span><span>// Always-on-top reference stays readable through glass</span></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pin-float-card">
-                    <div class="pin-card-head">
-                      <span class="pin-card-title">
-                        <span class="pin-dot-accent" aria-hidden="true"></span>
-                        <span data-zh="置顶图钉" data-en="Desktop Pin">置顶图钉</span>
-                      </span>
-                      <span class="pin-opacity-badge">45%</span>
-                    </div>
-                    <div class="pin-card-body">
-                      <div class="pin-spec-line">
-                        <span>POST /v1/messages</span>
-                        <span class="pin-spec-val">200 OK</span>
-                      </div>
-                      <div class="md-lines" aria-hidden="true">
-                        <span class="md-line w-92"></span>
-                        <span class="md-line w-78"></span>
-                        <span class="md-line w-64"></span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pin-dock-edge" aria-hidden="true"></div>
-                </div>
+                <video id="videoPin" class="stage-video" muted loop playsinline preload="metadata"
+                       poster="assets/demo-desktop-pin-poster.webp"
+                       data-aria-zh="Slenva 桌面图钉置顶、滚轮透底与贴边收纳实机演示"
+                       data-aria-en="Slenva Desktop Pin float, scroll opacity, and edge docking real UI demo"
+                       aria-label="Slenva 桌面图钉置顶、滚轮透底与贴边收纳实机演示">
+                  <source src="assets/demo-desktop-pin.mp4?v=0.4.1-v8" type="video/mp4">
+                </video>
               </div>
             </div>
           </div>
@@ -356,6 +247,6 @@
     </div>
   </div>
 
-  <script src="assets/site.js?v=0.4.1-v7a"></script>
+  <script src="assets/site.js?v=0.4.1-v8"></script>
 </body>
 </html>
