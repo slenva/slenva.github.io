@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN"
+      data-title-zh="隐私政策 · Slenva"
+      data-title-en="Privacy Policy · Slenva">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 · Slenva</title>
+  <meta name="description" content="Slenva 隐私政策：核心截图、贴图与内置 OCR 纯本地离线运行，零账号、零遥测、零广告。">
+  <meta name="theme-color" content="#08090d">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="page-ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="28" height="28">
+        <span>Slenva</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" data-zh="首页" data-en="Home">首页</a>
+        <a href="/privacy.html" aria-current="page" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
+        <a href="/terms.html" data-zh="使用条款" data-en="Terms of Use">使用条款</a>
+        <a href="https://github.com/slenva/slenva.github.io/issues" target="_blank" rel="noopener noreferrer" data-zh="问题反馈" data-en="Feedback">问题反馈</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn-store-sm" href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9" target="_blank" rel="noopener noreferrer">
+          <svg class="ms-icon" viewBox="0 0 21 21" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="9" fill="#090b10"/>
+            <rect x="11" y="1" width="9" height="9" fill="#090b10"/>
+            <rect x="1" y="11" width="9" height="9" fill="#090b10"/>
+            <rect x="11" y="11" width="9" height="9" fill="#090b10"/>
+          </svg>
+          <span>Microsoft Store</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="container doc-shell">
+      <a class="doc-back" href="/" data-zh="← 返回 Slenva 首页" data-en="← Back to Slenva Home">← 返回 Slenva 首页</a>
+
+      <div class="doc-header">
+        <h1 class="doc-title" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</h1>
+        <p class="doc-meta"
+           data-zh="发布者：SorenLucien · 生效与更新日期：2026 年 12 月 · 适用于 Slenva v0.4.1 及后续 Windows 11 版本"
+           data-en="Publisher: SorenLucien · Effective &amp; Updated: December 2026 · Applies to Slenva v0.4.1 and later on Windows 11">发布者：SorenLucien · 生效与更新日期：2026 年 12 月 · 适用于 Slenva v0.4.1 及后续 Windows 11 版本</p>
+      </div>
+
+      <article class="doc-sheet" data-lang-block="zh">
+        <p>Slenva 是一款本地优先的 Windows 11 截图、桌面图钉、便签 / Markdown 与离线 OCR 工具。<strong>核心截图、贴图、便签与内置 OCR 纯本地离线运行；网络访问权限仅在您主动触发在线翻译或下载可选扩展 OCR 模型包时使用。</strong>我们不要求注册账号，不收集行为遥测，也不运营任何云端存储服务器来保存您的截图或笔记。</p>
+
+        <h2>1. 我们如何存储您的数据</h2>
+        <ul>
+          <li>您的截图（<code>images/</code>）、纯文本便签与 Markdown 文档（<code>notes/</code>）、工作区文件夹（<code>workspaces/</code>）、回收站文件、配置偏好与本地日志<strong>仅保存在您当前设备的本地数据目录</strong>（Microsoft Store 打包版位于 Windows 标准应用 <code>LocalFolder</code>；传统桌面版位于 <code>%LOCALAPPDATA%\Slenva</code>）。</li>
+          <li>Slenva 不会将您的截图、便签、工作区、剪贴板内容或本地文件路径上传至开发者服务器。</li>
+        </ul>
+
+        <h2>2. 离线文字识别（OCR）与按需模型包</h2>
+        <ul>
+          <li>所有截图识文与版面分析均在您本机进程内通过 <strong>ONNX Runtime</strong> 与 <strong>PaddleOCR PP-OCRv5</strong> 离线完成，<strong>图片绝不离开您的设备</strong>。</li>
+          <li>仅当您在「设置 → 翻译」中主动点击下载扩展多语种 OCR 模型包时，应用才会通过 HTTPS 拉取对应的模型文件并执行 SHA-256 完整性校验，随后保存在本地目录供离线使用。</li>
+        </ul>
+
+        <h2>3. 可选网络翻译与自定义 AI 大模型（BYOK）</h2>
+        <ul>
+          <li>仅在您主动触发「翻译」操作时，选中的纯文本片段才会通过网络发送至所选翻译服务；未触发翻译时不会产生此类请求。</li>
+          <li><strong>默认翻译：</strong>将待译文本直接发送至公开在线翻译接口（Bing / Google / MyMemory）以返回译文。</li>
+          <li><strong>AI 大模型（BYOK）：</strong>若您自行配置 DeepSeek、腾讯混元、智谱、OpenAI、本地 Ollama 或其他兼容接口，待译文本将直接从您的设备发往您指定的 Endpoint；Slenva 不经手、不中转也不记录您的 API 请求或密钥。</li>
+          <li>您填写的 API Key 会通过 Windows 本机 <strong>DPAPI（当前用户作用域）</strong>加密保存于本地配置文件中，仅在向您指定的接口发起请求时用于鉴权请求头。</li>
+        </ul>
+
+        <h2>4. 系统能力与权限说明</h2>
+        <ul>
+          <li><strong>屏幕捕获与剪贴板：</strong>仅在您主动按下截图快捷键、点击按钮或执行复制 / 粘贴 / 拖拽时读取屏幕像素或剪贴板数据。</li>
+          <li><strong>全局划词保存胶囊（默认关闭，可选开启）：</strong>启用后仅在您手动划选文字时提供快捷保存浮窗，不会后台记录键盘输入或上传选区文本；您可随时在「设置 → 常规与外观」关闭。</li>
+          <li><strong>开机自启动（可选）：</strong>由您在设置中主动开关（Store 版使用系统标准 <code>StartupTask</code>，传统版使用当前用户启动项），可随时在应用内或 Windows 任务管理器关闭。</li>
+          <li><strong>本地诊断日志：</strong>应用异常日志仅写入本地 <code>logs/</code> 目录，用于您排查问题，不会自动外发。</li>
+        </ul>
+
+        <h2>5. 数据控制与彻底删除</h2>
+        <ul>
+          <li>您对所有本地文件拥有完全控制权：可在「设置 → 关于」一键打开本地数据目录自由备份、迁移或编辑标准 <code>.png</code> 与 <code>.md</code> 文件。</li>
+          <li>您可随时在应用内清空回收站，或直接删除本地数据目录（Store 版卸载应用时系统将按 Windows 规范清理沙箱应用数据）。</li>
+        </ul>
+
+        <h2>6. 隐私政策更新与联系方式</h2>
+        <p>若本隐私政策因新功能或合规要求需要更新，我们将在此页面发布最新版本并更新顶部日期。如对隐私与数据安全有任何疑问，请联系发布者 <strong>SorenLucien</strong>：</p>
+        <ul>
+          <li><strong>官方支持邮箱：</strong><a href="mailto:slenva@outlook.com">slenva@outlook.com</a></li>
+          <li><strong>官网主页：</strong><a href="https://slenva.github.io/">https://slenva.github.io/</a></li>
+          <li><strong>反馈与问题追踪：</strong><a href="https://github.com/slenva/slenva.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/slenva/slenva.github.io/issues</a></li>
+        </ul>
+      </article>
+
+      <article class="doc-sheet" data-lang-block="en">
+        <p>Slenva is a local-first Windows 11 utility for screen capture, desktop pins, notes / Markdown documents, workspaces, and offline OCR. <strong>Core capture, pinning, notes, and built-in OCR run 100% locally offline; network access is used solely when you explicitly trigger online translation or download optional OCR model packs.</strong> Slenva requires no user account, collects no analytics or telemetry, and operates no cloud servers to store your captures or notes.</p>
+
+        <h2>1. Local Data Storage</h2>
+        <ul>
+          <li>Your screenshots (<code>images/</code>), plain-text notes and Markdown files (<code>notes/</code>), workspace folders (<code>workspaces/</code>), recycle bin items, preferences, and diagnostic logs are stored <strong>exclusively on your local device</strong> (in the standard Windows App <code>LocalFolder</code> for the Microsoft Store MSIX edition, or <code>%LOCALAPPDATA%\Slenva</code> for the classic desktop edition).</li>
+          <li>Slenva never uploads your screenshots, notes, workspaces, clipboard contents, or file paths to developer servers.</li>
+        </ul>
+
+        <h2>2. Offline OCR &amp; On-Demand Language Packs</h2>
+        <ul>
+          <li>All optical character recognition (OCR) and layout analysis run 100% locally in-process via <strong>ONNX Runtime</strong> and <strong>PaddleOCR PP-OCRv5</strong>. <strong>Your images never leave your device for OCR.</strong></li>
+          <li>Optional multilingual OCR model packs are downloaded over HTTPS solely when you explicitly click Download in Settings → Translation, verified by SHA-256 checksum, and stored locally for offline inference.</li>
+        </ul>
+
+        <h2>3. Optional Network Translation &amp; Custom AI Model (BYOK)</h2>
+        <ul>
+          <li>Translation requests are sent only when you explicitly invoke Translate on selected or recognized text.</li>
+          <li><strong>Default Translation:</strong> Sends only the text snippet to public translation endpoints (Bing / Google / MyMemory) to return the translated text.</li>
+          <li><strong>AI Model (BYOK):</strong> If you configure DeepSeek, Tencent Hunyuan, Zhipu, OpenAI, local Ollama, or another OpenAI-compatible endpoint, requests travel directly from your device to the endpoint you specify. Slenva does not proxy, inspect, or log your prompts or keys.</li>
+          <li>Your API keys are encrypted at rest using Windows <strong>DPAPI (CurrentUser scope)</strong> and are only transmitted directly in the authorization header to your configured endpoint.</li>
+        </ul>
+
+        <h2>4. System Capabilities &amp; Permissions</h2>
+        <ul>
+          <li><strong>Screen Capture &amp; Clipboard:</strong> Accessed only when you explicitly trigger capture, paste, copy, or drag-and-drop actions.</li>
+          <li><strong>Global Text Selection Capsule (Off by default, optional):</strong> Assists quick saving of text you manually highlight; never logs keystrokes or uploads text. Can be toggled off anytime in Settings → General.</li>
+          <li><strong>Launch at Startup (Optional):</strong> Controlled solely by your choice in Settings (Windows <code>StartupTask</code> in MSIX edition, or CurrentUser Run entry in desktop edition) and manageable in Windows Task Manager.</li>
+          <li><strong>Local Crash Logs:</strong> Written strictly to the local <code>logs/</code> folder for troubleshooting and never uploaded automatically.</li>
+        </ul>
+
+        <h2>5. Your Data Rights &amp; Deletion</h2>
+        <ul>
+          <li>You retain complete ownership of all files. Open your local data folder anytime from Settings → About to inspect, back up, move, or edit your standard <code>.png</code> and <code>.md</code> files.</li>
+          <li>You may empty the in-app Recycle Bin or delete the local data directory at any time (uninstalling the Microsoft Store edition removes packaged app data according to Windows standards).</li>
+        </ul>
+
+        <h2>6. Changes &amp; Contact</h2>
+        <p>If this Privacy Policy is updated for new capabilities or compliance requirements, the revised version will be posted on this page with an updated effective date. For privacy or support inquiries, please contact publisher <strong>SorenLucien</strong>:</p>
+        <ul>
+          <li><strong>Support Email:</strong> <a href="mailto:slenva@outlook.com">slenva@outlook.com</a></li>
+          <li><strong>Official Website:</strong> <a href="https://slenva.github.io/">https://slenva.github.io/</a></li>
+          <li><strong>Feedback &amp; Issues:</strong> <a href="https://github.com/slenva/slenva.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/slenva/slenva.github.io/issues</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="24" height="24">
+          <span>Slenva</span>
+        </a>
+        <p class="footer-copyright">© 2026 SorenLucien. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="/" data-zh="首页" data-en="Home">首页</a>
+        <a href="/privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
+        <a href="/terms.html" data-zh="使用条款" data-en="Terms of Use">使用条款</a>
+        <a href="https://github.com/slenva/slenva.github.io/issues" target="_blank" rel="noopener noreferrer" data-zh="问题反馈" data-en="Feedback &amp; Issues">问题反馈</a>
+        <a href="mailto:slenva@outlook.com">slenva@outlook.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

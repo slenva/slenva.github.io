@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN"
+      data-title-zh="Slenva · 截图，但不只是截图"
+      data-title-en="Slenva · Screenshot, and beyond">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slenva · 截图，但不只是截图</title>
+  <meta name="description" content="捕捉屏幕上的一切，留住碎片化的思考。原生 Windows 11 截图、桌面图钉、无限便签与进程内离线 PP-OCRv5 识文翻译工具。">
+  <meta name="theme-color" content="#08090d">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://slenva.github.io/">
+  <meta property="og:title" content="Slenva · Screenshot, and beyond.">
+  <meta property="og:description" content="Capture everything on screen, keep your fleeting thoughts. Native Windows 11 capture, desktop pins, notes &amp; offline OCR.">
+  <meta property="og:image" content="https://slenva.github.io/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="page-ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Slenva Home">
+        <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="28" height="28">
+        <span>Slenva</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" data-zh="特性" data-en="Features">特性</a>
+        <a href="#themes" data-zh="主题" data-en="Themes">主题</a>
+        <a href="#privacy" data-zh="隐私" data-en="Privacy">隐私</a>
+        <a href="#support" data-zh="支持" data-en="Support">支持</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn-store-sm" href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9" target="_blank" rel="noopener noreferrer">
+          <svg class="ms-icon" viewBox="0 0 21 21" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="9" fill="#090b10"/>
+            <rect x="11" y="1" width="9" height="9" fill="#090b10"/>
+            <rect x="1" y="11" width="9" height="9" fill="#090b10"/>
+            <rect x="11" y="11" width="9" height="9" fill="#090b10"/>
+          </svg>
+          <span>Microsoft Store</span>
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" data-aria-zh="打开菜单" data-aria-en="Open menu" aria-label="打开菜单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#features" data-zh="特性" data-en="Features">特性</a>
+        <a href="#themes" data-zh="主题" data-en="Themes">主题</a>
+        <a href="#privacy" data-zh="隐私" data-en="Privacy">隐私</a>
+        <a href="#support" data-zh="支持" data-en="Support">支持</a>
+        <a href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9" target="_blank" rel="noopener noreferrer">Microsoft Store ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Built for Windows 11 · v0.4.1 · Free</span>
+        </div>
+
+        <h1 class="hero-title" data-zh="截图，但不只是截图。" data-en="Screenshot, and beyond.">截图，但不只是截图。</h1>
+
+        <p class="hero-subtitle"
+           data-zh="捕捉屏幕上的一切，留住碎片化的思考。"
+           data-en="Capture everything on screen, keep your fleeting thoughts.">捕捉屏幕上的一切，留住碎片化的思考。</p>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9" target="_blank" rel="noopener noreferrer">
+            <svg class="ms-icon" viewBox="0 0 21 21" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" fill="#090b10"/>
+              <rect x="11" y="1" width="9" height="9" fill="#090b10"/>
+              <rect x="1" y="11" width="9" height="9" fill="#090b10"/>
+              <rect x="11" y="11" width="9" height="9" fill="#090b10"/>
+            </svg>
+            <span>Get it from Microsoft</span>
+          </a>
+
+          <a class="btn-secondary" href="#features" data-zh="探索特性" data-en="Explore features">探索特性</a>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-frame">
+            <button type="button"
+                    class="zoom-trigger"
+                    style="border: 0;"
+                    data-lightbox-src="assets/05-dashboard-dark.webp"
+                    data-lightbox-zh="Slenva 夜间模式工作台 · 截图、图钉与便签统一画廊"
+                    data-lightbox-en="Slenva Dark Dashboard · Unified gallery for captures, pins, and notes"
+                    data-aria-zh="放大查看夜间模式工作台"
+                    data-aria-en="Inspect dark dashboard screenshot"
+                    aria-label="放大查看夜间模式工作台">
+              <img src="assets/05-dashboard-dark.webp" alt="Slenva Dark Mode Workspace" width="1920" height="1080" fetchpriority="high">
+              <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Theme Switch -->
+    <section id="themes" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-title"
+              data-zh="原生 Windows 11 质感，深浅随心"
+              data-en="Native Windows 11 craft, dark or light">原生 Windows 11 质感，深浅随心</h2>
+          <p class="section-desc"
+             data-zh="遵循 Windows 11 Mica(2) 原生背景材质与精密边缘高光，内置深色、默认浅色玻璃与极简主题，一键实时切换。"
+             data-en="Built on native Windows 11 Mica(2) backdrop with crisp 1px rim highlights. Switch instantaneously between Dark, Frosted Light, and Minimal themes.">遵循 Windows 11 Mica(2) 原生背景材质与精密边缘高光，内置深色、默认浅色玻璃与极简主题，一键实时切换。</p>
+        </div>
+
+        <div class="theme-controls">
+          <div id="themeSegmented" class="segmented-control" data-active="dark" role="tablist" aria-label="Theme Switcher">
+            <span class="segmented-thumb" aria-hidden="true"></span>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="true" data-theme-choice="dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span data-zh="夜间深色" data-en="Dark Mode">夜间深色</span>
+            </button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-theme-choice="light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span data-zh="浅色默认玻璃" data-en="Frosted Light">浅色默认玻璃</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-stage">
+          <div class="stage-frame">
+            <div class="theme-viewport">
+              <img class="theme-slide is-visible"
+                   data-theme-slide="dark"
+                   src="assets/05-dashboard-dark.webp"
+                   alt="Slenva Dark Theme"
+                   width="1920" height="1080" loading="lazy">
+              <img class="theme-slide"
+                   data-theme-slide="light"
+                   src="assets/01-dashboard-light.webp"
+                   alt="Slenva Frosted Light Theme"
+                   width="1920" height="1080" loading="lazy">
+            </div>
+            <div class="theme-caption">
+              <span id="themeCaptionText"
+                    data-dark-zh="夜间深色 · 低眩光深灰玻璃层次，夜间编码与审图更专注"
+                    data-dark-en="Dark Mode · Low-glare charcoal glass surfaces tuned for focused night sessions"
+                    data-light-zh="浅色默认玻璃 · 雾灰通透质感搭配 Windows 11 原生 Mica(2) 柔和光影"
+                    data-light-en="Frosted Light · Airy translucent surfaces paired with native Windows 11 Mica(2)">夜间深色 · 低眩光深灰玻璃层次，夜间编码与审图更专注</span>
+              <span data-zh="1920 × 1080 实机界面" data-en="1920 × 1080 Real App Capture">1920 × 1080 实机界面</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Bento Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"
+              data-zh="截屏、贴图、识文与笔记，一气呵成"
+              data-en="Capture, pin, extract text, and write in one flow">截屏、贴图、识文与笔记，一气呵成</h2>
+          <p class="section-desc"
+             data-zh="告别在截图工具、OCR 网页与便签软件间反复切换。点击任意实机截图可放大查看细节。"
+             data-en="Stop juggling capture utilities, web OCR tools, and scratchpads. Click any screenshot to inspect full-resolution details.">告别在截图工具、OCR 网页与便签软件间反复切换。点击任意实机截图可放大查看细节。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 -->
+          <article class="bento-card wide">
+            <div class="bento-body">
+              <h3 class="bento-title"
+                  data-zh="区域捕获与纯矢量标注"
+                  data-en="Precision capture &amp; pure vector annotations">区域捕获与纯矢量标注</h3>
+              <p class="bento-desc"
+                 data-zh="支持窗口智能吸附与跨屏横竖混合 DPI 无缝选区；内置矩形、椭圆、箭头、画笔、多行文字与局部马赛克，标注对象可随时二次拖拽与调整。"
+                 data-en="Smart window snap and multi-monitor mixed-DPI selection. Annotate with editable vector rectangles, ellipses, arrows, ink, multiline text, and mosaic blur.">支持窗口智能吸附与跨屏横竖混合 DPI 无缝选区；内置矩形、椭圆、箭头、画笔、多行文字与局部马赛克，标注对象可随时二次拖拽与调整。</p>
+            </div>
+            <div class="bento-media-wrap">
+              <button type="button"
+                      class="zoom-trigger"
+                      data-lightbox-src="assets/02-capture-annotation.webp"
+                      data-lightbox-zh="区域捕获与纯矢量标注 · 实时悬浮工具条与色板"
+                      data-lightbox-en="Precision capture &amp; vector annotations · Floating toolbar and palette"
+                      data-aria-zh="放大查看区域捕获与标注截图"
+                      data-aria-en="Zoom capture and annotation screenshot"
+                      aria-label="放大查看区域捕获与标注截图">
+                <img src="assets/02-capture-annotation.webp" alt="Slenva Capture and Vector Annotations" width="1920" height="1080" loading="lazy">
+                <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bento-card narrow">
+            <div class="bento-body">
+              <h3 class="bento-title"
+                  data-zh="桌面图钉与进程内离线识文"
+                  data-en="Desktop pins &amp; in-process offline OCR">桌面图钉与进程内离线识文</h3>
+              <p class="bento-desc"
+                 data-zh="原生 DWM 置顶图钉支持滚轮缩放、透明度调节、点击穿透与贴边收纳；内置 PaddleOCR PP-OCRv5 离线引擎，在图钉上原位划词复制或贴面翻译。"
+                 data-en="Native DWM pins with scroll opacity, click-through, and edge docking. Built-in PaddleOCR PP-OCRv5 enables direct in-place text selection and overlay translation offline.">原生 DWM 置顶图钉支持滚轮缩放、透明度调节、点击穿透与贴边收纳；内置 PaddleOCR PP-OCRv5 离线引擎，在图钉上原位划词复制或贴面翻译。</p>
+            </div>
+            <div class="bento-media-wrap">
+              <button type="button"
+                      class="zoom-trigger"
+                      data-lightbox-src="assets/03-pin-ocr-livetext.webp"
+                      data-lightbox-zh="桌面图钉 · PP-OCRv5 离线实况识文与交互式清单图钉"
+                      data-lightbox-en="Desktop Pins · In-process PP-OCRv5 Live Text and interactive checklist pin"
+                      data-aria-zh="放大查看桌面图钉与离线识文截图"
+                      data-aria-en="Zoom desktop pin and offline OCR screenshot"
+                      aria-label="放大查看桌面图钉与离线识文截图">
+                <img src="assets/03-pin-ocr-livetext.webp" alt="Slenva Desktop Pins and Offline OCR" width="1920" height="1080" loading="lazy">
+                <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bento-card narrow">
+            <div class="bento-body">
+              <h3 class="bento-title"
+                  data-zh="Fluent 便签与 Markdown 协同"
+                  data-en="Fluent notes &amp; Markdown workflow">Fluent 便签与 Markdown 协同</h3>
+              <p class="bento-desc"
+                 data-zh="截图钉在身旁，灵感即刻落笔。支持轻便签与长文 Markdown 编辑、检索、文档翻译，并与本地磁盘标准 .md / .png 文件双向同步。"
+                 data-en="Keep reference captures pinned beside a crisp Fluent Markdown editor with search, document translation, and two-way sync with standard local .md and .png files.">截图钉在身旁，灵感即刻落笔。支持轻便签与长文 Markdown 编辑、检索、文档翻译，并与本地磁盘标准 .md / .png 文件双向同步。</p>
+            </div>
+            <div class="bento-media-wrap">
+              <button type="button"
+                      class="zoom-trigger"
+                      data-lightbox-src="assets/04-fluent-notepad-markdown.webp"
+                      data-lightbox-zh="Fluent 便签与 Markdown 协同 · 对照置顶代码图钉即时记录"
+                      data-lightbox-en="Fluent Notes &amp; Markdown · Write alongside pinned code and UI references"
+                      data-aria-zh="放大查看便签与 Markdown 协同截图"
+                      data-aria-en="Zoom Fluent notepad workflow screenshot"
+                      aria-label="放大查看便签与 Markdown 协同截图">
+                <img src="assets/04-fluent-notepad-markdown.webp" alt="Slenva Fluent Notepad and Pin Workflow" width="1920" height="1080" loading="lazy">
+                <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="bento-card wide">
+            <div class="bento-body">
+              <h3 class="bento-title"
+                  data-zh="按需多语种模型与隐私透明"
+                  data-en="On-demand OCR packs &amp; transparent privacy">按需多语种模型与隐私透明</h3>
+              <p class="bento-desc"
+                 data-zh="安装包默认内置轻量中英文核心 OCR 模型；日、韩、欧亚等高精度扩展包支持双源断点续传与 SHA-256 校验，按需安装并随时可删。"
+                 data-en="Ships with a compact Chinese &amp; English core OCR model. Install optional multilingual packs on demand with resumable downloads and SHA-256 verification.">安装包默认内置轻量中英文核心 OCR 模型；日、韩、欧亚等高精度扩展包支持双源断点续传与 SHA-256 校验，按需安装并随时可删。</p>
+            </div>
+            <div class="bento-media-wrap">
+              <button type="button"
+                      class="zoom-trigger"
+                      data-lightbox-src="assets/06-settings-ocr-models.webp"
+                      data-lightbox-zh="翻译服务与离线 OCR 模型管理中心 · 按需下载并本地离线运行"
+                      data-lightbox-en="Translation &amp; Offline OCR Model Manager · On-demand local packs"
+                      data-aria-zh="放大查看离线 OCR 模型管理截图"
+                      data-aria-en="Zoom offline OCR model manager screenshot"
+                      aria-label="放大查看离线 OCR 模型管理截图">
+                <img src="assets/06-settings-ocr-models.webp" alt="Slenva Offline OCR Model Manager" width="1920" height="1080" loading="lazy">
+                <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Trust Endorsement -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"
+              data-zh="隐私默认受保护，数据只属于你"
+              data-en="Private by default, owned entirely by you">隐私默认受保护，数据只属于你</h2>
+          <p class="section-desc"
+             data-zh="没有强制登录，没有后台遥测，也没有云端锁定。每一张截图与每一行笔记都以开放文件留在本地。"
+             data-en="No account walls, no background telemetry, and no cloud lock-in. Every capture and note stays on your machine in open formats.">没有强制登录，没有后台遥测，也没有云端锁定。每一张截图与每一行笔记都以开放文件留在本地。</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <h3 data-zh="本地离线优先" data-en="Local-first offline core">本地离线优先</h3>
+            <p data-zh="核心截图、贴图与内置 OCR 纯本地离线运行；仅在主动使用在线翻译或下载扩展模型时联网。"
+               data-en="Core capture, pinning, and built-in OCR run 100% locally offline; network access is used only when you trigger online translation or download optional OCR packs.">核心截图、贴图与内置 OCR 纯本地离线运行；仅在主动使用在线翻译或下载扩展模型时联网。</p>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+            <h3 data-zh="Microsoft Store 官方分发" data-en="Microsoft Store verified">Microsoft Store 官方分发</h3>
+            <p data-zh="Microsoft Store 官方签名与自动更新，遵循标准 MSIX 沙盒目录与系统启动项规范，卸载即干净无残留。"
+               data-en="Digitally signed and auto-updated through Microsoft Store, honoring standard MSIX storage and StartupTask policies with clean uninstall.">Microsoft Store 官方签名与自动更新，遵循标准 MSIX 沙盒目录与系统启动项规范，卸载即干净无残留。</p>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <h3 data-zh="本机密钥加密与零账号" data-en="DPAPI secret storage &amp; zero accounts">本机密钥加密与零账号</h3>
+            <p data-zh="自定义 AI 翻译接口（BYOK）的 API Key 经 Windows DPAPI 当前用户作用域加密保存，直连您指定的 Endpoint，不经第三方中转。"
+               data-en="Optional custom AI API keys (BYOK) are encrypted at rest with Windows DPAPI (CurrentUser scope) and sent directly to your configured endpoint.">自定义 AI 翻译接口（BYOK）的 API Key 经 Windows DPAPI 当前用户作用域加密保存，直连您指定的 Endpoint，不经第三方中转。</p>
+          </div>
+        </div>
+
+        <div class="trust-cta-bar">
+          <div class="trust-cta-copy">
+            <h3 data-zh="准备好在 Windows 11 上体验 Slenva 了吗？" data-en="Ready to try Slenva on Windows 11?">准备好在 Windows 11 上体验 Slenva 了吗？</h3>
+            <p data-zh="前往 Microsoft Store 免费获取，即装即用。" data-en="Get it free from Microsoft Store with automatic updates.">前往 Microsoft Store 免费获取，即装即用。</p>
+          </div>
+
+          <a class="btn-primary" href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9" target="_blank" rel="noopener noreferrer">
+            <svg class="ms-icon" viewBox="0 0 21 21" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" fill="#090b10"/>
+              <rect x="11" y="1" width="9" height="9" fill="#090b10"/>
+              <rect x="1" y="11" width="9" height="9" fill="#090b10"/>
+              <rect x="11" y="11" width="9" height="9" fill="#090b10"/>
+            </svg>
+            <span>Get it from Microsoft</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="24" height="24">
+          <span>Slenva</span>
+        </a>
+        <p class="footer-copyright">© 2026 SorenLucien. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="/privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
+        <a href="/terms.html" data-zh="使用条款" data-en="Terms of Use">使用条款</a>
+        <a href="https://github.com/slenva/slenva.github.io/issues" target="_blank" rel="noopener noreferrer" data-zh="问题反馈" data-en="Feedback &amp; Issues">问题反馈</a>
+        <a href="mailto:slenva@outlook.com">slenva@outlook.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span id="lightboxCaption" class="lightbox-caption"></span>
+        <div class="lightbox-controls">
+          <button type="button" id="lightboxPrev" class="lightbox-btn" data-aria-zh="上一张" data-aria-en="Previous screenshot" aria-label="上一张">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" id="lightboxNext" class="lightbox-btn" data-aria-zh="下一张" data-aria-en="Next screenshot" aria-label="下一张">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" id="lightboxClose" class="lightbox-btn" data-aria-zh="关闭预览" data-aria-en="Close preview" aria-label="关闭预览">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
