@@ -1588,7 +1588,23 @@ html[lang="en"] .doc-title {
   }
 
   .md-secondary-card,
+  .md-source-foot,
   .pin-ide-side {
+    display: none;
+  }
+
+  .md-layout {
+    padding: 12px 12px;
+    gap: 10px;
+  }
+
+  .md-source-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .md-lines .md-line:nth-child(n+4) {
     display: none;
   }
 
@@ -1597,8 +1613,9 @@ html[lang="en"] .doc-title {
   }
 
   .pin-float-card {
-    width: 54%;
-    top: 17%;
+    width: 48%;
+    top: 20%;
+    padding: 8px 10px;
   }
 
   .arch-section {
