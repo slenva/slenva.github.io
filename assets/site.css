@@ -67,8 +67,8 @@ html[data-theme="dark"] {
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.19);
   --ink: #f4f5f7;
-  --ink-secondary: #b7bcc8;
-  --muted: #828794;
+  --ink-secondary: #c2c7d3;
+  --muted: #989eab;
   --accent: #60a5fa;
   --accent-soft: rgba(96, 165, 250, 0.12);
   --btn-bg: #f4f5f7;
@@ -93,7 +93,6 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
-  transition: background-color 260ms var(--ease), color 260ms var(--ease);
 }
 
 body {
@@ -107,7 +106,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  transition: background-color 260ms var(--ease), color 260ms var(--ease);
 }
 
 img {
@@ -298,7 +296,6 @@ button {
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
-  transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
 }
 
 .install-row {
@@ -423,7 +420,6 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: 0 1px 0 var(--stage-rim) inset, var(--stage-shadow);
-  transition: box-shadow 260ms var(--ease), border-color 260ms var(--ease), background-color 260ms var(--ease);
 }
 
 .stage-flash {
@@ -575,6 +571,8 @@ button {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 2px 0 var(--border-strong);
   transition: transform 110ms var(--ease), box-shadow 110ms var(--ease), border-color 150ms var(--ease);
 }
@@ -599,7 +597,6 @@ button {
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
-  transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
 }
 
 /* 4-Cell Engineering Spec Row */
@@ -784,7 +781,6 @@ button {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
 }
 
 .doc-sheet h2 {
@@ -1019,6 +1015,17 @@ button {
   .stage-tabs {
     width: 100%;
     gap: 18px;
+  }
+
+  .stage-meta-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .install-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
   }
 
   .arch-section {
