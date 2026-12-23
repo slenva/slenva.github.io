@@ -335,6 +335,7 @@ button {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.038em;
+  text-wrap: balance;
   background: linear-gradient(180deg, #ffffff 12%, #b9c5d9 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -425,6 +426,7 @@ button {
   font-weight: 660;
   line-height: 1.18;
   letter-spacing: -0.03em;
+  text-wrap: balance;
   color: var(--ink);
 }
 
