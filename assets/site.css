@@ -181,9 +181,9 @@ button {
 
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(308px, 0.88fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(368px, 0.96fr);
   align-items: end;
-  gap: 40px;
+  gap: 36px;
   margin-bottom: 48px;
 }
 
