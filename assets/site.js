@@ -55,23 +55,14 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     }
 
-    updateThemeCaption();
     syncSandboxTranslationLabels();
-  }
-
-  function updateThemeCaption() {
-    var caption = document.getElementById('themeCaptionText');
-    if (!caption) return;
-    var key = 'data-' + currentTheme + '-' + currentLang;
-    var val = caption.getAttribute(key);
-    if (val) caption.textContent = val;
   }
 
   function syncSandboxTranslationLabels() {
     var transBtn = document.getElementById('sandboxTransBtn');
     if (!transBtn) return;
     if (sandboxTranslated) {
-      transBtn.textContent = currentLang === 'en' ? 'Show Original' : '查看原文';
+      transBtn.textContent = currentLang === 'en' ? 'Original' : '查看原文';
     } else {
       transBtn.textContent = currentLang === 'en' ? 'Translate' : '贴面翻译';
     }
@@ -91,7 +82,7 @@
     var header = document.querySelector('.site-header');
     if (!header) return;
     function sync() {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
+      header.classList.toggle('is-scrolled', window.scrollY > 10);
     }
     sync();
     window.addEventListener('scroll', sync, { passive: true });
@@ -111,6 +102,47 @@
         drawer.classList.remove('is-open');
         btn.setAttribute('aria-expanded', 'false');
       });
+    }
+  }
+
+  function initSmartScreenPopover() {
+    var wrap = document.getElementById('smartscreenWrap');
+    var btn = document.getElementById('smartscreenBtn');
+    if (!wrap || !btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function initScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    var els = document.querySelectorAll('.reveal-up');
+    var obs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.remove('is-pending');
+          obs.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.08 });
+
+    for (var j = 0; j < els.length; j++) {
+      var rect = els[j].getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.96) {
+        els[j].classList.add('is-pending');
+        obs.observe(els[j]);
+      }
     }
   }
 
@@ -142,8 +174,8 @@
 
       if (toast) {
         toast.textContent = currentLang === 'en'
-          ? '✓ Captured region · 1920 × 1080 (Ready to Pin / OCR)'
-          : '✓ 已定格取景选区 · 1920 × 1080（可置顶或识文）';
+          ? '✓ Captured · 1920 × 1080'
+          : '✓ 已定格 · 1920 × 1080';
         toast.classList.add('is-shown');
       }
 
@@ -154,7 +186,7 @@
       }, 540);
       toastTimer = setTimeout(function () {
         if (toast) toast.classList.remove('is-shown');
-      }, 2100);
+      }, 1900);
     }
 
     if (triggerBtn) {
@@ -171,6 +203,7 @@
 
   function initThemeShowcase() {
     var seg = document.getElementById('themeSegmented');
+    var stage = document.getElementById('themeStage');
     if (!seg) return;
     var tabs = seg.querySelectorAll('[data-theme-choice]');
     var slides = document.querySelectorAll('[data-theme-slide]');
@@ -181,6 +214,7 @@
       }
       currentTheme = choice;
       seg.setAttribute('data-active', currentTheme);
+      if (stage) stage.setAttribute('data-aura', currentTheme);
       for (var i = 0; i < tabs.length; i++) {
         var isSel = tabs[i].getAttribute('data-theme-choice') === currentTheme;
         tabs[i].setAttribute('aria-selected', isSel ? 'true' : 'false');
@@ -188,7 +222,6 @@
       for (var j = 0; j < slides.length; j++) {
         slides[j].classList.toggle('is-visible', slides[j].getAttribute('data-theme-slide') === currentTheme);
       }
-      updateThemeCaption();
     }
 
     for (var i = 0; i < tabs.length; i++) {
@@ -223,7 +256,7 @@
     var ZH_TEXT = '捕捉屏幕上的一切，留住碎片化的思考。内置 PP-OCRv5 纯本地离线运行——直接在任意桌面图钉上划选文字并原位贴面翻译。';
 
     var posX = 0;
-    var posY = 48;
+    var posY = 64;
     var dragging = false;
     var dragStartX = 0;
     var dragStartY = 0;
@@ -234,9 +267,9 @@
 
     function centerPin() {
       var cw = canvas.clientWidth;
-      var pw = pin.offsetWidth || Math.min(560, cw - 32);
+      var pw = pin.offsetWidth || Math.min(540, cw - 32);
       posX = Math.max(16, Math.round((cw - pw) / 2));
-      posY = 58;
+      posY = 82;
       pin.classList.remove('is-docked');
       if (dockPill) dockPill.classList.remove('is-visible');
       if (dockZone) dockZone.classList.remove('is-active');
@@ -256,7 +289,7 @@
       var maxY = Math.max(12, ch - ph - 12);
       return {
         x: Math.max(12, Math.min(x, maxX)),
-        y: Math.max(12, Math.min(y, maxY)),
+        y: Math.max(48, Math.min(y, maxY)),
         nearRightEdge: x >= maxX - 24 && cw > pw + 60
       };
     }
@@ -335,9 +368,7 @@
 
     ocrText.addEventListener('mouseup', function () {
       var sel = window.getSelection ? String(window.getSelection()).trim() : '';
-      if (sel.length > 0) {
-        showCapsule();
-      }
+      if (sel.length > 0) showCapsule();
     });
 
     ocrText.addEventListener('click', function () {
@@ -348,9 +379,7 @@
     });
 
     if (demoSelectBtn) {
-      demoSelectBtn.addEventListener('click', function () {
-        showCapsule();
-      });
+      demoSelectBtn.addEventListener('click', showCapsule);
     }
 
     if (copyBtn) {
@@ -385,13 +414,13 @@
       noteBtn.addEventListener('click', function () {
         if (!noteToast) return;
         noteToast.textContent = currentLang === 'en'
-          ? '✓ Saved selection to local Markdown note · notes/live-text.md'
-          : '✓ 已存为本地 Markdown 便签 · notes/live-text.md';
+          ? '✓ Saved to notes/live-text.md'
+          : '✓ 已存为本地便签 · notes/live-text.md';
         noteToast.classList.add('is-visible');
         clearTimeout(noteToastTimer);
         noteToastTimer = setTimeout(function () {
           noteToast.classList.remove('is-visible');
-        }, 2800);
+        }, 2600);
       });
     }
 
@@ -402,7 +431,7 @@
         ocrText.classList.remove('is-translated');
         syncSandboxTranslationLabels();
         hideCapsule();
-        setOpacity(100);
+        setOpacity(92);
         centerPin();
       });
     }
@@ -417,7 +446,7 @@
     });
 
     ocrText.textContent = EN_TEXT;
-    setOpacity(100);
+    setOpacity(92);
     centerPin();
   }
 
@@ -482,6 +511,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderScroll();
     initMobileMenu();
+    initSmartScreenPopover();
+    initScrollReveal();
     initSpotlightSurfaces();
     initCaptureHotkeyEasterEgg();
     initThemeShowcase();
