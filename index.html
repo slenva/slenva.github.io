@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN"
-      data-title-zh="Slenva · 屏幕上下文，一拖即入对话"
-      data-title-en="Slenva · Screen context, straight into chat">
+      data-title-zh="Slenva · 截图，但不只是截图"
+      data-title-en="Slenva · Screenshot, and beyond">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slenva · 屏幕上下文，一拖即入对话</title>
-  <meta name="description" content="面向 AI 时代多窗口工作流的 Windows 11 桌面上下文中转台：截图、短文本与长文档按场景自动分流为纯文本或 Markdown，一拖即入任意 AI 对话窗口。">
+  <title>Slenva · 截图，但不只是截图</title>
+  <meta name="description" content="捕捉屏幕上的一切，留住碎片化的思考。为 AI 时代多窗口工作流打造的 Windows 11 桌面工具：截图与文本一拖即入对话窗，长短自动分流纯文本或 Markdown。">
   <meta name="theme-color" content="#070709">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Slenva · 屏幕上下文，一拖即入对话">
-  <meta property="og:description" content="截图、短文本与长文档按场景自动分流为纯文本或 Markdown，一拖即入任意 AI 对话窗口。">
+  <meta property="og:title" content="Slenva · 截图，但不只是截图">
+  <meta property="og:description" content="捕捉屏幕上的一切，留住碎片化的思考。截图与文本一拖即入 AI 对话窗，长短自动分流。">
   <meta property="og:url" content="https://slenva.github.io/">
   <meta property="og:image" content="https://slenva.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v6a">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v7">
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +27,7 @@
       </a>
 
       <div class="header-controls">
-        <a class="header-nav-link" href="#routing" data-zh="机制与问答" data-en="How it works">机制与问答</a>
+        <a class="header-nav-link" href="#questions" data-zh="常见问题" data-en="Questions">常见问题</a>
         <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
       </div>
     </div>
@@ -38,10 +38,10 @@
       <div class="wrap-wide">
         <div class="hero-top">
           <div class="hero-headline-col">
-            <h1 class="hero-title" data-zh="屏幕上下文，一拖即入对话。" data-en="Screen context, straight into chat.">屏幕上下文，一拖即入对话。</h1>
+            <h1 class="hero-title" data-zh="截图，但不只是截图。" data-en="Screenshot, and beyond.">截图，但不只是截图。</h1>
             <p class="hero-subtitle"
-               data-zh="为 AI 时代的多窗口工作流而生：截图、片段与长文按场景自动分流为纯文本或 Markdown，拖进任意对话窗口即用。"
-               data-en="Built for multi-window AI workflows. Captures, snippets, and long docs auto-route as plain text or Markdown, ready to drag straight into any chat.">为 AI 时代的多窗口工作流而生：截图、片段与长文按场景自动分流为纯文本或 Markdown，拖进任意对话窗口即用。</p>
+               data-zh="捕捉屏幕上的一切，留住碎片化的思考。"
+               data-en="Capture everything on screen, keep your fleeting thoughts.">捕捉屏幕上的一切，留住碎片化的思考。</p>
           </div>
 
           <div class="install-box" aria-label="Download Slenva">
@@ -86,81 +86,186 @@
             <div class="stage-viewport">
               <div class="stage-flash" aria-hidden="true"></div>
               <div id="stageSnapToast" class="stage-snap-toast" role="status" aria-live="polite"></div>
-              <button type="button" id="stageZoomBtn" class="stage-img-btn"
-                      data-aria-zh="点击查看大图" data-aria-en="Click to inspect full screenshot"
-                      aria-label="点击查看大图">
-                <img id="stageImg" class="stage-img" src="assets/05-dashboard-dark.webp" alt="Slenva AI 桌面上下文工作台" width="1920" height="1080" fetchpriority="high">
-              </button>
+
+              <!-- Panel 1: Real Static Screenshots (Workspace & OCR) -->
+              <div class="stage-panel is-active" data-stage-panel="image" aria-hidden="false">
+                <button type="button" id="stageZoomBtn" class="stage-img-btn"
+                        data-aria-zh="点击查看大图" data-aria-en="Click to inspect full screenshot"
+                        aria-label="点击查看大图">
+                  <img id="stageImg" class="stage-img" src="assets/05-dashboard-dark.webp" alt="Slenva Windows 11 夜间工作台" width="1920" height="1080" fetchpriority="high">
+                </button>
+              </div>
+
+              <!-- Panel 2: Quiet Motion Demo — One-Click MD -> Drag to AI Chat -->
+              <div class="stage-panel" data-stage-panel="demo-md" aria-hidden="true">
+                <div class="demo-stage">
+                  <div class="demo-grid-bg" aria-hidden="true"></div>
+                  <div class="md-layout">
+                    <div class="mock-win">
+                      <div class="mock-win-bar">
+                        <span>SLENVA</span>
+                        <span class="mock-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="mock-win-body">
+                        <div class="md-source-card">
+                          <div class="md-source-top">
+                            <span class="md-file-badge">context.md</span>
+                            <span class="md-ext-pill" data-zh="≥ 350 字 → .md" data-en="≥ 350 chars → .md">≥ 350 字 → .md</span>
+                          </div>
+                          <div class="md-lines" aria-hidden="true">
+                            <span class="md-line is-heading"></span>
+                            <span class="md-line w-92"></span>
+                            <span class="md-line w-86"></span>
+                            <span class="md-line w-78"></span>
+                            <span class="md-line w-64"></span>
+                          </div>
+                          <div class="md-source-foot">
+                            <span>UTF-8 · MARKDOWN</span>
+                            <span data-zh="612 字" data-en="612 chars">612 字</span>
+                          </div>
+                        </div>
+
+                        <div class="md-secondary-card" aria-hidden="true">
+                          <span class="md-line w-64"></span>
+                          <span class="md-line w-86"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-win">
+                      <div class="mock-win-bar">
+                        <span data-zh="AI 对话窗口" data-en="AI CHAT">AI 对话窗口</span>
+                        <span>OLE DROP</span>
+                      </div>
+                      <div class="mock-win-body">
+                        <div class="chat-messages">
+                          <div class="chat-reply">
+                            <span class="chat-reply-tag" data-zh="已接收 context.md" data-en="RECEIVED context.md">已接收 context.md</span>
+                            <div class="md-lines" aria-hidden="true">
+                              <span class="md-line w-92"></span>
+                              <span class="md-line w-78"></span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="chat-composer">
+                          <div class="chat-chip">
+                            <span class="chat-chip-dot" aria-hidden="true"></span>
+                            <span>context.md</span>
+                          </div>
+                          <div class="chat-input-row">
+                            <span class="chat-placeholder" data-zh="拖入 Markdown 附件或直接提问…" data-en="Drop Markdown attachment or ask...">拖入 Markdown 附件或直接提问…</span>
+                            <span class="chat-send-dot" aria-hidden="true">↑</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="drag-ghost" aria-hidden="true">
+                    <span class="chat-chip-dot"></span>
+                    <span>context.md</span>
+                  </div>
+
+                  <svg class="demo-cursor" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 3l13 10.2-5.4 1.1 2.9 6-2.3 1.1-2.9-6L5 19.6V3z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Panel 3: Quiet Motion Demo — Desktop Pin (Float, Opacity, Edge Dock) -->
+              <div class="stage-panel" data-stage-panel="demo-pin" aria-hidden="true">
+                <div class="demo-stage">
+                  <div class="demo-grid-bg" aria-hidden="true"></div>
+                  <div class="pin-backdrop">
+                    <div class="pin-ide">
+                      <div class="mock-win-bar">
+                        <span>workspace / api-client.ts</span>
+                        <span class="mock-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="pin-ide-grid">
+                        <div class="pin-ide-side" aria-hidden="true">
+                          <span class="md-line w-78"></span>
+                          <span class="md-line w-64"></span>
+                          <span class="md-line w-86"></span>
+                          <span class="md-line w-64"></span>
+                        </div>
+                        <div class="pin-ide-code" aria-hidden="true">
+                          <div class="code-row"><span class="code-ln">14</span><span>export async function <span class="code-hi">dispatchContext</span>(payload: ContextItem) {</span></div>
+                          <div class="code-row"><span class="code-ln">15</span><span>  const mode = payload.length &gt;= 350 ? 'markdown' : 'plain';</span></div>
+                          <div class="code-row"><span class="code-ln">16</span><span>  const target = await <span class="code-hi">resolveActiveChatWindow</span>();</span></div>
+                          <div class="code-row"><span class="code-ln">17</span><span>  return target.attach({ mode, encoding: 'utf-8' });</span></div>
+                          <div class="code-row"><span class="code-ln">18</span><span>}</span></div>
+                          <div class="code-row"><span class="code-ln">19</span><span>// Always-on-top reference stays readable through glass</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pin-float-card">
+                    <div class="pin-card-head">
+                      <span class="pin-card-title">
+                        <span class="pin-dot-accent" aria-hidden="true"></span>
+                        <span data-zh="置顶图钉" data-en="Desktop Pin">置顶图钉</span>
+                      </span>
+                      <span class="pin-opacity-badge">45%</span>
+                    </div>
+                    <div class="pin-card-body">
+                      <div class="pin-spec-line">
+                        <span>POST /v1/messages</span>
+                        <span class="pin-spec-val">200 OK</span>
+                      </div>
+                      <div class="md-lines" aria-hidden="true">
+                        <span class="md-line w-92"></span>
+                        <span class="md-line w-78"></span>
+                        <span class="md-line w-64"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pin-dock-edge" aria-hidden="true"></div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="stage-bar">
-            <div class="stage-tabs" role="tablist" data-aria-zh="工作流视图" data-aria-en="Workflow views" aria-label="工作流视图">
-              <button type="button" class="stage-tab" role="tab" data-stage-view="workspace" aria-selected="true" data-zh="上下文台" data-en="Context Tray">上下文台</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="routing" aria-selected="false" data-zh="文本 / MD 分流" data-en="Text / MD Split">文本 / MD 分流</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="离线提字" data-en="Offline Extract">离线提字</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="capture" aria-selected="false" data-zh="瞬时捕获" data-en="Quick Capture">瞬时捕获</button>
+            <div class="stage-tabs" role="tablist" data-aria-zh="核心界面视图" data-aria-en="Product views" aria-label="核心界面视图">
+              <button type="button" class="stage-tab" role="tab" data-stage-view="workspace" aria-selected="true" data-zh="工作台" data-en="Workspace">工作台</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="md" aria-selected="false" data-zh="一键 MD" data-en="Instant MD">一键 MD</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="识文翻译" data-en="OCR &amp; Translate">识文翻译</button>
+              <button type="button" class="stage-tab" role="tab" data-stage-view="pin" aria-selected="false" data-zh="桌面图钉" data-en="Desktop Pins">桌面图钉</button>
             </div>
 
             <div class="stage-meta-right">
-              <span id="stageCaption">截图、片段与长文统一收拢 · 任意卡片一拖即入 AI 对话窗</span>
+              <span id="stageCaption">原生夜间工作台 · 点击放大原图</span>
               <button type="button" id="keycapSnap" class="keycap-btn"
-                      data-aria-zh="触发捕获就绪预览" data-aria-en="Trigger capture ready preview"
-                      aria-label="触发捕获就绪预览">Ctrl + Alt + A</button>
+                      data-aria-zh="触发取景框快门预览" data-aria-en="Trigger capture shutter preview"
+                      aria-label="触发取景框快门预览">Ctrl + Alt + A</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="routing" class="arch-section">
+    <section class="statement-section">
+      <div class="wrap-narrow">
+        <p class="statement-copy"
+           data-zh="为 AI 时代的多窗口工作流而生。截图与文本一拖即入对话窗，长短自动分流。"
+           data-en="Built for multi-window AI workflows. Drag captures and notes straight into any chat, automatically routed by length.">为 AI 时代的多窗口工作流而生。截图与文本一拖即入对话窗，长短自动分流。</p>
+        <div class="statement-tokens">
+          <span data-zh="短文 → 直贴" data-en="Snippet → Plain text">短文 → 直贴</span>
+          <span class="statement-sep" aria-hidden="true">/</span>
+          <span data-zh="长文 → .md" data-en="Long doc → .md">长文 → .md</span>
+          <span class="statement-sep" aria-hidden="true">/</span>
+          <span data-zh="截图 → .png" data-en="Capture → .png">截图 → .png</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="arch-section">
       <div class="wrap-narrow">
         <div class="arch-block">
-          <div class="spec-row">
-            <div class="spec-cell">
-              <span class="spec-num" data-zh="&lt; 350 字" data-en="&lt; 350 chars">&lt; 350 字</span>
-              <span class="spec-label" data-zh="直贴纯文本 · 零路径污染" data-en="Clean plain-text drop">直贴纯文本 · 零路径污染</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-num" data-zh="&ge; 350 字" data-en="&ge; 350 chars">&ge; 350 字</span>
-              <span class="spec-label" data-zh="自动转 .md 附件 · 阈值可调" data-en="Auto .md file · Configurable">自动转 .md 附件 · 阈值可调</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-num">0.05 ms</span>
-              <span class="spec-label" data-zh="NTFS 零拷贝直拖 .png" data-en="Zero-copy NTFS .png drop">NTFS 零拷贝直拖 .png</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-num" data-zh="100% 本地" data-en="100% Local">100% 本地</span>
-              <span class="spec-label" data-zh="离线 OCR · 零云端" data-en="Offline OCR · Zero cloud">离线 OCR · 零云端</span>
-            </div>
-          </div>
-
-          <div class="route-grid">
-            <div class="route-cell">
-              <span class="route-tag">TEXT &rarr; INPUT</span>
-              <h2 class="route-title" data-zh="短片段直落对话框" data-en="Snippets land as clean text">短片段直落对话框</h2>
-              <p class="route-desc"
-                 data-zh="低于阈值时自动隐藏文件句柄，拖进输入框直接贴入纯文本，绝不糊进临时路径；按住 Ctrl 可强制按文件拖出。"
-                 data-en="Below your threshold, Slenva drops pure text directly into chat inputs without leaking temp paths. Hold Ctrl to force a file drop.">低于阈值时自动隐藏文件句柄，拖进输入框直接贴入纯文本，绝不糊进临时路径；按住 Ctrl 可强制按文件拖出。</p>
-            </div>
-
-            <div class="route-cell">
-              <span class="route-tag">DOC &rarr; .MD FILE</span>
-              <h2 class="route-title" data-zh="长文自动升格 Markdown" data-en="Long context routes as .md">长文自动升格 Markdown</h2>
-              <p class="route-desc"
-                 data-zh="长文本或含 Markdown 结构的内容自动落盘为标准 .md，拖给 ChatGPT、Claude 或 Cursor 时作为附件挂载，不撑爆输入框。"
-                 data-en="Long or structured notes materialize as standard .md files. Drag them into ChatGPT, Claude, or Cursor as clean attachments.">长文本或含 Markdown 结构的内容自动落盘为标准 .md，拖给 ChatGPT、Claude 或 Cursor 时作为附件挂载，不撑爆输入框。</p>
-            </div>
-
-            <div class="route-cell">
-              <span class="route-tag">CAPTURE &rarr; .PNG / OCR</span>
-              <h2 class="route-title" data-zh="截图图钉皆可外拖" data-en="Captures &amp; pins drag anywhere">截图图钉皆可外拖</h2>
-              <p class="route-desc"
-                 data-zh="工作台卡片与桌面置顶图钉均支持直接拖进对话窗或 IDE；也能原地离线 PP-OCRv5 划词提字，省去反复上传原图。"
-                 data-en="Drag any tray card or floating desktop pin directly into chat or IDEs, or pull text offline with PP-OCRv5 before sending.">工作台卡片与桌面置顶图钉均支持直接拖进对话窗或 IDE；也能原地离线 PP-OCRv5 划词提字，省去反复上传原图。</p>
-            </div>
-          </div>
-
           <div class="faq-header">
             <span data-zh="常见问题" data-en="Questions">常见问题</span>
             <span>WIN11 · X64</span>
@@ -251,6 +356,6 @@
     </div>
   </div>
 
-  <script src="assets/site.js?v=0.4.1-v6a"></script>
+  <script src="assets/site.js?v=0.4.1-v7"></script>
 </body>
 </html>
