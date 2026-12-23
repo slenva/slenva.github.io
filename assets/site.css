@@ -1,4 +1,4 @@
-/* Slenva V10 — Exact 100dvh Desktop Viewport & Void Dark Minimalist Shell */
+/* Slenva V11 — Restrained Spacious Darkroom Shell */
 
 :root {
   --bg: #070709;
@@ -86,12 +86,6 @@ button {
   padding: 0 28px;
 }
 
-.fold-wrap {
-  width: 100%;
-  max-width: min(1240px, 90vw);
-  margin: 0 auto;
-}
-
 .wrap-narrow {
   width: 100%;
   max-width: 720px;
@@ -99,98 +93,21 @@ button {
   padding: 0 28px;
 }
 
-/* Desktop Exact Full-Viewport First-Fold Lock (>= 900px) */
-.above-fold {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Spacious First-Fold Breathing Room on Desktop (>= 900px) */
 @media (min-width: 900px) {
   .above-fold {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 680px;
-    overflow: hidden;
-  }
-
-  .above-fold .site-header {
-    position: relative;
-    flex: 0 0 auto;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .above-fold .header-inner {
-    height: 52px;
-    max-width: var(--stage-sync-w, min(1240px, 90vw));
-    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
   }
 
   .above-fold .hero {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    padding: 8px 0 18px;
-  }
-
-  .above-fold .hero-fold-inner {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .above-fold .hero-top {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: var(--stage-sync-w, 100%);
-    margin: 0 auto 14px;
-    gap: 28px;
-  }
-
-  .above-fold .hero-title {
-    margin: 0 0 6px;
-    font-size: clamp(2rem, 3.2vw, 2.75rem);
-  }
-
-  .above-fold .hero-subtitle {
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .above-fold .install-row {
-    padding: 9px 10px 9px 14px;
-  }
-
-  .above-fold .stage-section {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .above-fold .stage-slot {
-    flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    container-type: size;
-  }
-
-  .above-fold .hero-stage {
-    padding: 8px;
-    width: min(100cqw, calc((100cqh - 16px) * 16 / 9 + 16px));
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .above-fold .stage-bar {
-    flex: 0 0 auto;
-    margin-top: 12px;
+    padding: 32px 0 48px;
   }
 }
 
@@ -422,14 +339,9 @@ html[lang="en"] .hero-subtitle {
   position: relative;
 }
 
-.stage-slot {
-  width: 100%;
-}
-
 .hero-stage {
   position: relative;
-  padding: 8px;
-  width: 100%;
+  padding: 10px;
 }
 
 .vf-tick {
@@ -848,11 +760,6 @@ html[lang="en"] .doc-title {
 
 /* Responsive */
 @media (max-width: 899px) {
-  .fold-wrap {
-    max-width: 100%;
-    padding: 0 24px;
-  }
-
   .hero {
     padding: 28px 0 26px;
   }
@@ -870,8 +777,7 @@ html[lang="en"] .doc-title {
 
 @media (max-width: 640px) {
   .wrap-wide,
-  .wrap-narrow,
-  .fold-wrap {
+  .wrap-narrow {
     padding: 0 20px;
   }
 
