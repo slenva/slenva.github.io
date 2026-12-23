@@ -16,27 +16,27 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v9c">
-  <link rel="stylesheet" href="assets/demo-stage.css?v=0.4.1-v9c">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v10">
+  <link rel="stylesheet" href="assets/demo-stage.css?v=0.4.1-v10">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap-wide header-inner">
-      <a class="brand" href="/">
-        <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="22" height="22">
-        <span>Slenva</span>
-      </a>
+  <div class="above-fold" id="aboveFold">
+    <header class="site-header">
+      <div class="fold-wrap header-inner">
+        <a class="brand" href="/">
+          <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="22" height="22">
+          <span>Slenva</span>
+        </a>
 
-      <div class="header-controls">
-        <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
+        <div class="header-controls">
+          <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
     <section class="hero">
-      <div class="wrap-wide">
-        <div class="hero-top">
+      <div class="fold-wrap hero-fold-inner">
+        <div class="hero-top" id="heroTop">
           <div class="hero-headline-col">
             <h1 class="hero-title" data-zh="截图，但不只是截图。" data-en="Screenshot, and beyond.">截图，但不只是截图。</h1>
             <p class="hero-subtitle"
@@ -77,14 +77,16 @@
         </div>
 
         <div class="stage-section">
-          <div id="heroStage" class="hero-stage">
-            <span class="vf-tick vf-tl" aria-hidden="true"></span>
-            <span class="vf-tick vf-tr" aria-hidden="true"></span>
-            <span class="vf-tick vf-bl" aria-hidden="true"></span>
-            <span class="vf-tick vf-br" aria-hidden="true"></span>
+          <div class="stage-slot">
+            <div id="heroStage" class="hero-stage">
+              <span class="vf-tick vf-tl" aria-hidden="true"></span>
+              <span class="vf-tick vf-tr" aria-hidden="true"></span>
+              <span class="vf-tick vf-bl" aria-hidden="true"></span>
+              <span class="vf-tick vf-br" aria-hidden="true"></span>
 
-            <div class="stage-viewport">
-              <div id="microDesktop" class="micro-desktop"></div>
+              <div class="stage-viewport">
+                <div id="microDesktop" class="micro-desktop"></div>
+              </div>
             </div>
           </div>
 
@@ -95,14 +97,13 @@
               <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="识文翻译" data-en="OCR &amp; Translate">识文翻译</button>
               <button type="button" class="stage-tab" role="tab" data-stage-view="pin" aria-selected="false" data-zh="桌面图钉" data-en="Desktop Pins">桌面图钉</button>
             </div>
-            <button type="button" class="stage-replay-btn" id="mdReplayBtn" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-              <span id="mdReplayLabel" data-zh="重播" data-en="Replay">重播</span>
-            </button>
           </div>
         </div>
       </div>
     </section>
+  </div>
+
+  <main>
 
     <section class="statement-section">
       <div class="wrap-narrow">
@@ -200,7 +201,7 @@
     </div>
   </footer>
 
-  <script src="assets/demo-engine.js?v=0.4.1-v9c"></script>
-  <script src="assets/site.js?v=0.4.1-v9c"></script>
+  <script src="assets/demo-engine.js?v=0.4.1-v10"></script>
+  <script src="assets/site.js?v=0.4.1-v10"></script>
 </body>
 </html>

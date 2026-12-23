@@ -6,11 +6,12 @@
      ========================================================================= */
   var I18N = {
     zh: {
-      replay: '重播',
       all: '全部',
-      images: '图片',
+      images: '截图',
       notes: '便签',
       docs: '文档',
+      workspaces: '工作区',
+      settings: '设置',
       itemsUnit: '项',
       searchPlaceholder: '搜索...',
       captureBtn: '截图',
@@ -23,7 +24,17 @@
       restoreAll: '恢复',
       dockAll: '收纳',
       closeAll: '关闭',
-      saveWorkspace: '存为工作区',
+      saveWorkspace: '+ 存为工作区',
+      saveWsTitle: '保存当前图钉组合为工作区',
+      saveWsDefaultName: '核心联调现场',
+      saveWsConfirm: '保存',
+      saveWsCancel: '取消',
+      wsRestore: '恢复',
+      wsActiveLabel: '收起',
+      wsMetaPins: '个图钉',
+      wsMetaDocs: '篇文档',
+      wsMetaNotes: '条便签',
+      wsJustNow: '刚刚',
       capRect: '矩形',
       capArrow: '箭头',
       capDone: '完成 ✓',
@@ -33,17 +44,23 @@
       toastDockedAll: '已全部贴边收纳',
       toastRestoredAll: '已恢复全部图钉',
       toastClosedAll: '已清空当前图钉会话',
-      toastSavedWs: '已保存当前布局为工作区',
+      toastSavedWs: '已保存工作区：',
+      toastRestoredWs: '已恢复工作区图钉组合',
+      toastClosedWs: '已收起该工作区图钉',
+      toastSettings: '原生夜间主题 · 本地目录就绪',
       toastCaptured: '新截图已保存到工作台首位',
       toastSavedMd: '≥ 350 字 · 已存为 Markdown 文档',
       toastSavedNote: '已保存为纯文本便签',
-      toastOcrSaved: '已存为便签并同步至工作台',
       npTitlePlaceholder: '输入标题...',
       npSave: '保存',
+      npClose: '关闭',
       npFooterLeft: 'UTF-8 · 本地实时保存',
       npBadgeMd: '≥ 350 字 · 已转为 Markdown',
       npBadgeShort: '纯文本便签',
       npDemoTyping: '\n- 透传 AbortSignal，客户端取消时立即中止重试链路',
+      wsNpTitle: 'cache-invalidation.md',
+      wsNpBase: '# 分布式缓存失效策略\n\n## 1. 一致性边界\n- 写库完成后异步广播版本号，避免热点 key 并发击穿\n- 本地 L1 缓存 TTL 设为 15s，兜底防脏读\n\n## 2. 降级与观测\n- 监控命中率低于 92% 时自动输出分片追踪快照',
+      wsNpExtra: '\n- 接入指数退避与熔断阈值，保证高峰期 P99 < 120ms',
       aiHeader: 'AI 对话工作区',
       aiHeaderMeta: 'OLE 拖放就绪',
       aiWelcome: '拖入左侧工作台卡片：短文直接贴入纯文本，≥ 350 字自动挂载 .md 附件。',
@@ -68,17 +85,19 @@
       ocrBarToggleToEn: '原文',
       ocrFlySaved: '已存为便签 → 工作台',
       pinTitle: 'API 网关架构与延迟基准 · 截图 #1',
+      wsPinFloatTitle: '标注截图_231508.png · 置顶图钉',
       pinOpacityPrefix: '透明度',
       wheelPrefix: '滚轮',
       popTitle: '截图 #1',
       ideProject: 'gateway-service'
     },
     en: {
-      replay: 'Replay',
       all: 'All',
       images: 'Captures',
       notes: 'Notes',
       docs: 'Docs',
+      workspaces: 'Workspaces',
+      settings: 'Settings',
       itemsUnit: 'items',
       searchPlaceholder: 'Search...',
       captureBtn: 'Capture',
@@ -91,7 +110,17 @@
       restoreAll: 'Restore',
       dockAll: 'Dock',
       closeAll: 'Close',
-      saveWorkspace: 'Save Workspace',
+      saveWorkspace: '+ Save Workspace',
+      saveWsTitle: 'Save active pins as workspace',
+      saveWsDefaultName: 'Core Debug Session',
+      saveWsConfirm: 'Save',
+      saveWsCancel: 'Cancel',
+      wsRestore: 'Restore',
+      wsActiveLabel: 'Close',
+      wsMetaPins: 'pins',
+      wsMetaDocs: 'doc',
+      wsMetaNotes: 'note',
+      wsJustNow: 'Just now',
       capRect: 'Rect',
       capArrow: 'Arrow',
       capDone: 'Done ✓',
@@ -101,17 +130,23 @@
       toastDockedAll: 'Docked all pins to edge',
       toastRestoredAll: 'Restored all active pins',
       toastClosedAll: 'Closed active pin session',
-      toastSavedWs: 'Saved layout as workspace',
+      toastSavedWs: 'Workspace saved: ',
+      toastRestoredWs: 'Workspace pin layout restored',
+      toastClosedWs: 'Closed workspace pins',
+      toastSettings: 'Native Dark theme · Local storage ready',
       toastCaptured: 'New capture saved to gallery',
       toastSavedMd: '≥ 350 chars · Saved as Markdown',
       toastSavedNote: 'Saved as plain-text note',
-      toastOcrSaved: 'Saved to gallery workspace',
       npTitlePlaceholder: 'Note title...',
       npSave: 'Save',
+      npClose: 'Close',
       npFooterLeft: 'UTF-8 · Local-first',
       npBadgeMd: '≥ 350 chars · Markdown (.md)',
       npBadgeShort: 'Plain-text note',
       npDemoTyping: '\n- Forward AbortSignal to cancel in-flight retries cleanly',
+      wsNpTitle: 'cache-invalidation.md',
+      wsNpBase: '# Distributed Cache Invalidation\n\n## 1. Consistency Boundary\n- Broadcast version ticks after DB commit to avoid hot-key stampedes\n- Cap local L1 TTL at 15s as a stale-read safeguard\n\n## 2. Observability\n- Emit shard trace snapshot automatically when hit ratio drops below 92%',
+      wsNpExtra: '\n- Pair exponential backoff with circuit breaker to keep P99 < 120ms',
       aiHeader: 'AI Chat Workspace',
       aiHeaderMeta: 'OLE Drop Ready',
       aiWelcome: 'Drag any card from the left: short notes drop as plain text, ≥ 350 chars attach as .md.',
@@ -136,6 +171,7 @@
       ocrBarToggleToEn: 'Original',
       ocrFlySaved: 'Saved Note → Workspace',
       pinTitle: 'API Gateway Latency Spec · Capture #1',
+      wsPinFloatTitle: 'annotated-capture.png · Always-on-top',
       pinOpacityPrefix: 'Opacity',
       wheelPrefix: 'Wheel',
       popTitle: 'Capture #1',
@@ -267,21 +303,63 @@
     ];
   }
 
+  function initialWorkspaces() {
+    return [
+      {
+        id: 'ws-api',
+        nameZh: 'API 架构联调',
+        nameEn: 'API Gateway Debug',
+        pinCount: 3,
+        docCount: 1,
+        noteCount: 1,
+        active: false,
+        timeZh: '今天 14:20',
+        timeEn: 'Today 14:20',
+        tiles: [
+          { kind: 'image', thumb: 'metrics' },
+          { kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', excerptZh: '200ms 指数退避 + 15% 抖动', excerptEn: '200ms backoff + 15% jitter' },
+          { kind: 'note', titleZh: 'Prompt 片段', titleEn: 'Prompt Snippet', excerptZh: '透传 AbortSignal 中止链路', excerptEn: 'Forward AbortSignal cleanly' }
+        ]
+      },
+      {
+        id: 'ws-review',
+        nameZh: '视觉走查与标注',
+        nameEn: 'UI Review Pack',
+        pinCount: 2,
+        docCount: 0,
+        noteCount: 1,
+        active: false,
+        timeZh: '昨天 19:05',
+        timeEn: 'Yesterday 19:05',
+        tiles: [
+          { kind: 'image', thumb: 'ui' },
+          { kind: 'note', titleZh: '发布核对', titleEn: 'Release Notes', excerptZh: '校验 16:9 视窗与暗黑令牌', excerptEn: 'Verify 16:9 stage & dark tokens' }
+        ]
+      }
+    ];
+  }
+
   /* =========================================================================
-     Utility & Math Helpers
+     Physics, Spring & Easing Helpers
      ========================================================================= */
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function clamp01(v) { return clamp(v, 0, 1); }
   function lerp(a, b, p) { return a + (b - a) * p; }
   function seg(t, s, e) { return clamp01((t - s) / (e - s)); }
   function easeOutCubic(x) { return 1 - Math.pow(1 - clamp01(x), 3); }
+  function easeOutQuint(x) { return 1 - Math.pow(1 - clamp01(x), 5); }
   function easeInOutCubic(x) {
     x = clamp01(x);
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   }
+  function springEase(x) {
+    x = clamp01(x);
+    if (x === 0 || x === 1) return x;
+    return 1 - Math.exp(-7.2 * x) * Math.cos(4.6 * x);
+  }
   function easeOutBack(x) {
     x = clamp01(x);
-    var c1 = 1.4, c3 = c1 + 1;
+    var c1 = 1.35, c3 = c1 + 1;
     return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
   }
   function escHtml(s) {
@@ -296,14 +374,18 @@
   }
 
   /* =========================================================================
-     Unified Micro-Desktop Engine
+     Unified Micro-Desktop Engine State
      ========================================================================= */
+  var IDLE_RESUME_MS = 2500;
+  var DURATIONS = { workspace: 30.0, md: 11.5, ocr: 10.5, pin: 11.5 };
+
   var state = {
     lang: 'zh',
     tab: 'workspace',
     manual: false,
     visible: true,
     items: initialItems(),
+    workspaces: initialWorkspaces(),
     category: 'all',
     search: '',
     activePins: 2,
@@ -318,41 +400,71 @@
     captureShapes: []
   };
 
-  var root, scaler, camera, replayBtn;
+  var root, scaler, camera;
   var scenes = {};
   var cursorEl, rippleEl, wheelPillEl, wheelTextEl;
   var rafId = null;
   var lastTs = null;
   var directorTime = 0;
   var cameraCurrent = { s: 1, x: 640, y: 360 };
+  var cameraTarget = { s: 1, x: 640, y: 360, op: 1 };
+  var cameraSmoothBlend = 0;
   var toastTimer = null;
   var aiStreamTimer = null;
+  var idleResumeTimer = null;
+  var isPointerPressed = false;
   var manualDrag = null;
   var manualPinDrag = null;
   var manualCaptureDrag = null;
   var ocrDragSelecting = false;
   var lastAiThreadHtml = '';
+  var lastWsDemoPhase = '';
+  var lastOcrDemoState = '';
 
   function T(key) {
     var dict = I18N[state.lang] || I18N.zh;
     return dict[key] !== undefined ? dict[key] : key;
   }
 
-  function svgBrandMark() {
-    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">' +
-      '<path d="M5 10V5H15L12 8H8V10H5Z" fill="#FAFAFA"/>' +
-      '<path d="M19 14V19H9L12 16H16V14H19Z" fill="#FAFAFA"/>' +
-      '<polygon points="9,12 15,12 13,14 7,14" fill="#FAFAFA"/>' +
-      '</svg>';
+  function isInputFocused() {
+    var active = document.activeElement;
+    if (!active || !root || !root.contains(active)) return false;
+    var tag = active.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || active.isContentEditable === true;
   }
 
+  function isActiveDrag() {
+    return Boolean(isPointerPressed || manualDrag || manualPinDrag || manualCaptureDrag || ocrDragSelecting);
+  }
+
+  function clearIdleTimer() {
+    if (idleResumeTimer !== null) {
+      clearTimeout(idleResumeTimer);
+      idleResumeTimer = null;
+    }
+  }
+
+  function scheduleIdleResume() {
+    clearIdleTimer();
+    if (!state.manual) return;
+    idleResumeTimer = setTimeout(function () {
+      idleResumeTimer = null;
+      if (!state.manual) return;
+      if (isActiveDrag() || isInputFocused()) return;
+      softResumeDirector();
+    }, IDLE_RESUME_MS);
+  }
+
+  /* =========================================================================
+     Visual Component Builders (Pure Generic Frontend Markup)
+     ========================================================================= */
   function buildThumbHtml(kind) {
     if (kind === 'metrics') {
       return '<div class="shot-thumb" style="background:linear-gradient(140deg,#121826,#1a2234);">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '<span style="font-family:var(--md-font-mono);font-size:9px;color:#93c5fd;">P95 · 112ms</span>' +
+        '<span style="font-family:var(--md-font-mono);font-size:9.5px;color:#93c5fd;">P95 · 112ms</span>' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#4ade80;"></span></div>' +
-        '<div style="display:flex;align-items:flex-end;gap:5px;height:52px;padding-top:6px;">' +
+        '<div style="display:flex;align-items:flex-end;gap:5px;height:58px;padding-top:6px;">' +
         '<div style="flex:1;height:42%;background:#334155;border-radius:3px;"></div>' +
         '<div style="flex:1;height:64%;background:#334155;border-radius:3px;"></div>' +
         '<div style="flex:1;height:88%;background:#3b82f6;border-radius:3px;"></div>' +
@@ -363,28 +475,28 @@
       return '<div class="shot-thumb" style="background:linear-gradient(145deg,#1d2029,#14171f);">' +
         '<div style="height:6px;width:44%;border-radius:3px;background:#e2e8f0;opacity:0.75;"></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">' +
-        '<div style="height:44px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);"></div>' +
-        '<div style="height:44px;border-radius:6px;background:rgba(47,107,255,0.14);border:1px solid rgba(96,165,250,0.4);"></div></div>' +
+        '<div style="height:48px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);"></div>' +
+        '<div style="height:48px;border-radius:6px;background:rgba(47,107,255,0.14);border:1px solid rgba(96,165,250,0.4);"></div></div>' +
         '<div style="height:5px;width:62%;border-radius:3px;background:rgba(255,255,255,0.2);"></div></div>';
     }
     if (kind === 'annotated') {
       return '<div class="shot-thumb" style="background:linear-gradient(140deg,#121722,#1b2436);">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '<span style="font-family:var(--md-font-mono);font-size:9px;color:#fca5a5;">P99 SPIKE</span>' +
-        '<span style="font-family:var(--md-font-mono);font-size:8.5px;color:#94a3b8;">640×360</span></div>' +
+        '<span style="font-family:var(--md-font-mono);font-size:9.5px;color:#fca5a5;">P99 SPIKE</span>' +
+        '<span style="font-family:var(--md-font-mono);font-size:9px;color:#94a3b8;">560×316</span></div>' +
         '<div style="position:relative;flex:1;margin-top:6px;border-radius:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">' +
-        '<div style="position:absolute;left:18%;top:22%;width:52%;height:48%;border:1.5px solid #f87171;border-radius:3px;"></div>' +
+        '<div style="position:absolute;left:18%;top:20%;width:52%;height:50%;border:1.5px solid #f87171;border-radius:3px;"></div>' +
         '<svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%;"><line x1="86" y1="50" x2="66" y2="34" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/></svg>' +
         '</div></div>';
     }
     return '<div class="shot-thumb" style="background:linear-gradient(140deg,#14161e,#1e222e);">' +
       '<div style="display:flex;gap:5px;"><span style="width:24%;height:5px;border-radius:3px;background:#38bdf8;"></span>' +
       '<span style="width:36%;height:5px;border-radius:3px;background:#4ade80;"></span></div>' +
-      '<div style="display:flex;flex-direction:column;gap:5px;margin:8px 0;">' +
+      '<div style="display:flex;flex-direction:column;gap:6px;margin:8px 0;">' +
       '<div style="height:5px;width:84%;border-radius:3px;background:rgba(255,255,255,0.22);"></div>' +
       '<div style="height:5px;width:68%;border-radius:3px;background:rgba(255,255,255,0.14);"></div>' +
       '<div style="height:5px;width:54%;border-radius:3px;background:rgba(47,107,255,0.5);"></div></div>' +
-      '<div style="font-family:var(--md-font-mono);font-size:8.5px;color:#64748b;">200 OK · 14ms</div></div>';
+      '<div style="font-family:var(--md-font-mono);font-size:9px;color:#64748b;">200 OK · 14ms</div></div>';
   }
 
   function buildCardMarkup(item, allowQuickPin) {
@@ -414,22 +526,73 @@
     '</div>';
   }
 
+  function buildWorkspaceTileMarkup(tile) {
+    if (tile.kind === 'image') {
+      return '<div class="ws-tile">' + buildThumbHtml(tile.thumb || 'metrics') + '</div>';
+    }
+    var isMd = tile.kind === 'doc';
+    var h = state.lang === 'en' ? tile.titleEn : tile.titleZh;
+    var p = state.lang === 'en' ? tile.excerptEn : tile.excerptZh;
+    return '<div class="ws-tile">' +
+      '<div class="ws-tile-note' + (isMd ? ' is-md' : '') + '">' +
+        '<div class="ws-tile-h">' + escHtml(h) + '</div>' +
+        '<div class="ws-tile-p">' + escHtml(p) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function buildWorkspaceCardMarkup(ws) {
+    var name = state.lang === 'en' ? ws.nameEn : ws.nameZh;
+    var timeLabel = state.lang === 'en' ? ws.timeEn : ws.timeZh;
+    var tiles = (ws.tiles || []).slice(0, 4);
+    var countClass = tiles.length >= 4 ? 'tiles-4' : (tiles.length === 3 ? 'tiles-3' : 'tiles-2');
+    var collageHtml = tiles.map(buildWorkspaceTileMarkup).join('');
+    var metaParts = [ws.pinCount + ' ' + T('wsMetaPins')];
+    if (ws.docCount > 0) metaParts.push(ws.docCount + ' ' + T('wsMetaDocs'));
+    else if (ws.noteCount > 0) metaParts.push(ws.noteCount + ' ' + T('wsMetaNotes'));
+    metaParts.push(timeLabel);
+
+    var btnText = ws.active ? T('wsActiveLabel') : T('wsRestore');
+    return '<div class="ws-space-card' + (ws.active ? ' is-active-ws' : '') + '" data-ws-id="' + escHtml(ws.id) + '">' +
+      '<div class="ws-collage-box ' + countClass + '" data-action="restore-ws" data-ws-id="' + escHtml(ws.id) + '">' + collageHtml + '</div>' +
+      '<div class="ws-space-info">' +
+        '<div class="ws-space-title-row">' +
+          '<span class="ws-space-name">' + escHtml(name) + '</span>' +
+          (ws.active ? '<span class="ws-active-dot"></span>' : '') +
+        '</div>' +
+        '<div class="ws-space-meta">' + escHtml(metaParts.join(' · ')) + '</div>' +
+        '<div class="ws-space-actions">' +
+          '<button type="button" class="ws-restore-pill' + (ws.active ? ' is-active' : '') + '" data-action="restore-ws" data-ws-id="' + escHtml(ws.id) + '">' + escHtml(btnText) + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function buildRailHtml(prefix) {
     var cats = [
-      { id: 'all', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
-      { id: 'image', icon: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>' },
-      { id: 'note', icon: '<path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/>' },
-      { id: 'doc', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' }
+      { id: 'all', tipKey: 'all', path: 'M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M14,14 H21 V21 H14 Z' },
+      { id: 'image', tipKey: 'images', path: 'M6.5,3 V17.5 H21 M3,6.5 H17.5 V21' },
+      { id: 'note', tipKey: 'notes', path: 'M3.5,3 H20.5 V15.5 L15.5,21 H3.5 Z M7.5,10.5 Q10.2,8.5 12,10.5 T16.5,10.5' },
+      { id: 'doc', tipKey: 'docs', path: 'M4,3 H14.5 L20,8.5 V21 H4 Z M14.5,3 V8.5 H20 M7.5,13 H16.5 M7.5,16.8 H13.5 M7.5,8.5 H11' },
+      { id: 'workspaces', tipKey: 'workspaces', path: 'M3,4.5 A1.5,1.5 0 0 1 4.5,3 H19.5 A1.5,1.5 0 0 1 21,4.5 V19.5 A1.5,1.5 0 0 1 19.5,21 H4.5 A1.5,1.5 0 0 1 3,19.5 Z M3,8.5 H21 M9.5,8.5 V21' }
     ];
     var nav = '';
     for (var i = 0; i < cats.length; i++) {
-      nav += '<button type="button" class="app-rail-btn' + (cats[i].id === 'all' ? ' is-active' : '') + '" data-rail-cat="' + cats[i].id + '" data-rail-scope="' + prefix + '">' +
-        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + cats[i].icon + '</svg>' +
+      nav += '<button type="button" class="app-rail-btn' + (cats[i].id === 'all' ? ' is-active' : '') + '" data-rail-cat="' + cats[i].id + '" data-rail-scope="' + prefix + '" data-tip-key="' + cats[i].tipKey + '" title="' + escHtml(T(cats[i].tipKey)) + '">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + cats[i].path + '"/></svg>' +
       '</button>';
     }
+    var settingsPath = 'M12,15 A3,3 0 1 0 12,9 A3,3 0 0 0 12,15 Z M19.4,13 A7.5,7.5 0 0 0 19.4,11 L21.5,9.4 L19.5,6 L17,7 A7.5,7.5 0 0 0 15.3,6 L15,3.2 H11 L10.7,6 A7.5,7.5 0 0 0 9,7 L6.5,6 L4.5,9.4 L6.6,11 A7.5,7.5 0 0 0 6.6,13 L4.5,14.6 L6.5,18 L9,17 A7.5,7.5 0 0 0 10.7,18 L11,20.8 H15 L15.3,18 A7.5,7.5 0 0 0 17,17 L19.5,18 L21.5,14.6 Z';
     return '<aside class="app-rail">' +
-      '<div class="app-rail-brand">' + svgBrandMark() + '</div>' +
+      '<div class="app-rail-brand">' +
+        '<img src="assets/logo.png" alt="Slenva" width="36" height="36" draggable="false">' +
+      '</div>' +
       '<div class="app-rail-nav">' + nav + '</div>' +
+      '<div class="app-rail-bottom">' +
+        '<button type="button" class="app-rail-btn" data-rail-action="settings" data-rail-scope="' + prefix + '" data-tip-key="settings" title="' + escHtml(T('settings')) + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + settingsPath + '"/></svg>' +
+        '</button>' +
+      '</div>' +
     '</aside>';
   }
 
@@ -442,7 +605,7 @@
         '<div class="md-camera" id="mdCamera">' +
           '<div class="md-wallpaper"></div>' +
 
-          /* SCENE 1: WORKSPACE + CAPTURE & VECTOR MARKUP */
+          /* SCENE 1: WORKSPACE PANORAMA (93.4% OCCUPANCY + CAPTURE + NOTEPAD + PIN + WORKSPACES) */
           '<div class="md-scene is-active" id="sceneWorkspace">' +
             '<div class="app-win ws-full">' +
               buildRailHtml('ws') +
@@ -480,13 +643,61 @@
                     '<button type="button" class="session-ghost-btn primary" data-pin-act="savews" id="wsBtnSaveWs"></button>' +
                   '</div>' +
                 '</div>' +
+
+                /* Inline Save-Workspace Naming Popover */
+                '<div class="ws-save-popover" id="wsSavePopover">' +
+                  '<div class="ws-save-pop-label">' +
+                    '<span id="wsSavePopTitle"></span>' +
+                    '<span class="ws-save-pop-meta" id="wsSavePopMeta"></span>' +
+                  '</div>' +
+                  '<input type="text" class="ws-save-pop-input" id="wsSaveNameInput" autocomplete="off" spellcheck="false">' +
+                  '<div class="ws-save-pop-actions">' +
+                    '<button type="button" class="ws-pop-btn" id="wsSaveCancelBtn"></button>' +
+                    '<button type="button" class="ws-pop-btn is-primary" id="wsSaveConfirmBtn"></button>' +
+                  '</div>' +
+                '</div>' +
+
                 '<div class="app-toast" id="wsToast"></div>' +
               '</div>' +
             '</div>' +
+
+            /* Quick In-Workspace Dark Notepad Float */
+            '<div class="ws-quick-notepad" id="wsQuickNotepad">' +
+              '<div class="np-head">' +
+                '<input type="text" class="np-title-input" id="wsNpTitleInput">' +
+                '<div class="np-actions">' +
+                  '<button type="button" class="np-save-btn" id="wsNpSaveBtn"></button>' +
+                  '<button type="button" class="np-save-btn" id="wsNpCloseBtn"></button>' +
+                '</div>' +
+              '</div>' +
+              '<textarea class="np-editor-area" id="wsNpTextarea" spellcheck="false"></textarea>' +
+              '<div class="np-foot">' +
+                '<span id="wsNpFooterLeft"></span>' +
+                '<span class="np-threshold-pill" id="wsNpThresholdPill"></span>' +
+              '</div>' +
+            '</div>' +
+
+            /* Scene 1 Floating Mini Pin & Edge Capsule */
+            '<div class="ws-float-pin" id="wsFloatPin">' +
+              '<div class="ws-float-pin-head">' +
+                '<span style="display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#2f6bff;"></span><span id="wsFloatPinTitle"></span></span>' +
+                '<span class="pin-hud-pill" id="wsFloatPinHud" style="opacity:1;">100%</span>' +
+              '</div>' +
+              '<div class="ws-float-pin-body">' +
+                '<div style="height:106px;border-radius:7px;overflow:hidden;">' + buildThumbHtml('annotated') + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="ws-dock-mini" id="wsDockMini">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5e7eb" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+              '<div class="dock-grab-bar" style="height:22px;"></div>' +
+            '</div>' +
+
+            /* Capture Overlay & Vector Annotation */
             '<div class="snip-mask" id="snipMask">' +
-              '<div class="capture-selection" id="captureSel" style="left:320px;top:160px;width:540px;height:310px;">' +
-                '<span class="capture-dim-pill" id="captureDim">540 × 310</span>' +
-                '<svg class="capture-svg" id="captureSvg" viewBox="0 0 540 310"></svg>' +
+              '<div class="capture-selection" id="captureSel" style="left:340px;top:162px;width:560px;height:316px;">' +
+                '<span class="capture-dim-pill" id="captureDim">560 × 316</span>' +
+                '<svg class="capture-svg" id="captureSvg" viewBox="0 0 560 316"></svg>' +
                 '<div class="capture-toolbar" id="captureToolbar">' +
                   '<button type="button" class="cap-tool-btn is-active" data-cap-tool="rect" id="capRectBtn"></button>' +
                   '<button type="button" class="cap-tool-btn" data-cap-tool="arrow" id="capArrowBtn"></button>' +
@@ -497,7 +708,7 @@
             '</div>' +
           '</div>' +
 
-          /* SCENE 2: INSTANT MD + DRAG TO AI CHAT (UNIFIED OBSIDIAN DARK) */
+          /* SCENE 2: INSTANT MD + DRAG TO AI CHAT */
           '<div class="md-scene" id="sceneMd">' +
             '<div class="app-win ws-split">' +
               buildRailHtml('md') +
@@ -513,7 +724,7 @@
                     '</button>' +
                   '</div>' +
                   '<div class="app-header-right">' +
-                    '<div class="app-search-box" style="width:136px;">' +
+                    '<div class="app-search-box" style="width:144px;">' +
                       '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
                       '<input type="text" class="app-search-input" id="mdSearchInput" autocomplete="off" spellcheck="false">' +
                     '</div>' +
@@ -728,7 +939,6 @@
 
     scaler = document.getElementById('mdScaler');
     camera = document.getElementById('mdCamera');
-    replayBtn = document.getElementById('mdReplayBtn');
     cursorEl = document.getElementById('mdCursor');
     rippleEl = document.getElementById('mdRipple');
     wheelPillEl = document.getElementById('mdWheelPill');
@@ -741,7 +951,7 @@
   }
 
   /* =========================================================================
-     Rendering Reactive Views (Galleries, OCR Blocks, AI Thread, Pin State)
+     Reactive View Renderers (Gallery, Workspaces, OCR, AI Thread, Pins)
      ========================================================================= */
   function getFilteredItems(category, query) {
     var q = (query || '').trim().toLowerCase();
@@ -753,20 +963,46 @@
     });
   }
 
+  function syncRailActive(scope, cat) {
+    if (!root) return;
+    root.querySelectorAll('[data-rail-scope="' + scope + '"][data-rail-cat]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-rail-cat') === cat);
+    });
+  }
+
   function renderGalleries(highlightFirst) {
-    var wsItems = getFilteredItems(state.category, state.search);
     var wsGrid = document.getElementById('wsGrid');
     var wsTitle = document.getElementById('wsTitle');
     var wsCount = document.getElementById('wsCount');
-    var catNames = { all: T('all'), image: T('images'), note: T('notes'), doc: T('docs') };
+    var catNames = { all: T('all'), image: T('images'), note: T('notes'), doc: T('docs'), workspaces: T('workspaces') };
     if (wsTitle) wsTitle.textContent = catNames[state.category] || T('all');
-    if (wsCount) wsCount.textContent = wsItems.length + ' ' + T('itemsUnit');
-    if (wsGrid) {
-      wsGrid.innerHTML = wsItems.length
-        ? wsItems.map(function (it) { return buildCardMarkup(it, true); }).join('')
-        : '<div class="app-empty" style="grid-column:1/-1;">' + escHtml(T('emptySearch')) + '</div>';
-      if (highlightFirst && wsGrid.firstElementChild) {
-        wsGrid.firstElementChild.classList.add('is-new-glow');
+    syncRailActive('ws', state.category);
+
+    if (state.category === 'workspaces') {
+      var q = (state.search || '').trim().toLowerCase();
+      var list = state.workspaces.filter(function (w) {
+        if (!q) return true;
+        return (w.nameZh + ' ' + w.nameEn).toLowerCase().indexOf(q) !== -1;
+      });
+      if (wsCount) wsCount.textContent = list.length + ' ' + T('itemsUnit');
+      if (wsGrid) {
+        wsGrid.innerHTML = list.length
+          ? list.map(buildWorkspaceCardMarkup).join('')
+          : '<div class="app-empty" style="grid-column:1/-1;">' + escHtml(T('emptySearch')) + '</div>';
+        if (highlightFirst && wsGrid.firstElementChild) {
+          wsGrid.firstElementChild.classList.add('is-new-glow');
+        }
+      }
+    } else {
+      var wsItems = getFilteredItems(state.category, state.search);
+      if (wsCount) wsCount.textContent = wsItems.length + ' ' + T('itemsUnit');
+      if (wsGrid) {
+        wsGrid.innerHTML = wsItems.length
+          ? wsItems.map(function (it) { return buildCardMarkup(it, true); }).join('')
+          : '<div class="app-empty" style="grid-column:1/-1;">' + escHtml(T('emptySearch')) + '</div>';
+        if (highlightFirst && wsGrid.firstElementChild) {
+          wsGrid.firstElementChild.classList.add('is-new-glow');
+        }
       }
     }
 
@@ -783,6 +1019,33 @@
 
     var wsPinStatus = document.getElementById('wsPinStatus');
     if (wsPinStatus) wsPinStatus.textContent = state.activePins + ' ' + T('pinsRunning');
+    var savePopMeta = document.getElementById('wsSavePopMeta');
+    if (savePopMeta) savePopMeta.textContent = Math.max(1, state.activePins) + ' ' + T('wsMetaPins');
+  }
+
+  function createWorkspaceRecord(customName, isDemo) {
+    var nameStr = (customName || '').trim() || T('saveWsDefaultName');
+    var wsId = isDemo ? 'demo-ws-saved' : ('ws-' + Date.now());
+    state.workspaces = state.workspaces.filter(function (w) { return w.id !== wsId; });
+    var count = Math.max(2, state.activePins);
+    state.workspaces.unshift({
+      id: wsId,
+      nameZh: isDemo ? I18N.zh.saveWsDefaultName : nameStr,
+      nameEn: isDemo ? I18N.en.saveWsDefaultName : nameStr,
+      pinCount: count,
+      docCount: 1,
+      noteCount: 1,
+      active: false,
+      timeZh: I18N.zh.wsJustNow,
+      timeEn: I18N.en.wsJustNow,
+      tiles: [
+        { kind: 'image', thumb: 'annotated' },
+        { kind: 'doc', titleZh: 'cache-invalidation.md', titleEn: 'cache-invalidation.md', excerptZh: '写库后广播版本号，L1 15s 兜底', excerptEn: 'Broadcast version ticks, 15s L1 cap' },
+        { kind: 'image', thumb: 'metrics' },
+        { kind: 'note', titleZh: 'Prompt 片段', titleEn: 'Prompt Snippet', excerptZh: '透传 AbortSignal 与退避阈值', excerptEn: 'Forward AbortSignal & backoff' }
+      ]
+    });
+    return state.workspaces[0];
   }
 
   function renderOcrBlocks() {
@@ -821,9 +1084,9 @@
       '</div>';
   }
 
-  function syncNotepadBadge() {
-    var ta = document.getElementById('npTextarea');
-    var pill = document.getElementById('npThresholdPill');
+  function syncNotepadBadge(taId, pillId) {
+    var ta = document.getElementById(taId || 'npTextarea');
+    var pill = document.getElementById(pillId || 'npThresholdPill');
     if (!ta || !pill) return;
     var len = ta.value.trim().length;
     var isMd = len >= 350;
@@ -834,12 +1097,12 @@
   function syncComposerState() {
     var input = document.getElementById('aiInput');
     var chip = document.getElementById('aiAttachChip');
-    var chipText = document.getElementById('aiAttachChipText');
     var sendBtn = document.getElementById('aiSendBtn');
     if (!input || !sendBtn) return;
 
     if (state.aiAttachment) {
       if (chip) chip.style.display = 'inline-flex';
+      var chipText = document.getElementById('aiAttachChipText');
       if (chipText) chipText.textContent = state.aiAttachment.label;
     } else if (chip) {
       chip.style.display = 'none';
@@ -895,12 +1158,18 @@
 
   function syncStaticLabels() {
     var map = {
-      mdReplayLabel: 'replay',
       wsCaptureText: 'captureBtn',
       wsBtnRestore: 'restoreAll',
       wsBtnDock: 'dockAll',
       wsBtnClose: 'closeAll',
       wsBtnSaveWs: 'saveWorkspace',
+      wsSavePopTitle: 'saveWsTitle',
+      wsSaveConfirmBtn: 'saveWsConfirm',
+      wsSaveCancelBtn: 'saveWsCancel',
+      wsNpSaveBtn: 'npSave',
+      wsNpCloseBtn: 'npClose',
+      wsNpFooterLeft: 'npFooterLeft',
+      wsFloatPinTitle: 'wsPinFloatTitle',
       capRectBtn: 'capRect',
       capArrowBtn: 'capArrow',
       capDoneBtn: 'capDone',
@@ -922,6 +1191,11 @@
       var el = document.getElementById(id);
       if (el) el.textContent = T(map[id]);
     }
+    if (root) {
+      root.querySelectorAll('[data-tip-key]').forEach(function (btn) {
+        btn.title = T(btn.getAttribute('data-tip-key'));
+      });
+    }
     var wsSearch = document.getElementById('wsSearchInput');
     if (wsSearch) wsSearch.placeholder = T('searchPlaceholder');
     var mdSearch = document.getElementById('mdSearchInput');
@@ -930,6 +1204,11 @@
     if (aiInput) aiInput.placeholder = T('aiInputPlaceholder');
     var npTitle = document.getElementById('npTitleInput');
     if (npTitle) npTitle.placeholder = T('npTitlePlaceholder');
+    var wsNpTitle = document.getElementById('wsNpTitleInput');
+    if (wsNpTitle) {
+      wsNpTitle.placeholder = T('npTitlePlaceholder');
+      if (!state.manual) wsNpTitle.value = T('wsNpTitle');
+    }
     var wsNew = document.getElementById('wsNewNoteBtn');
     if (wsNew) wsNew.title = T('newNoteTip');
     var mdNew = document.getElementById('mdToggleNotepadBtn');
@@ -941,12 +1220,13 @@
     if (!state.manual || (thread && thread.children.length <= 1)) {
       renderAiWelcome();
     }
-    syncNotepadBadge();
+    syncNotepadBadge('npTextarea', 'npThresholdPill');
+    syncNotepadBadge('wsNpTextarea', 'wsNpThresholdPill');
     syncPinManualVisual();
   }
 
   /* =========================================================================
-     Camera & Director Cursor Helpers
+     Viewport Scaler & Desktop Stage-Width Alignment + Smooth Camera Synthesis
      ========================================================================= */
   function syncScale() {
     if (!root || !scaler) return;
@@ -954,9 +1234,21 @@
     if (rect.width > 0) {
       scaler.style.transform = 'scale(' + (rect.width / 1280) + ')';
     }
+    var fold = document.getElementById('aboveFold');
+    var heroStage = document.getElementById('heroStage');
+    if (fold && heroStage) {
+      if (window.innerWidth >= 900) {
+        var sw = heroStage.getBoundingClientRect().width;
+        if (sw >= 640) {
+          fold.style.setProperty('--stage-sync-w', Math.round(sw) + 'px');
+        }
+      } else {
+        fold.style.removeProperty('--stage-sync-w');
+      }
+    }
   }
 
-  function applyCamera(scale, fx, fy, opacity) {
+  function commitCameraTransform(scale, fx, fy, opacity) {
     cameraCurrent.s = scale;
     cameraCurrent.x = fx;
     cameraCurrent.y = fy;
@@ -968,70 +1260,129 @@
     camera.style.opacity = String(opacity);
   }
 
-  function applyRipple(t, trigger, x, y) {
-    var dt = t - trigger;
-    if (dt >= 0 && dt <= 0.36) {
-      var p = easeOutCubic(dt / 0.36);
-      rippleEl.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + lerp(0.28, 1.38, p).toFixed(3) + ')';
-      rippleEl.style.opacity = String(((1 - p) * 0.9).toFixed(3));
-      return true;
+  function applyCamera(scale, fx, fy, opacity) {
+    cameraTarget.s = scale;
+    cameraTarget.x = fx;
+    cameraTarget.y = fy;
+    cameraTarget.op = opacity;
+    if (cameraSmoothBlend > 0) {
+      var k = 0.16;
+      commitCameraTransform(
+        lerp(cameraCurrent.s, scale, k),
+        lerp(cameraCurrent.x, fx, k),
+        lerp(cameraCurrent.y, fy, k),
+        opacity
+      );
+    } else {
+      commitCameraTransform(scale, fx, fy, opacity);
     }
-    return false;
+  }
+
+  function applyRipple(t, triggers) {
+    for (var i = 0; i < triggers.length; i++) {
+      var tr = triggers[i];
+      var dt = t - tr[0];
+      if (dt >= 0 && dt <= 0.42) {
+        var p = easeOutQuint(dt / 0.42);
+        rippleEl.style.transform = 'translate3d(' + tr[1] + 'px,' + tr[2] + 'px,0) scale(' + lerp(0.24, 1.44, p).toFixed(3) + ')';
+        rippleEl.style.opacity = String(((1 - p) * 0.92).toFixed(3));
+        return;
+      }
+    }
+    rippleEl.style.opacity = '0';
   }
 
   /* =========================================================================
-     SCENE 1 AUTO-DIRECTOR: WORKSPACE SEARCH -> CAPTURE -> VECTOR ANNOTATE (8.4s)
+     SCENE 1 AUTO-DIRECTOR: 30.0s PANORAMIC WORKSPACE TOUR
+     0.0-5.0s   Gallery browse & category filter
+     5.0-11.5s  Capture & vector annotation
+     11.5-17.0s Dark notepad typing & >=350 MD flip
+     17.0-22.5s Quick-pin -> float drag -> wheel opacity -> edge dock
+     22.5-28.2s + Save Workspace popover -> 5th rail Workspaces view -> Restore hover
+     28.2-30.0s Return to All gallery & seamless loop
      ========================================================================= */
-  var lastWsDemoPhase = '';
   function renderDirectorWorkspace(t) {
-    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.95, 8.4)));
+    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.35)), 1 - easeInOutCubic(seg(t, 29.45, 30.0)));
     var cScale = 1.0, cX = 640, cY = 360, p;
-    if (t < 1.8) {
-      p = easeInOutCubic(seg(t, 0.2, 1.0));
-      cScale = lerp(1.0, 1.12, p);
-      cX = lerp(640, 820, p);
-      cY = lerp(360, 180, p);
-    } else if (t < 2.5) {
-      p = easeInOutCubic(seg(t, 1.8, 2.4));
-      cScale = lerp(1.12, 1.0, p);
-      cX = lerp(820, 640, p);
-      cY = lerp(180, 360, p);
-    } else if (t >= 6.1 && t < 7.6) {
-      p = easeInOutCubic(seg(t, 6.15, 6.75));
-      cScale = lerp(1.0, 1.13, p);
-      cX = lerp(640, 340, p);
-      cY = lerp(360, 240, p);
-    } else if (t >= 7.6) {
-      p = easeInOutCubic(seg(t, 7.6, 8.2));
-      cScale = lerp(1.13, 1.0, p);
-      cX = lerp(340, 640, p);
-      cY = lerp(240, 360, p);
+
+    if (t < 5.2) {
+      cScale = 1.0; cX = 640; cY = 360;
+    } else if (t < 10.7) {
+      p = easeInOutCubic(seg(t, 5.85, 6.8));
+      cScale = lerp(1.0, 1.15, p); cX = lerp(640, 620, p); cY = lerp(360, 322, p);
+    } else if (t < 11.8) {
+      p = easeInOutCubic(seg(t, 10.7, 11.45));
+      cScale = lerp(1.15, 1.06, p); cX = lerp(620, 340, p); cY = lerp(322, 230, p);
+    } else if (t < 16.5) {
+      p = easeInOutCubic(seg(t, 12.25, 13.1));
+      cScale = lerp(1.06, 1.12, p); cX = lerp(340, 620, p); cY = lerp(230, 316, p);
+    } else if (t < 17.8) {
+      p = easeInOutCubic(seg(t, 16.5, 17.4));
+      cScale = lerp(1.12, 1.04, p); cX = lerp(620, 420, p); cY = lerp(316, 280, p);
+    } else if (t < 22.4) {
+      p = easeInOutCubic(seg(t, 18.2, 19.2));
+      cScale = lerp(1.04, 1.1, p); cX = lerp(420, 910, p); cY = lerp(280, 340, p);
+    } else if (t < 25.1) {
+      p = easeInOutCubic(seg(t, 22.5, 23.4));
+      cScale = lerp(1.1, 1.14, p); cX = lerp(910, 1060, p); cY = lerp(340, 610, p);
+    } else if (t < 28.2) {
+      p = easeInOutCubic(seg(t, 25.1, 26.2));
+      cScale = lerp(1.14, 1.08, p); cX = lerp(1060, 360, p); cY = lerp(610, 290, p);
+    } else {
+      p = easeInOutCubic(seg(t, 28.2, 29.3));
+      cScale = lerp(1.08, 1.0, p); cX = lerp(360, 640, p); cY = lerp(290, 360, p);
     }
     applyCamera(cScale, cX, cY, fade);
 
-    var searchInput = document.getElementById('wsSearchInput');
-    var searchBox = document.getElementById('wsSearchBox');
     var capBtn = document.getElementById('wsCaptureBtn');
     var capOverlay = document.getElementById('snipMask');
     var capSel = document.getElementById('captureSel');
     var capDim = document.getElementById('captureDim');
     var capSvg = document.getElementById('captureSvg');
     var capToolbar = document.getElementById('captureToolbar');
+    var wsGrid = document.getElementById('wsGrid');
+    var wsNp = document.getElementById('wsQuickNotepad');
+    var wsNpTitle = document.getElementById('wsNpTitleInput');
+    var wsNpTa = document.getElementById('wsNpTextarea');
+    var wsNpPill = document.getElementById('wsNpThresholdPill');
+    var wsNpSave = document.getElementById('wsNpSaveBtn');
+    var wsFloatPin = document.getElementById('wsFloatPin');
+    var wsFloatHud = document.getElementById('wsFloatPinHud');
+    var wsDockMini = document.getElementById('wsDockMini');
+    var wsSavePop = document.getElementById('wsSavePopover');
+    var wsSaveInput = document.getElementById('wsSaveNameInput');
+    var wsSaveConfirm = document.getElementById('wsSaveConfirmBtn');
 
-    var phase = t < 0.55 ? 'all'
-      : t < 1.55 ? 'search-md'
-      : t < 6.15 ? 'all-reset'
-      : 'captured';
+    var phase = t < 2.45 ? 'all-init'
+      : t < 4.15 ? 'cat-image'
+      : t < 10.65 ? 'all-clean'
+      : t < 16.1 ? 'captured'
+      : t < 17.95 ? 'noted'
+      : t < 24.65 ? 'pinned'
+      : t < 25.85 ? 'ws-created'
+      : t < 28.65 ? 'ws-view'
+      : 'all-end';
+
     if (phase !== lastWsDemoPhase) {
       lastWsDemoPhase = phase;
-      state.category = 'all';
-      if (phase === 'search-md') {
-        state.search = 'md';
-        if (searchInput) searchInput.value = 'md';
+      state.search = '';
+      var searchEl = document.getElementById('wsSearchInput');
+      if (searchEl) searchEl.value = '';
+
+      if (phase === 'all-init' || phase === 'all-end') {
+        state.category = 'all';
+        state.activePins = 2;
+        state.items = state.items.filter(function (it) { return it.id !== 'demo-cap-1' && it.id !== 'demo-note-1'; });
+        state.workspaces = state.workspaces.filter(function (w) { return w.id !== 'demo-ws-saved'; });
+        renderGalleries(false);
+      } else if (phase === 'cat-image') {
+        state.category = 'image';
+        renderGalleries(false);
+      } else if (phase === 'all-clean') {
+        state.category = 'all';
         renderGalleries(false);
       } else if (phase === 'captured') {
-        state.search = '';
-        if (searchInput) searchInput.value = '';
+        state.category = 'all';
         if (!state.items.some(function (it) { return it.id === 'demo-cap-1'; })) {
           state.items.unshift({
             id: 'demo-cap-1',
@@ -1042,105 +1393,278 @@
           });
         }
         renderGalleries(true);
-      } else {
-        state.search = '';
-        if (searchInput) searchInput.value = '';
-        state.items = state.items.filter(function (it) { return it.id !== 'demo-cap-1'; });
+      } else if (phase === 'noted') {
+        state.category = 'all';
+        if (!state.items.some(function (it) { return it.id === 'demo-note-1'; })) {
+          state.items.unshift({
+            id: 'demo-note-1',
+            kind: 'doc',
+            titleZh: 'cache-invalidation.md',
+            titleEn: 'cache-invalidation.md',
+            textZh: T('wsNpBase') + T('wsNpExtra'),
+            textEn: I18N.en.wsNpBase + I18N.en.wsNpExtra,
+            chars: 386
+          });
+        }
+        renderGalleries(true);
+        showToast('wsToast', T('toastSavedMd'));
+      } else if (phase === 'pinned') {
+        state.activePins = 3;
         renderGalleries(false);
+        showToast('wsToast', T('toastPinned'));
+      } else if (phase === 'ws-created') {
+        createWorkspaceRecord(T('saveWsDefaultName'), true);
+        renderGalleries(false);
+        showToast('wsToast', T('toastSavedWs') + T('saveWsDefaultName'));
+      } else if (phase === 'ws-view') {
+        state.category = 'workspaces';
+        renderGalleries(true);
       }
     }
 
-    if (searchBox) searchBox.classList.toggle('is-focused', t >= 0.45 && t < 1.65);
-    if (capBtn) capBtn.classList.toggle('is-pressed', t >= 2.2 && t < 2.48);
+    /* Subtle hover highlight during 0.3-2.0s gallery browse & 17.2-18.0s quick-pin */
+    if (wsGrid) {
+      var cards = wsGrid.children;
+      for (var ci = 0; ci < cards.length; ci++) {
+        var shouldHover =
+          (t >= 0.35 && t < 0.95 && ci === 0) ||
+          (t >= 0.95 && t < 1.55 && ci === 1) ||
+          (t >= 1.55 && t < 2.05 && ci === 2) ||
+          (t >= 17.15 && t < 18.05 && ci === 1);
+        cards[ci].classList.toggle('is-hovered', shouldHover);
+      }
+      if (state.category === 'workspaces' && cards.length > 0) {
+        var restoreBtn = cards[0].querySelector('.ws-restore-pill');
+        if (restoreBtn) restoreBtn.classList.toggle('is-hovered', t >= 26.8 && t < 28.05);
+      }
+    }
 
-    var capOpen = t >= 2.45 && t < 6.15;
+    /* Capture button & Overlay (5.0-10.65s) */
+    if (capBtn) capBtn.classList.toggle('is-pressed', t >= 5.65 && t < 5.95);
+    var capOpen = t >= 5.88 && t < 10.65;
     if (capOverlay) capOverlay.classList.toggle('is-open', capOpen);
     if (capOpen && capSel && capSvg) {
-      var dragP = easeOutCubic(seg(t, 2.75, 3.65));
-      var selW = Math.round(lerp(24, 540, dragP));
-      var selH = Math.round(lerp(18, 310, dragP));
+      var dragP = springEase(seg(t, 6.2, 7.35));
+      var selW = Math.round(lerp(28, 560, clamp01(dragP)));
+      var selH = Math.round(lerp(20, 316, clamp01(dragP)));
       capSel.style.left = '340px';
-      capSel.style.top = '176px';
+      capSel.style.top = '162px';
       capSel.style.width = selW + 'px';
       capSel.style.height = selH + 'px';
       if (capDim) capDim.textContent = selW + ' × ' + selH;
-      if (capToolbar) capToolbar.style.opacity = t >= 3.65 ? '1' : '0';
+      if (capToolbar) capToolbar.style.opacity = t >= 7.3 ? '1' : '0';
 
-      var rectP = easeOutCubic(seg(t, 3.95, 4.65));
-      var arrowP = easeOutCubic(seg(t, 4.75, 5.35));
+      var rectP = easeOutCubic(seg(t, 7.65, 8.65));
+      var arrowP = easeOutCubic(seg(t, 8.8, 9.7));
       var svgHtml = '';
       if (rectP > 0.01) {
-        svgHtml += '<rect x="86" y="72" width="' + (220 * rectP).toFixed(1) + '" height="' + (122 * rectP).toFixed(1) + '" rx="6" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="2.5"/>';
+        svgHtml += '<rect x="88" y="68" width="' + (236 * rectP).toFixed(1) + '" height="' + (130 * rectP).toFixed(1) + '" rx="6" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="2.5"/>';
       }
       if (arrowP > 0.01) {
-        var ax2 = lerp(430, 326, arrowP).toFixed(1);
-        var ay2 = lerp(226, 142, arrowP).toFixed(1);
-        svgHtml += '<line x1="430" y1="226" x2="' + ax2 + '" y2="' + ay2 + '" stroke="#f87171" stroke-width="2.8" stroke-linecap="round"/>';
-        if (arrowP > 0.85) {
-          svgHtml += '<polygon points="322,138 338,141 329,153" fill="#f87171"/>';
+        var ax2 = lerp(452, 342, arrowP).toFixed(1);
+        var ay2 = lerp(234, 146, arrowP).toFixed(1);
+        svgHtml += '<line x1="452" y1="234" x2="' + ax2 + '" y2="' + ay2 + '" stroke="#f87171" stroke-width="2.8" stroke-linecap="round"/>';
+        if (arrowP > 0.84) {
+          svgHtml += '<polygon points="338,142 354,145 345,157" fill="#f87171"/>';
         }
       }
       capSvg.innerHTML = svgHtml;
     }
 
-    var cx = 640, cy = 360;
-    if (t < 0.55) {
-      p = easeOutCubic(seg(t, 0.05, 0.52));
-      cx = lerp(640, 896, p); cy = lerp(340, 96, p);
-    } else if (t < 1.65) {
-      cx = 896; cy = 96;
-    } else if (t < 2.45) {
-      p = easeInOutCubic(seg(t, 1.65, 2.22));
-      cx = lerp(896, 1084, p); cy = lerp(96, 96, p);
-    } else if (t < 2.75) {
-      p = easeOutCubic(seg(t, 2.45, 2.75));
-      cx = lerp(1084, 340, p); cy = lerp(96, 176, p);
-    } else if (t < 3.65) {
-      p = easeOutCubic(seg(t, 2.75, 3.65));
-      cx = lerp(340, 880, p); cy = lerp(176, 486, p);
-    } else if (t < 4.65) {
-      p = easeOutCubic(seg(t, 3.95, 4.65));
-      cx = lerp(426, 646, p); cy = lerp(248, 370, p);
-    } else if (t < 5.45) {
-      p = easeOutCubic(seg(t, 4.75, 5.35));
-      cx = lerp(770, 666, p); cy = lerp(402, 318, p);
-    } else if (t < 6.15) {
-      p = easeInOutCubic(seg(t, 5.45, 5.95));
-      cx = lerp(666, 792, p); cy = lerp(318, 512, p);
+    /* Quick In-Workspace Dark Notepad (12.25-16.25s) */
+    var npOpen = t >= 12.25 && t < 16.25;
+    if (wsNp) wsNp.classList.toggle('is-open', npOpen);
+    if (npOpen) {
+      if (wsNpTitle) wsNpTitle.value = T('wsNpTitle');
+      var baseN = T('wsNpBase');
+      var extraN = T('wsNpExtra');
+      var typP = seg(t, 12.6, 15.25);
+      if (wsNpTa) wsNpTa.value = baseN + extraN.slice(0, Math.floor(typP * extraN.length));
+      var curLen = Math.round(lerp(298, 386, typP));
+      var isMd = curLen >= 350;
+      if (wsNpPill) {
+        wsNpPill.classList.toggle('is-md', isMd);
+        wsNpPill.textContent = isMd ? T('npBadgeMd') : (curLen + ' ' + T('charsUnit'));
+      }
+      if (wsNpSave) wsNpSave.classList.toggle('is-pressed', t >= 15.95 && t < 16.22);
+    }
+
+    /* Floating Mini Pin + Wheel Opacity + Edge Dock (18.0-28.4s) */
+    var fpOp = 0, fpX = 760, fpY = 160, fpScale = 1, fpTilt = 0, fpHudPct = 100;
+    var dockOp = 0, dockTx = 44;
+    if (t >= 18.0 && t < 18.85) {
+      var inP = easeOutBack(seg(t, 18.0, 18.65));
+      fpOp = easeOutCubic(seg(t, 18.0, 18.4));
+      fpScale = lerp(0.84, 1.0, clamp01(inP));
+      fpX = 740; fpY = 162;
+    } else if (t >= 18.85 && t < 20.0) {
+      p = easeInOutCubic(seg(t, 18.9, 19.9));
+      fpOp = 1;
+      fpX = lerp(740, 816, p);
+      fpY = lerp(162, 224, p);
+      fpTilt = 1.5 * Math.sin(p * Math.PI);
+    } else if (t >= 20.0 && t < 21.35) {
+      fpX = 816; fpY = 224;
+      p = easeInOutCubic(seg(t, 20.05, 21.05));
+      fpOp = lerp(1.0, 0.52, p);
+      fpHudPct = Math.round(fpOp * 100);
+    } else if (t >= 21.35 && t < 22.35) {
+      var dp = easeInOutCubic(seg(t, 21.35, 22.05));
+      fpX = lerp(816, 1236, dp);
+      fpY = lerp(224, 312, dp);
+      fpScale = lerp(1.0, 0.16, dp);
+      fpOp = lerp(0.88, 0, dp);
+      fpTilt = 1.6 * Math.sin(dp * Math.PI);
+      var cp = easeOutBack(seg(t, 21.85, 22.3));
+      dockOp = clamp01(cp);
+      dockTx = lerp(44, 0, clamp01(cp));
+    } else if (t >= 22.35 && t < 28.4) {
+      dockOp = 1; dockTx = 0;
+    } else if (t >= 28.4 && t < 29.1) {
+      var outD = easeInOutCubic(seg(t, 28.4, 29.0));
+      dockOp = 1 - outD; dockTx = lerp(0, 44, outD);
+    }
+
+    if (wsFloatPin) {
+      wsFloatPin.style.opacity = String(fpOp.toFixed(3));
+      wsFloatPin.style.left = fpX.toFixed(1) + 'px';
+      wsFloatPin.style.top = fpY.toFixed(1) + 'px';
+      wsFloatPin.style.transform = 'scale(' + fpScale.toFixed(3) + ') rotate(' + fpTilt.toFixed(2) + 'deg)';
+    }
+    if (wsFloatHud) wsFloatHud.textContent = fpHudPct + '%';
+    if (wsDockMini) {
+      wsDockMini.style.opacity = String(dockOp.toFixed(3));
+      wsDockMini.style.transform = 'translate3d(' + dockTx.toFixed(1) + 'px,0,0)';
+    }
+
+    /* Inline Save-Workspace Popover (23.25-24.75s) */
+    var savePopOpen = t >= 23.25 && t < 24.75;
+    if (wsSavePop) wsSavePop.classList.toggle('is-open', savePopOpen);
+    if (savePopOpen && wsSaveInput) {
+      var targetName = T('saveWsDefaultName');
+      var nameP = seg(t, 23.45, 24.25);
+      wsSaveInput.value = targetName.slice(0, Math.max(1, Math.floor(nameP * targetName.length)));
+    }
+    if (wsSaveConfirm) wsSaveConfirm.classList.toggle('is-pressed', t >= 24.55 && t < 24.75);
+
+    /* Virtual Cursor Path (Smooth Spring Glides Across All 30s) */
+    var cx = 238, cy = 180;
+    if (t < 0.95) {
+      p = easeOutQuint(seg(t, 0.1, 0.85));
+      cx = lerp(640, 238, p); cy = lerp(360, 180, p);
+    } else if (t < 1.55) {
+      p = easeInOutCubic(seg(t, 0.95, 1.45));
+      cx = lerp(238, 526, p); cy = 180;
+    } else if (t < 2.05) {
+      p = easeInOutCubic(seg(t, 1.55, 1.98));
+      cx = lerp(526, 814, p); cy = 180;
+    } else if (t < 2.55) {
+      p = easeInOutCubic(seg(t, 2.05, 2.42));
+      cx = lerp(814, 49, p); cy = lerp(180, 153, p);
+    } else if (t < 4.25) {
+      p = easeInOutCubic(seg(t, 3.65, 4.12));
+      cx = 49; cy = lerp(153, 105, p);
+    } else if (t < 5.88) {
+      p = easeInOutCubic(seg(t, 4.95, 5.7));
+      cx = lerp(49, 1164, p); cy = lerp(105, 64, p);
+    } else if (t < 6.2) {
+      p = easeOutCubic(seg(t, 5.88, 6.2));
+      cx = lerp(1164, 340, p); cy = lerp(64, 162, p);
+    } else if (t < 7.35) {
+      p = springEase(seg(t, 6.2, 7.35));
+      cx = lerp(340, 900, clamp01(p)); cy = lerp(162, 478, clamp01(p));
+    } else if (t < 8.65) {
+      p = easeOutCubic(seg(t, 7.65, 8.65));
+      cx = lerp(428, 664, p); cy = lerp(230, 360, p);
+    } else if (t < 9.75) {
+      p = easeOutCubic(seg(t, 8.8, 9.7));
+      cx = lerp(792, 682, p); cy = lerp(396, 308, p);
+    } else if (t < 10.65) {
+      p = easeInOutCubic(seg(t, 9.85, 10.48));
+      cx = lerp(682, 804, p); cy = lerp(308, 506, p);
+    } else if (t < 12.35) {
+      p = easeInOutCubic(seg(t, 11.45, 12.2));
+      cx = lerp(804, 218, p); cy = lerp(506, 64, p);
+    } else if (t < 16.2) {
+      p = easeInOutCubic(seg(t, 15.25, 16.0));
+      cx = lerp(620, 822, p); cy = lerp(300, 139, p);
+    } else if (t < 18.0) {
+      p = easeInOutCubic(seg(t, 17.0, 17.85));
+      cx = lerp(822, 636, p); cy = lerp(139, 224, p);
+    } else if (t < 18.9) {
+      p = easeOutCubic(seg(t, 18.2, 18.85));
+      cx = lerp(636, 910, p); cy = lerp(224, 178, p);
+    } else if (t < 20.0) {
+      p = easeInOutCubic(seg(t, 18.9, 19.9));
+      cx = lerp(910, 986, p); cy = lerp(178, 240, p);
+    } else if (t < 21.35) {
+      cx = 986; cy = 266;
+    } else if (t < 22.15) {
+      p = easeInOutCubic(seg(t, 21.35, 22.05));
+      cx = lerp(986, 1244, p); cy = lerp(266, 330, p);
+    } else if (t < 23.35) {
+      p = easeInOutCubic(seg(t, 22.45, 23.2));
+      cx = lerp(1244, 1192, p); cy = lerp(330, 690, p);
+    } else if (t < 24.75) {
+      p = easeInOutCubic(seg(t, 24.1, 24.6));
+      cx = lerp(1192, 1200, p); cy = lerp(690, 642, p);
+    } else if (t < 25.95) {
+      p = easeInOutCubic(seg(t, 24.95, 25.8));
+      cx = lerp(1200, 49, p); cy = lerp(642, 297, p);
+    } else if (t < 28.2) {
+      p = easeInOutCubic(seg(t, 26.2, 26.95));
+      cx = lerp(49, 138, p); cy = lerp(297, 304, p);
     } else {
-      p = easeOutCubic(seg(t, 6.2, 7.0));
-      cx = lerp(792, 270, p); cy = lerp(512, 224, p);
+      p = easeInOutCubic(seg(t, 28.2, 28.62));
+      cx = lerp(138, 49, p); cy = lerp(304, 105, p);
     }
 
     cursorEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-    var r1 = applyRipple(t, 2.25, 1084, 96);
-    var r2 = !r1 && applyRipple(t, 6.02, 792, 512);
-    if (!r1 && !r2) rippleEl.style.opacity = '0';
-    wheelPillEl.style.opacity = '0';
+    applyRipple(t, [
+      [2.45, 49, 153],
+      [4.15, 49, 105],
+      [5.75, 1164, 64],
+      [10.55, 804, 506],
+      [12.25, 218, 64],
+      [16.05, 822, 139],
+      [17.9, 636, 224],
+      [23.25, 1192, 690],
+      [24.65, 1200, 642],
+      [25.85, 49, 297],
+      [28.65, 49, 105]
+    ]);
+
+    if (t >= 20.05 && t <= 21.25) {
+      wheelPillEl.style.opacity = '1';
+      wheelPillEl.style.transform = 'translate3d(' + (cx + 20).toFixed(1) + 'px,' + (cy - 6).toFixed(1) + 'px,0)';
+      wheelTextEl.textContent = T('wheelPrefix') + ' · ' + fpHudPct + '%';
+    } else {
+      wheelPillEl.style.opacity = '0';
+    }
   }
 
   /* =========================================================================
-     SCENE 2 AUTO-DIRECTOR: DARK NOTEPAD >=350 -> MD -> DRAG TO AI CHAT (8.2s)
+     SCENE 2 AUTO-DIRECTOR: 11.5s INSTANT MD -> DRAG TO AI CHAT
      ========================================================================= */
   function renderDirectorMd(t) {
-    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.75, 8.2)));
+    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.25)), 1 - easeInOutCubic(seg(t, 11.0, 11.5)));
 
     var cScale = 1.0, cX = 640, cY = 360, p;
-    if (t < 1.55) {
-      p = easeInOutCubic(seg(t, 0.0, 1.0));
-      cScale = lerp(1.0, 1.1, p); cX = lerp(640, 420, p); cY = lerp(360, 340, p);
-    } else if (t < 2.35) {
-      p = easeInOutCubic(seg(t, 1.55, 2.25));
-      cScale = lerp(1.1, 1.16, p); cX = lerp(420, 330, p); cY = lerp(340, 250, p);
-    } else if (t < 4.3) {
-      p = easeInOutCubic(seg(t, 2.4, 4.2));
-      cScale = lerp(1.16, 1.12, p); cX = lerp(330, 920, p); cY = lerp(250, 500, p);
-    } else if (t < 7.2) {
-      p = easeInOutCubic(seg(t, 4.9, 5.8));
-      cScale = lerp(1.12, 1.06, p); cX = lerp(920, 940, p); cY = lerp(500, 370, p);
+    if (t < 2.2) {
+      p = easeInOutCubic(seg(t, 0.1, 1.3));
+      cScale = lerp(1.0, 1.1, p); cX = lerp(640, 400, p); cY = lerp(360, 340, p);
+    } else if (t < 3.5) {
+      p = easeInOutCubic(seg(t, 2.2, 3.2));
+      cScale = lerp(1.1, 1.15, p); cX = lerp(400, 320, p); cY = lerp(340, 240, p);
+    } else if (t < 6.4) {
+      p = easeInOutCubic(seg(t, 3.6, 6.2));
+      cScale = lerp(1.15, 1.12, p); cX = lerp(320, 960, p); cY = lerp(240, 520, p);
+    } else if (t < 10.3) {
+      p = easeInOutCubic(seg(t, 6.9, 7.9));
+      cScale = lerp(1.12, 1.06, p); cX = lerp(960, 980, p); cY = lerp(520, 370, p);
     } else {
-      p = easeInOutCubic(seg(t, 7.2, 7.95));
-      cScale = lerp(1.06, 1.0, p); cX = lerp(940, 640, p); cY = lerp(370, 360, p);
+      p = easeInOutCubic(seg(t, 10.3, 11.2));
+      cScale = lerp(1.06, 1.0, p); cX = lerp(980, 640, p); cY = lerp(370, 360, p);
     }
     applyCamera(cScale, cX, cY, fade);
 
@@ -1161,51 +1685,51 @@
 
     var baseTxt = state.lang === 'en' ? NP_BASE_EN : NP_BASE_ZH;
     var extraTxt = T('npDemoTyping');
-    var typeP = seg(t, 0.06, 0.78);
+    var typeP = seg(t, 0.15, 1.55);
     if (npTa) npTa.value = baseTxt + extraTxt.slice(0, Math.floor(typeP * extraTxt.length));
     var count = Math.round(lerp(334, 464, typeP));
-    var saved = t >= 0.85;
-    if (npSave) npSave.classList.toggle('is-pressed', t >= 0.82 && t < 1.12);
+    var saved = t >= 1.65;
+    if (npSave) npSave.classList.toggle('is-pressed', t >= 1.6 && t < 1.92);
     if (npPill) {
       npPill.classList.toggle('is-md', saved);
       npPill.textContent = saved ? T('npBadgeMd') : (count + ' ' + T('charsUnit'));
     }
 
     if (notepad) {
-      if (t < 1.48) {
+      if (t < 2.38) {
         notepad.style.display = 'flex';
-        var foldP = easeInOutCubic(seg(t, 1.05, 1.46));
-        notepad.style.transform = 'translate3d(' + lerp(0, 24, foldP).toFixed(1) + 'px,' + lerp(0, 20, foldP).toFixed(1) + 'px,0) scale(' + lerp(1, 0.34, foldP).toFixed(3) + ')';
-        notepad.style.opacity = String((1 - easeInOutCubic(seg(t, 1.28, 1.46))).toFixed(3));
+        var foldP = easeInOutCubic(seg(t, 1.85, 2.35));
+        notepad.style.transform = 'translate3d(' + lerp(0, 26, foldP).toFixed(1) + 'px,' + lerp(0, 18, foldP).toFixed(1) + 'px,0) scale(' + lerp(1, 0.34, foldP).toFixed(3) + ')';
+        notepad.style.opacity = String((1 - easeInOutCubic(seg(t, 2.1, 2.35))).toFixed(3));
       } else {
         notepad.style.display = 'none';
       }
     }
 
-    var isDrag = t >= 2.35 && t < 4.35;
+    var isDrag = t >= 3.55 && t < 6.15;
     if (slot1) {
       slot1.classList.toggle('is-dragging-src', isDrag);
-      slot1.classList.toggle('is-new-glow', t >= 1.5 && t < 2.35);
+      slot1.classList.toggle('is-new-glow', t >= 2.4 && t < 3.55);
     }
 
     var cx = 420, cy = 260, gOp = 0, gx = 0, gy = 0, gTilt = 0;
-    if (t < 0.85) {
-      p = easeOutCubic(seg(t, 0.14, 0.82));
+    if (t < 1.65) {
+      p = easeOutQuint(seg(t, 0.35, 1.55));
       cx = lerp(420, 610, p); cy = lerp(260, 117, p);
-    } else if (t < 2.35) {
-      p = easeInOutCubic(seg(t, 1.55, 2.28));
-      cx = lerp(610, 202, p); cy = lerp(117, 198, p);
-    } else if (t < 4.35) {
-      p = easeInOutCubic(seg(t, 2.35, 4.3));
-      cx = lerp(202, 956, p);
-      cy = lerp(198, 594, p) - Math.sin(p * Math.PI) * 56;
-      gOp = 1; gx = cx - 86; gy = cy - 30; gTilt = -1.8 * Math.sin(p * Math.PI);
-    } else if (t < 4.82) {
-      p = easeInOutCubic(seg(t, 4.38, 4.74));
-      cx = lerp(956, 1204, p); cy = lerp(594, 632, p);
+    } else if (t < 3.55) {
+      p = easeInOutCubic(seg(t, 2.45, 3.45));
+      cx = lerp(610, 196, p); cy = lerp(117, 186, p);
+    } else if (t < 6.15) {
+      p = easeInOutCubic(seg(t, 3.55, 6.08));
+      cx = lerp(196, 984, p);
+      cy = lerp(186, 608, p) - Math.sin(p * Math.PI) * 62;
+      gOp = 1; gx = cx - 90; gy = cy - 30; gTilt = -1.6 * Math.sin(p * Math.PI);
+    } else if (t < 6.85) {
+      p = easeInOutCubic(seg(t, 6.22, 6.75));
+      cx = lerp(984, 1222, p); cy = lerp(608, 648, p);
     } else {
-      p = easeOutCubic(seg(t, 4.9, 5.8));
-      cx = lerp(1204, 1080, p); cy = lerp(632, 430, p);
+      p = easeOutQuint(seg(t, 6.95, 8.1));
+      cx = lerp(1222, 1090, p); cy = lerp(648, 430, p);
     }
 
     cursorEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
@@ -1223,18 +1747,19 @@
       }
     }
 
-    var r1 = applyRipple(t, 0.85, 610, 117);
-    var r2 = !r1 && applyRipple(t, 2.35, 202, 198);
-    var r3 = !r1 && !r2 && applyRipple(t, 4.78, 1204, 632);
-    if (!r1 && !r2 && !r3) rippleEl.style.opacity = '0';
+    applyRipple(t, [
+      [1.65, 610, 117],
+      [3.55, 196, 186],
+      [6.8, 1222, 648]
+    ]);
     wheelPillEl.style.opacity = '0';
 
-    var hoverDrop = t >= 3.7 && t < 4.35;
+    var hoverDrop = t >= 5.35 && t < 6.15;
     if (comp) comp.classList.toggle('is-drop-hover', hoverDrop);
     if (dropText) dropText.textContent = T('aiDropMd');
 
-    var attached = t >= 4.35 && t < 4.82;
-    var sent = t >= 4.82;
+    var attached = t >= 6.15 && t < 6.85;
+    var sent = t >= 6.85;
     if (chip) chip.style.display = attached ? 'inline-flex' : 'none';
     if (chipText) chipText.textContent = 'api-retry-spec.md · 1.8 KB';
     if (aiInput) aiInput.value = attached ? T('aiDemoPrompt') : '';
@@ -1247,20 +1772,20 @@
           '<div style="font-size:12px;line-height:1.58;color:#9ba0ae;">' + escHtml(T('aiWelcome')) + '</div>' +
         '</div>';
       if (sent) {
-        var mp = easeOutCubic(seg(t, 4.82, 5.1));
+        var mp = easeOutCubic(seg(t, 6.85, 7.2));
         html +=
           '<div class="ai-user-col" style="opacity:' + mp.toFixed(3) + ';transform:translate3d(0,' + lerp(12, 0, mp).toFixed(1) + 'px,0);">' +
             '<div class="ai-md-chip">api-retry-spec.md · 1.8 KB</div>' +
             '<div class="ai-user-bubble">' + escHtml(T('aiDemoPrompt')) + '</div>' +
           '</div>';
       }
-      if (t >= 5.05) {
+      if (t >= 7.18) {
         var intro = T('aiDemoIntro');
-        var ip = seg(t, 5.05, 5.55);
+        var ip = seg(t, 7.18, 7.85);
         var introSlice = escHtml(intro.slice(0, Math.floor(ip * intro.length))) + (ip < 1 ? '<span class="ai-caret"></span>' : '');
         var codeHtml = '';
-        if (t >= 5.58) {
-          var cp = seg(t, 5.58, 7.2);
+        if (t >= 7.9) {
+          var cp = seg(t, 7.9, 10.35);
           codeHtml = '<div class="ai-code-box">' + highlightTs(AI_CODE_SNIPPET.slice(0, Math.floor(cp * AI_CODE_SNIPPET.length))) + (cp < 1 ? '<span class="ai-caret"></span>' : '') + '</div>';
         }
         html +=
@@ -1280,23 +1805,22 @@
   }
 
   /* =========================================================================
-     SCENE 3 AUTO-DIRECTOR: MULTI-LINE LIVE TEXT -> TRANSLATE -> SAVE (8.0s)
+     SCENE 3 AUTO-DIRECTOR: 10.5s LIVE TEXT OCR -> IN-PLACE TRANSLATE -> SAVE
      ========================================================================= */
-  var lastOcrDemoState = '';
   function renderDirectorOcr(t) {
-    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.55, 8.0)));
+    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.25)), 1 - easeInOutCubic(seg(t, 10.0, 10.5)));
     var cScale = 1.0, cX = 640, cY = 360, p;
-    if (t >= 0.4 && t < 5.6) {
-      p = easeInOutCubic(seg(t, 0.4, 1.3));
-      cScale = lerp(1.0, 1.12, p); cX = 640; cY = lerp(360, 310, p);
-    } else if (t >= 5.6) {
-      p = easeInOutCubic(seg(t, 5.6, 6.4));
-      cScale = lerp(1.12, 1.0, p); cX = 640; cY = lerp(310, 360, p);
+    if (t >= 0.6 && t < 7.6) {
+      p = easeInOutCubic(seg(t, 0.6, 1.7));
+      cScale = lerp(1.0, 1.11, p); cX = 640; cY = lerp(360, 318, p);
+    } else if (t >= 7.6) {
+      p = easeInOutCubic(seg(t, 7.6, 8.7));
+      cScale = lerp(1.11, 1.0, p); cX = 640; cY = lerp(318, 360, p);
     }
     applyCamera(cScale, cX, cY, fade);
 
-    var ocrState = t < 1.15 ? 'b1'
-      : t < 3.45 ? 'b1b2'
+    var ocrState = t < 1.55 ? 'b1'
+      : t < 4.15 ? 'b1b2'
       : 'b1b2-zh';
     if (ocrState !== lastOcrDemoState) {
       lastOcrDemoState = ocrState;
@@ -1311,8 +1835,8 @@
 
     var beam = document.getElementById('ocrScanBeam');
     if (beam) {
-      if (t >= 3.45 && t <= 4.35) {
-        var bp = easeInOutCubic(seg(t, 3.45, 4.35));
+      if (t >= 4.15 && t <= 5.25) {
+        var bp = easeInOutCubic(seg(t, 4.15, 5.25));
         beam.style.opacity = String(Math.sin(bp * Math.PI).toFixed(3));
         beam.style.transform = 'translate3d(0,' + lerp(16, 250, bp).toFixed(1) + 'px,0)';
       } else {
@@ -1322,60 +1846,61 @@
 
     var fly = document.getElementById('ocrFlyChip');
     if (fly) {
-      if (t >= 5.65 && t <= 7.05) {
-        var fp = easeOutCubic(seg(t, 5.65, 6.65));
-        var fFade = t > 6.65 ? 1 - seg(t, 6.65, 7.05) : clamp01(fp * 2.5);
+      if (t >= 7.45 && t <= 9.15) {
+        var fp = easeOutQuint(seg(t, 7.45, 8.65));
+        var fFade = t > 8.65 ? 1 - seg(t, 8.65, 9.15) : clamp01(fp * 2.6);
         fly.textContent = T('ocrFlySaved');
         fly.style.opacity = String(fFade.toFixed(3));
-        fly.style.left = lerp(420, 44, fp).toFixed(1) + 'px';
+        fly.style.left = lerp(450, 44, fp).toFixed(1) + 'px';
         fly.style.top = lerp(248, 22, fp).toFixed(1) + 'px';
       } else {
         fly.style.opacity = '0';
       }
     }
 
-    var cx = 310, cy = 220;
-    if (t < 2.2) {
-      p = easeInOutCubic(seg(t, 0.35, 2.05));
-      cx = lerp(310, 845, p);
-      cy = lerp(215, 326, p);
-    } else if (t < 3.45) {
-      p = easeInOutCubic(seg(t, 2.4, 3.28));
-      cx = lerp(845, 540, p); cy = lerp(326, 408, p);
-    } else if (t < 5.65) {
-      p = easeInOutCubic(seg(t, 4.6, 5.45));
-      cx = lerp(540, 626, p); cy = lerp(408, 408, p);
+    var cx = 290, cy = 210;
+    if (t < 2.6) {
+      p = easeInOutCubic(seg(t, 0.45, 2.45));
+      cx = lerp(290, 880, p);
+      cy = lerp(210, 326, p);
+    } else if (t < 4.25) {
+      p = easeInOutCubic(seg(t, 2.85, 4.02));
+      cx = lerp(880, 640, p); cy = lerp(326, 404, p);
+    } else if (t < 7.45) {
+      p = easeInOutCubic(seg(t, 6.1, 7.25));
+      cx = lerp(640, 728, p); cy = 404;
     } else {
-      p = easeOutCubic(seg(t, 5.7, 6.5));
-      cx = lerp(626, 720, p); cy = lerp(408, 470, p);
+      p = easeOutQuint(seg(t, 7.55, 8.6));
+      cx = lerp(728, 790, p); cy = lerp(404, 466, p);
     }
     cursorEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-    var r1 = applyRipple(t, 3.38, 540, 408);
-    var r2 = !r1 && applyRipple(t, 5.58, 626, 408);
-    if (!r1 && !r2) rippleEl.style.opacity = '0';
+    applyRipple(t, [
+      [4.12, 640, 404],
+      [7.38, 728, 404]
+    ]);
     wheelPillEl.style.opacity = '0';
   }
 
   /* =========================================================================
-     SCENE 4 AUTO-DIRECTOR: IDE + LIGHT PIN + WHEEL OPACITY + MAGNETIC DOCK (7.4s)
+     SCENE 4 AUTO-DIRECTOR: 11.5s IDE + LIGHT PIN + OPACITY + MAGNETIC DOCK
      ========================================================================= */
   function renderDirectorPin(t) {
-    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.2)), 1 - easeInOutCubic(seg(t, 7.0, 7.4)));
+    var fade = Math.min(easeOutCubic(seg(t, 0.0, 0.25)), 1 - easeInOutCubic(seg(t, 11.0, 11.5)));
 
     var cScale = 1.0, cX = 640, cY = 360, p;
-    if (t < 0.85) {
+    if (t < 1.1) {
       cScale = 1.0;
-    } else if (t < 2.75) {
-      p = easeInOutCubic(seg(t, 1.15, 1.85));
-      cScale = lerp(1.0, 1.16, p); cX = lerp(640, 630, p); cY = lerp(360, 330, p);
-    } else if (t < 4.35) {
-      p = easeInOutCubic(seg(t, 2.95, 3.9));
-      cScale = lerp(1.16, 1.15, p); cX = lerp(630, 1020, p); cY = lerp(330, 336, p);
-    } else if (t < 6.45) {
-      cScale = 1.15; cX = 1020; cY = 336;
+    } else if (t < 4.4) {
+      p = easeInOutCubic(seg(t, 1.35, 2.4));
+      cScale = lerp(1.0, 1.15, p); cX = lerp(640, 636, p); cY = lerp(360, 326, p);
+    } else if (t < 6.9) {
+      p = easeInOutCubic(seg(t, 4.7, 6.1));
+      cScale = lerp(1.15, 1.14, p); cX = lerp(636, 1020, p); cY = lerp(326, 334, p);
+    } else if (t < 10.2) {
+      cScale = 1.14; cX = 1020; cY = 334;
     } else {
-      p = easeInOutCubic(seg(t, 6.45, 7.2));
-      cScale = lerp(1.15, 1.0, p); cX = lerp(1020, 640, p); cY = lerp(336, 360, p);
+      p = easeInOutCubic(seg(t, 10.2, 11.2));
+      cScale = lerp(1.14, 1.0, p); cX = lerp(1020, 640, p); cY = lerp(334, 360, p);
     }
     applyCamera(cScale, cX, cY, fade);
 
@@ -1386,50 +1911,50 @@
     var pop = document.getElementById('dockPopover');
 
     var px = 176, py = 112, pOp = 1.0, pScale = 1.0, pTilt = 0;
-    var hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 48, popOp = 0, popScale = 0.88, popTx = 14;
+    var hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 48, popOp = 0, popScale = 0.88, popTx = 16;
 
-    if (t < 0.8) {
+    if (t < 0.95) {
       px = 176; py = 112;
-    } else if (t < 1.45) {
-      p = easeOutCubic(seg(t, 0.8, 1.45));
-      px = lerp(176, 412, p); py = lerp(112, 214, p);
-      pTilt = -1.4 * Math.sin(p * Math.PI);
-    } else if (t < 2.75) {
-      px = 412; py = 214;
-      p = easeInOutCubic(seg(t, 1.5, 2.45));
+    } else if (t < 2.15) {
+      p = easeInOutCubic(seg(t, 0.95, 2.1));
+      px = lerp(176, 420, p); py = lerp(112, 206, p);
+      pTilt = -1.5 * Math.sin(p * Math.PI);
+    } else if (t < 4.45) {
+      px = 420; py = 206;
+      p = easeInOutCubic(seg(t, 2.25, 3.85));
       pOp = lerp(1.0, 0.4, p);
       hudPct = Math.round(pOp * 100);
       hudOp = 1;
-    } else if (t < 3.65) {
-      var opP = easeOutCubic(seg(t, 2.75, 3.05));
+    } else if (t < 6.05) {
+      var opP = easeOutCubic(seg(t, 4.45, 4.9));
       pOp = lerp(0.4, 0.98, opP);
       hudPct = Math.round(pOp * 100);
-      hudOp = t < 3.1 ? 1 : 0;
-      var dp = easeInOutCubic(seg(t, 3.0, 3.65));
-      px = lerp(412, 860, dp); py = lerp(214, 240, dp);
-      pTilt = 1.7 * Math.sin(dp * Math.PI);
-    } else if (t < 4.4) {
-      glowOp = t < 3.9 ? easeOutCubic(seg(t, 3.6, 3.85)) : 1 - easeOutCubic(seg(t, 3.9, 4.15));
-      var mp = easeInOutCubic(seg(t, 3.72, 4.15));
-      px = lerp(860, 1244, mp); py = lerp(240, 306, mp);
+      hudOp = t < 4.95 ? 1 : 0;
+      var dp = easeInOutCubic(seg(t, 4.85, 6.0));
+      px = lerp(420, 874, dp); py = lerp(206, 236, dp);
+      pTilt = 1.6 * Math.sin(dp * Math.PI);
+    } else if (t < 7.15) {
+      glowOp = t < 6.45 ? easeOutCubic(seg(t, 5.95, 6.38)) : 1 - easeOutCubic(seg(t, 6.45, 6.85));
+      var mp = easeInOutCubic(seg(t, 6.1, 6.72));
+      px = lerp(874, 1244, mp); py = lerp(236, 306, mp);
       pScale = lerp(1.0, 0.14, mp); pOp = lerp(0.98, 0, mp);
-      var cp = easeOutBack(seg(t, 3.95, 4.32));
+      var cp = easeOutBack(seg(t, 6.52, 7.05));
       capOp = clamp01(cp); capTx = lerp(48, 0, clamp01(cp));
-    } else if (t < 6.45) {
+    } else if (t < 10.2) {
       pOp = 0; capOp = 1; capTx = 0;
-      if (t >= 4.65) {
-        var sp = easeOutBack(seg(t, 4.65, 5.02));
-        popOp = easeOutCubic(seg(t, 4.65, 4.92));
+      if (t >= 7.55) {
+        var sp = easeOutBack(seg(t, 7.55, 8.05));
+        popOp = easeOutCubic(seg(t, 7.55, 7.92));
         popScale = lerp(0.88, 1.0, clamp01(sp));
         popTx = lerp(16, 0, clamp01(sp));
       }
     } else {
-      var tp = easeInOutCubic(seg(t, 6.45, 6.75));
+      var tp = easeInOutCubic(seg(t, 10.2, 10.6));
       popOp = 1 - tp; popScale = lerp(1.0, 0.9, tp); popTx = lerp(0, 14, tp);
-      var rp = easeInOutCubic(seg(t, 6.65, 7.25));
+      var rp = easeInOutCubic(seg(t, 10.5, 11.35));
       capOp = 1 - rp; capTx = lerp(0, 48, rp);
       px = lerp(780, 176, rp); py = lerp(220, 112, rp);
-      pOp = rp; pScale = lerp(0.86, 1.0, rp);
+      pOp = rp; pScale = lerp(0.88, 1.0, rp);
     }
 
     state.pinPos.x = px;
@@ -1460,34 +1985,35 @@
     }
 
     var cx = 680, cy = 440;
-    if (t < 0.8) {
-      p = easeOutCubic(seg(t, 0.1, 0.78));
+    if (t < 0.95) {
+      p = easeOutQuint(seg(t, 0.12, 0.9));
       cx = lerp(680, 326, p); cy = lerp(440, 130, p);
-    } else if (t < 1.45) {
-      p = easeOutCubic(seg(t, 0.8, 1.45));
-      cx = lerp(326, 566, p); cy = lerp(130, 234, p);
-    } else if (t < 2.75) {
-      p = easeOutCubic(seg(t, 1.45, 1.65));
-      cx = lerp(566, 624, p); cy = lerp(234, 290, p);
-    } else if (t < 3.65) {
-      p = easeInOutCubic(seg(t, 3.0, 3.65));
-      cx = lerp(624, 1080, p); cy = lerp(290, 260, p);
-    } else if (t < 4.7) {
-      p = easeInOutCubic(seg(t, 4.25, 4.65));
-      cx = lerp(1080, 1256, p); cy = lerp(260, 332, p);
-    } else if (t < 6.45) {
+    } else if (t < 2.15) {
+      p = easeInOutCubic(seg(t, 0.95, 2.1));
+      cx = lerp(326, 574, p); cy = lerp(130, 226, p);
+    } else if (t < 4.55) {
+      p = easeOutCubic(seg(t, 2.15, 2.45));
+      cx = lerp(574, 632, p); cy = lerp(226, 286, p);
+    } else if (t < 6.05) {
+      p = easeInOutCubic(seg(t, 4.85, 6.0));
+      cx = lerp(632, 1086, p); cy = lerp(286, 256, p);
+    } else if (t < 7.6) {
+      p = easeInOutCubic(seg(t, 6.85, 7.5));
+      cx = lerp(1086, 1256, p); cy = lerp(256, 332, p);
+    } else if (t < 10.2) {
       cx = 1256; cy = 332;
     } else {
-      p = easeOutCubic(seg(t, 6.45, 7.0));
+      p = easeOutQuint(seg(t, 10.2, 11.0));
       cx = lerp(1256, 980, p); cy = lerp(332, 420, p);
     }
 
     cursorEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-    var r1 = applyRipple(t, 0.8, 326, 130);
-    var r2 = !r1 && applyRipple(t, 3.0, 624, 290);
-    if (!r1 && !r2) rippleEl.style.opacity = '0';
+    applyRipple(t, [
+      [0.95, 326, 130],
+      [4.85, 632, 286]
+    ]);
 
-    if (t >= 1.5 && t <= 2.65) {
+    if (t >= 2.25 && t <= 4.3) {
       wheelPillEl.style.opacity = '1';
       wheelPillEl.style.transform = 'translate3d(' + (cx + 22).toFixed(1) + 'px,' + (cy - 6).toFixed(1) + 'px,0)';
       wheelTextEl.textContent = T('wheelPrefix') + ' · ' + hudPct + '%';
@@ -1497,22 +2023,34 @@
   }
 
   /* =========================================================================
-     Manual Takeover Transition & Real Hands-On Interactions
+     Manual Takeover + Silent 2.5s Idle Soft Auto-Resume
      ========================================================================= */
   function enterManualMode(target) {
-    if (state.manual) return;
+    var wasManual = state.manual;
     state.manual = true;
     root.classList.add('is-manual');
-    if (replayBtn) {
-      replayBtn.classList.add('is-visible');
-      replayBtn.setAttribute('aria-hidden', 'false');
-    }
+    scheduleIdleResume();
+    if (wasManual) return;
+
     rippleEl.style.opacity = '0';
     wheelPillEl.style.opacity = '0';
 
     var capOverlay = document.getElementById('snipMask');
     var clickedCap = target && target.closest && target.closest('#snipMask');
     if (capOverlay && state.tab === 'workspace' && !clickedCap) capOverlay.classList.remove('is-open');
+
+    var wsNp = document.getElementById('wsQuickNotepad');
+    var clickedWsNp = target && target.closest && target.closest('#wsQuickNotepad');
+    if (wsNp && state.tab === 'workspace' && !clickedWsNp) wsNp.classList.remove('is-open');
+
+    var wsSavePop = document.getElementById('wsSavePopover');
+    var clickedSavePop = target && target.closest && (target.closest('#wsSavePopover') || target.closest('#wsBtnSaveWs'));
+    if (wsSavePop && state.tab === 'workspace' && !clickedSavePop) wsSavePop.classList.remove('is-open');
+
+    var wsFloatPin = document.getElementById('wsFloatPin');
+    if (wsFloatPin) wsFloatPin.style.opacity = '0';
+    var wsDockMini = document.getElementById('wsDockMini');
+    if (wsDockMini) wsDockMini.style.opacity = '0';
 
     if (state.tab === 'workspace') {
       state.search = '';
@@ -1563,15 +2101,31 @@
     renderGalleries(false);
   }
 
-  function resumeDirector() {
+  function softResumeDirector() {
+    clearIdleTimer();
     state.manual = false;
     root.classList.remove('is-manual');
-    if (replayBtn) {
-      replayBtn.classList.remove('is-visible');
-      replayBtn.setAttribute('aria-hidden', 'true');
-    }
+
+    /* Softly close any temporary manual overlays */
+    var capOverlay = document.getElementById('snipMask');
+    if (capOverlay) capOverlay.classList.remove('is-open');
+    var wsNp = document.getElementById('wsQuickNotepad');
+    if (wsNp) wsNp.classList.remove('is-open');
+    var wsSavePop = document.getElementById('wsSavePopover');
+    if (wsSavePop) wsSavePop.classList.remove('is-open');
+    var wsFloatPin = document.getElementById('wsFloatPin');
+    if (wsFloatPin) wsFloatPin.style.opacity = '0';
+    var wsDockMini = document.getElementById('wsDockMini');
+    if (wsDockMini) wsDockMini.style.opacity = '0';
+
+    state.category = 'all';
+    state.search = '';
+    var wsSearch = document.getElementById('wsSearchInput');
+    if (wsSearch) wsSearch.value = '';
+
     directorTime = 0;
     lastTs = null;
+    cameraSmoothBlend = 0.55;
     lastWsDemoPhase = '';
     lastOcrDemoState = '';
     lastAiThreadHtml = '';
@@ -1651,26 +2205,83 @@
     }, 24);
   }
 
+  /* =========================================================================
+     Interactive Event Bindings
+     ========================================================================= */
   function bindInteractiveEvents() {
-    replayBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      resumeDirector();
-    });
-
     root.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('#mdReplayBtn')) return;
+      isPointerPressed = true;
       enterManualMode(e.target);
     }, true);
 
+    root.addEventListener('wheel', function (e) {
+      enterManualMode(e.target);
+    }, { capture: true, passive: true });
+
+    root.addEventListener('keydown', function (e) {
+      enterManualMode(e.target);
+    }, true);
+
+    root.addEventListener('input', function (e) {
+      enterManualMode(e.target);
+    }, true);
+
+    root.addEventListener('focusout', function () {
+      if (!state.manual) return;
+      setTimeout(function () {
+        if (state.manual && !isInputFocused() && !isActiveDrag()) {
+          scheduleIdleResume();
+        }
+      }, 25);
+    });
+
+    window.addEventListener('pointercancel', function () {
+      if (isPointerPressed) {
+        isPointerPressed = false;
+        if (state.manual) scheduleIdleResume();
+      }
+    });
+
     root.addEventListener('click', function (e) {
+      var settingsBtn = e.target.closest('[data-rail-action="settings"]');
+      if (settingsBtn) {
+        var scope = settingsBtn.getAttribute('data-rail-scope') === 'md' ? 'mdToast' : 'wsToast';
+        showToast(scope, T('toastSettings'));
+        return;
+      }
+
       var railBtn = e.target.closest('[data-rail-cat]');
       if (railBtn) {
         var cat = railBtn.getAttribute('data-rail-cat');
-        state.category = cat;
-        root.querySelectorAll('[data-rail-scope="ws"]').forEach(function (b) {
-          b.classList.toggle('is-active', b.getAttribute('data-rail-cat') === cat);
-        });
-        renderGalleries(false);
+        var rScope = railBtn.getAttribute('data-rail-scope');
+        if (rScope === 'ws') {
+          state.category = cat;
+          renderGalleries(false);
+        } else {
+          syncRailActive('md', cat);
+          if (cat === 'workspaces') {
+            showToast('mdToast', T('workspaces') + ' · ' + state.workspaces.length + ' ' + T('itemsUnit'));
+          }
+        }
+        return;
+      }
+
+      var restoreWs = e.target.closest('[data-action="restore-ws"]');
+      if (restoreWs) {
+        e.stopPropagation();
+        var wid = restoreWs.getAttribute('data-ws-id');
+        var ws = state.workspaces.find(function (w) { return w.id === wid; });
+        if (ws) {
+          ws.active = !ws.active;
+          if (ws.active) {
+            state.activePins = ws.pinCount;
+            showToast('wsToast', T('toastRestoredWs'));
+          } else {
+            state.activePins = 0;
+            showToast('wsToast', T('toastClosedWs'));
+          }
+          renderGalleries(false);
+        }
         return;
       }
 
@@ -1686,10 +2297,26 @@
       var pinAct = e.target.closest('[data-pin-act]');
       if (pinAct) {
         var act = pinAct.getAttribute('data-pin-act');
-        if (act === 'close') { state.activePins = 0; showToast('wsToast', T('toastClosedAll')); }
-        else if (act === 'dock') { showToast('wsToast', T('toastDockedAll')); }
-        else if (act === 'restore') { if (state.activePins === 0) state.activePins = 2; showToast('wsToast', T('toastRestoredAll')); }
-        else if (act === 'savews') { showToast('wsToast', T('toastSavedWs')); }
+        if (act === 'close') {
+          state.activePins = 0;
+          state.workspaces.forEach(function (w) { w.active = false; });
+          showToast('wsToast', T('toastClosedAll'));
+        } else if (act === 'dock') {
+          showToast('wsToast', T('toastDockedAll'));
+        } else if (act === 'restore') {
+          if (state.activePins === 0) state.activePins = 2;
+          showToast('wsToast', T('toastRestoredAll'));
+        } else if (act === 'savews') {
+          var pop = document.getElementById('wsSavePopover');
+          var inp = document.getElementById('wsSaveNameInput');
+          if (pop && inp) {
+            inp.value = T('saveWsDefaultName');
+            pop.classList.add('is-open');
+            inp.focus();
+            inp.select();
+          }
+          return;
+        }
         renderGalleries(false);
         return;
       }
@@ -1701,6 +2328,71 @@
         state.ocrSelected[bid] = !state.ocrSelected[bid];
         renderOcrBlocks();
       }
+    });
+
+    /* Inline Save-Workspace Popover Confirm / Cancel */
+    var wsSavePop = document.getElementById('wsSavePopover');
+    var wsSaveInp = document.getElementById('wsSaveNameInput');
+    function commitSaveWorkspace() {
+      var name = (wsSaveInp.value || '').trim() || T('saveWsDefaultName');
+      createWorkspaceRecord(name, false);
+      wsSavePop.classList.remove('is-open');
+      wsSaveInp.blur();
+      renderGalleries(state.category === 'workspaces');
+      showToast('wsToast', T('toastSavedWs') + name);
+      scheduleIdleResume();
+    }
+    document.getElementById('wsSaveConfirmBtn').addEventListener('click', commitSaveWorkspace);
+    document.getElementById('wsSaveCancelBtn').addEventListener('click', function () {
+      wsSavePop.classList.remove('is-open');
+      wsSaveInp.blur();
+      scheduleIdleResume();
+    });
+    wsSaveInp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commitSaveWorkspace(); }
+      else if (e.key === 'Escape') { wsSavePop.classList.remove('is-open'); wsSaveInp.blur(); scheduleIdleResume(); }
+    });
+
+    /* Quick In-Workspace Notepad Float */
+    var wsQuickNp = document.getElementById('wsQuickNotepad');
+    var wsNpTa = document.getElementById('wsNpTextarea');
+    var wsNpTitle = document.getElementById('wsNpTitleInput');
+    document.getElementById('wsNewNoteBtn').addEventListener('click', function () {
+      wsNpTitle.value = T('wsNpTitle');
+      wsNpTa.value = T('wsNpBase');
+      syncNotepadBadge('wsNpTextarea', 'wsNpThresholdPill');
+      wsQuickNp.classList.add('is-open');
+      wsNpTa.focus();
+    });
+    wsNpTa.addEventListener('input', function () {
+      syncNotepadBadge('wsNpTextarea', 'wsNpThresholdPill');
+    });
+    document.getElementById('wsNpCloseBtn').addEventListener('click', function () {
+      wsQuickNp.classList.remove('is-open');
+      wsNpTa.blur();
+      scheduleIdleResume();
+    });
+    document.getElementById('wsNpSaveBtn').addEventListener('click', function () {
+      var text = wsNpTa.value.trim();
+      if (!text) return;
+      var isMd = text.length >= 350;
+      var rawTitle = (wsNpTitle.value || '').trim() || (isMd ? 'note-spec.md' : T('noteBadge'));
+      if (isMd && rawTitle.slice(-3).toLowerCase() !== '.md') rawTitle += '.md';
+      state.items.unshift({
+        id: 'wsnote-' + Date.now(),
+        kind: isMd ? 'doc' : 'note',
+        titleZh: rawTitle,
+        titleEn: rawTitle,
+        textZh: text,
+        textEn: text,
+        chars: text.length
+      });
+      wsQuickNp.classList.remove('is-open');
+      wsNpTa.blur();
+      if (state.category === 'workspaces') state.category = 'all';
+      renderGalleries(true);
+      showToast('wsToast', isMd ? T('toastSavedMd') : T('toastSavedNote'));
+      scheduleIdleResume();
     });
 
     var ocrPaper = document.getElementById('ocrPaper');
@@ -1731,14 +2423,12 @@
 
     var wsSearch = document.getElementById('wsSearchInput');
     wsSearch.addEventListener('input', function () {
-      enterManualMode();
       state.search = wsSearch.value;
       renderGalleries(false);
     });
 
     var mdSearch = document.getElementById('mdSearchInput');
     mdSearch.addEventListener('input', function () {
-      enterManualMode();
       renderGalleries(false);
     });
 
@@ -1751,19 +2441,9 @@
       notepad.style.opacity = '1';
       notepad.style.transform = 'none';
       if (!npTa.value.trim()) npTa.value = state.lang === 'en' ? NP_BASE_EN : NP_BASE_ZH;
-      syncNotepadBadge();
+      syncNotepadBadge('npTextarea', 'npThresholdPill');
       npTa.focus();
     }
-
-    document.getElementById('wsNewNoteBtn').addEventListener('click', function () {
-      var tabs = document.querySelectorAll('[data-stage-view]');
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-stage-view') === 'md' ? 'true' : 'false');
-      }
-      switchTab('md');
-      enterManualMode();
-      openManualNotepad();
-    });
 
     var capOverlay = document.getElementById('snipMask');
     var capSel = document.getElementById('captureSel');
@@ -1785,9 +2465,9 @@
     }
 
     document.getElementById('wsCaptureBtn').addEventListener('click', function () {
-      state.captureShapes = [{ type: 'rect', x: 76, y: 68, w: 210, h: 112 }];
-      capSel.style.left = '340px'; capSel.style.top = '176px'; capSel.style.width = '540px'; capSel.style.height = '310px';
-      capDim.textContent = '540 × 310';
+      state.captureShapes = [{ type: 'rect', x: 82, y: 68, w: 224, h: 120 }];
+      capSel.style.left = '340px'; capSel.style.top = '162px'; capSel.style.width = '560px'; capSel.style.height = '316px';
+      capDim.textContent = '560 × 316';
       capToolbar.style.opacity = '1';
       redrawManualCaptureSvg();
       capOverlay.classList.add('is-open');
@@ -1826,7 +2506,7 @@
       state.captureTool = 'arrow';
       this.classList.add('is-active');
       document.getElementById('capRectBtn').classList.remove('is-active');
-      state.captureShapes.push({ type: 'arrow', x1: 410, y1: 230, x2: 290, y2: 145 });
+      state.captureShapes.push({ type: 'arrow', x1: 420, y1: 230, x2: 300, y2: 145 });
       redrawManualCaptureSvg();
     });
     document.getElementById('capCancelBtn').addEventListener('click', function () {
@@ -1834,6 +2514,7 @@
     });
     document.getElementById('capDoneBtn').addEventListener('click', function () {
       capOverlay.classList.remove('is-open');
+      if (state.category === 'workspaces') state.category = 'all';
       state.items.unshift({
         id: 'cap-' + Date.now(),
         kind: 'image',
@@ -1851,8 +2532,7 @@
     });
 
     npTa.addEventListener('input', function () {
-      enterManualMode();
-      syncNotepadBadge();
+      syncNotepadBadge('npTextarea', 'npThresholdPill');
     });
 
     document.getElementById('npSaveBtn').addEventListener('click', function () {
@@ -1871,8 +2551,10 @@
         chars: text.length
       });
       notepad.style.display = 'none';
+      npTa.blur();
       renderGalleries(true);
       showToast('mdToast', isMd ? T('toastSavedMd') : T('toastSavedNote'));
+      scheduleIdleResume();
     });
 
     var mdGrid = document.getElementById('mdGrid');
@@ -1909,13 +2591,14 @@
           ghost.style.opacity = '1';
         }
         if (manualDrag.active) {
-          ghost.style.transform = 'translate3d(' + (pt.x - 95).toFixed(1) + 'px,' + (pt.y - 30).toFixed(1) + 'px,0) scale(1.03) rotate(-1.6deg)';
-          var overAi = pt.x >= 716 && pt.x <= 1246 && pt.y >= 460 && pt.y <= 682;
+          ghost.style.transform = 'translate3d(' + (pt.x - 95).toFixed(1) + 'px,' + (pt.y - 30).toFixed(1) + 'px,0) scale(1.03) rotate(-1.5deg)';
+          var overAi = pt.x >= 726 && pt.x <= 1262 && pt.y >= 440 && pt.y <= 704;
           comp.classList.toggle('is-drop-hover', overAi);
           if (overAi) {
             var k = manualDrag.item.kind;
             dropMaskText.textContent = k === 'image' ? T('aiDropImg') : (k === 'doc' ? T('aiDropMd') : T('aiDropText'));
           }
+          scheduleIdleResume();
         }
       }
 
@@ -1927,10 +2610,14 @@
         var glowBar = document.getElementById('dockGlowBar');
         if (glowBar) glowBar.style.opacity = nearRight ? '1' : '0';
         syncPinManualVisual();
+        scheduleIdleResume();
       }
     });
 
     window.addEventListener('pointerup', function (e) {
+      var wasPressed = isPointerPressed;
+      isPointerPressed = false;
+
       if (manualDrag) {
         var d = manualDrag;
         manualDrag = null;
@@ -1939,7 +2626,7 @@
         comp.classList.remove('is-drop-hover');
         if (d.active) {
           var pt = clientToStage(e.clientX, e.clientY);
-          if (pt.x >= 716 && pt.x <= 1246 && pt.y >= 440 && pt.y <= 690) {
+          if (pt.x >= 726 && pt.x <= 1262 && pt.y >= 440 && pt.y <= 704) {
             var it = d.item;
             var title = state.lang === 'en' ? it.titleEn : it.titleZh;
             if (it.kind === 'note') {
@@ -1964,10 +2651,13 @@
         }
         syncPinManualVisual();
       }
+
+      if (wasPressed && state.manual) {
+        scheduleIdleResume();
+      }
     });
 
     aiInput.addEventListener('input', function () {
-      enterManualMode();
       syncComposerState();
     });
     aiInput.addEventListener('keydown', function (e) {
@@ -2043,21 +2733,18 @@
 
     pinCard.addEventListener('pointerdown', function (e) {
       if (e.target === pinSlider) return;
-      enterManualMode();
       var pt = clientToStage(e.clientX, e.clientY);
       manualPinDrag = { offX: pt.x - state.pinPos.x, offY: pt.y - state.pinPos.y };
     });
 
     pinCard.addEventListener('wheel', function (e) {
       e.preventDefault();
-      enterManualMode();
       var delta = e.deltaY > 0 ? -0.08 : 0.08;
       state.pinOpacity = clamp(state.pinOpacity + delta, 0.25, 1.0);
       syncPinManualVisual();
     }, { passive: false });
 
     pinSlider.addEventListener('input', function () {
-      enterManualMode();
       state.pinOpacity = clamp(Number(pinSlider.value) / 100, 0.25, 1.0);
       syncPinManualVisual();
     });
@@ -2073,7 +2760,6 @@
       syncPinManualVisual();
     });
     dockCap.addEventListener('click', function () {
-      enterManualMode();
       state.pinDocked = false;
       state.pinHoverPop = false;
       state.pinPos = { x: 420, y: 180 };
@@ -2082,10 +2768,8 @@
   }
 
   /* =========================================================================
-     Main 60fps Loop + Viewport Intersection Pausing
+     Main 60/120fps Loop + Viewport Intersection Pausing
      ========================================================================= */
-  var DURATIONS = { workspace: 8.4, md: 8.2, ocr: 8.0, pin: 7.4 };
-
   function tick(ts) {
     if (!state.visible) {
       rafId = null;
@@ -2095,18 +2779,22 @@
     var dt = Math.min(0.35, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
 
+    if (cameraSmoothBlend > 0) {
+      cameraSmoothBlend = Math.max(0, cameraSmoothBlend - dt);
+    }
+
     if (state.manual) {
-      var k = 1 - Math.exp(-10 * dt);
+      var k = 1 - Math.exp(-9 * dt);
       var ns = lerp(cameraCurrent.s, 1.0, k);
       var nx = lerp(cameraCurrent.x, 640, k);
       var ny = lerp(cameraCurrent.y, 360, k);
       if (Math.abs(ns - 1.0) > 0.0005 || Math.abs(nx - 640) > 0.3 || Math.abs(ny - 360) > 0.3) {
-        applyCamera(ns, nx, ny, 1.0);
+        commitCameraTransform(ns, nx, ny, 1.0);
       } else if (cameraCurrent.s !== 1.0) {
-        applyCamera(1.0, 640, 360, 1.0);
+        commitCameraTransform(1.0, 640, 360, 1.0);
       }
     } else {
-      var dur = DURATIONS[state.tab] || 8.0;
+      var dur = DURATIONS[state.tab] || 11.0;
       directorTime = (directorTime + dt) % dur;
       if (state.tab === 'workspace') renderDirectorWorkspace(directorTime);
       else if (state.tab === 'md') renderDirectorMd(directorTime);
@@ -2120,11 +2808,11 @@
   function ensureRunning() {
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      applyCamera(1.0, 640, 360, 1.0);
-      if (state.tab === 'workspace') renderDirectorWorkspace(6.4);
-      else if (state.tab === 'md') renderDirectorMd(3.6);
-      else if (state.tab === 'ocr') renderDirectorOcr(4.2);
-      else renderDirectorPin(2.6);
+      commitCameraTransform(1.0, 640, 360, 1.0);
+      if (state.tab === 'workspace') renderDirectorWorkspace(11.0);
+      else if (state.tab === 'md') renderDirectorMd(5.2);
+      else if (state.tab === 'ocr') renderDirectorOcr(5.6);
+      else renderDirectorPin(3.4);
       return;
     }
     if (state.visible && rafId === null) {
@@ -2139,7 +2827,7 @@
     for (var key in scenes) {
       scenes[key].classList.toggle('is-active', key === nextTab);
     }
-    resumeDirector();
+    softResumeDirector();
     ensureRunning();
   }
 
@@ -2162,6 +2850,8 @@
     window.addEventListener('resize', syncScale);
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(syncScale).observe(root);
+      var heroStage = document.getElementById('heroStage');
+      if (heroStage) new ResizeObserver(syncScale).observe(heroStage);
     }
     if (typeof IntersectionObserver !== 'undefined') {
       new IntersectionObserver(function (entries) {

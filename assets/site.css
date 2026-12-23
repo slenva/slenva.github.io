@@ -1,4 +1,4 @@
-/* Slenva V9 — Void Dark Minimalist Shell */
+/* Slenva V10 — Exact 100dvh Desktop Viewport & Void Dark Minimalist Shell */
 
 :root {
   --bg: #070709;
@@ -86,11 +86,112 @@ button {
   padding: 0 28px;
 }
 
+.fold-wrap {
+  width: 100%;
+  max-width: min(1240px, 90vw);
+  margin: 0 auto;
+}
+
 .wrap-narrow {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
   padding: 0 28px;
+}
+
+/* Desktop Exact Full-Viewport First-Fold Lock (>= 900px) */
+.above-fold {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 900px) {
+  .above-fold {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 680px;
+    overflow: hidden;
+  }
+
+  .above-fold .site-header {
+    position: relative;
+    flex: 0 0 auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .above-fold .header-inner {
+    height: 52px;
+    max-width: var(--stage-sync-w, min(1240px, 90vw));
+    margin: 0 auto;
+  }
+
+  .above-fold .hero {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 18px;
+  }
+
+  .above-fold .hero-fold-inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .above-fold .hero-top {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: var(--stage-sync-w, 100%);
+    margin: 0 auto 14px;
+    gap: 28px;
+  }
+
+  .above-fold .hero-title {
+    margin: 0 0 6px;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+  }
+
+  .above-fold .hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .above-fold .install-row {
+    padding: 9px 10px 9px 14px;
+  }
+
+  .above-fold .stage-section {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .above-fold .stage-slot {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: size;
+  }
+
+  .above-fold .hero-stage {
+    padding: 8px;
+    width: min(100cqw, calc((100cqh - 16px) * 16 / 9 + 16px));
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .above-fold .stage-bar {
+    flex: 0 0 auto;
+    margin-top: 12px;
+  }
 }
 
 /* Whisper-Quiet Header (Logo + Language Toggle Only on Home) */
@@ -321,9 +422,14 @@ html[lang="en"] .hero-subtitle {
   position: relative;
 }
 
+.stage-slot {
+  width: 100%;
+}
+
 .hero-stage {
   position: relative;
-  padding: 10px;
+  padding: 8px;
+  width: 100%;
 }
 
 .vf-tick {
@@ -350,47 +456,15 @@ html[lang="en"] .hero-subtitle {
   box-shadow: 0 1px 0 var(--stage-rim) inset, var(--stage-shadow);
 }
 
-/* Pure 4-Tab Bar Below Stage — Quiet Replay Pill Appears Only On Manual Takeover */
+/* Pure 4-Tab Bar Below Stage (Zero Replay Button, Zero Clutter) */
 .stage-bar {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 0 10px;
   min-height: 32px;
-}
-
-.stage-replay-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms var(--ease), color 150ms ease, border-color 150ms ease;
-}
-
-.stage-replay-btn.is-visible {
-  opacity: 0.9;
-  pointer-events: auto;
-}
-
-.stage-replay-btn:hover {
-  opacity: 1;
-  color: var(--ink);
-  border-color: var(--border-strong);
 }
 
 .stage-tabs {
@@ -773,15 +847,20 @@ html[lang="en"] .doc-title {
 }
 
 /* Responsive */
-@media (max-width: 860px) {
+@media (max-width: 899px) {
+  .fold-wrap {
+    max-width: 100%;
+    padding: 0 24px;
+  }
+
   .hero {
-    padding: 34px 0 26px;
+    padding: 28px 0 26px;
   }
 
   .hero-top {
     grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 28px;
+    gap: 22px;
+    margin-bottom: 24px;
   }
 
   .statement-section {
@@ -791,7 +870,8 @@ html[lang="en"] .doc-title {
 
 @media (max-width: 640px) {
   .wrap-wide,
-  .wrap-narrow {
+  .wrap-narrow,
+  .fold-wrap {
     padding: 0 20px;
   }
 
@@ -802,27 +882,12 @@ html[lang="en"] .doc-title {
   }
 
   .stage-bar {
-    justify-content: space-between;
-    gap: 10px;
+    justify-content: center;
     padding: 0 4px;
   }
 
   .stage-tabs {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-    gap: 18px;
-  }
-
-  .stage-replay-btn {
-    position: static;
-    transform: none;
-    flex-shrink: 0;
-    display: none;
-  }
-
-  .stage-replay-btn.is-visible {
-    display: inline-flex;
+    gap: 20px;
   }
 
   .arch-section {
