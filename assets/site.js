@@ -38,6 +38,12 @@
       if (aVal !== null) ariaNodes[j].setAttribute('aria-label', aVal);
     }
 
+    var tipNodes = document.querySelectorAll('[data-tip-zh][data-tip-en]');
+    for (var t = 0; t < tipNodes.length; t++) {
+      var tVal = tipNodes[t].getAttribute('data-tip-' + currentLang);
+      if (tVal !== null) tipNodes[t].setAttribute('data-tip', tVal);
+    }
+
     var blocks = document.querySelectorAll('[data-lang-block]');
     for (var k = 0; k < blocks.length; k++) {
       blocks[k].classList.toggle('is-visible', blocks[k].getAttribute('data-lang-block') === currentLang);
@@ -75,11 +81,15 @@
     var tabs = document.querySelectorAll('[data-stage-view]');
     if (!tabs.length) return;
 
-    function selectView(nextView) {
+    function syncTabUi(nextView) {
       currentView = nextView;
       for (var i = 0; i < tabs.length; i++) {
         tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-stage-view') === currentView ? 'true' : 'false');
       }
+    }
+
+    function selectView(nextView) {
+      syncTabUi(nextView);
       if (window.SlenvaMicroDesktop && typeof window.SlenvaMicroDesktop.switchTab === 'function') {
         window.SlenvaMicroDesktop.switchTab(currentView);
       }
@@ -92,7 +102,7 @@
     }
 
     if (window.SlenvaMicroDesktop && typeof window.SlenvaMicroDesktop.mount === 'function') {
-      window.SlenvaMicroDesktop.mount(currentLang, currentView);
+      window.SlenvaMicroDesktop.mount(currentLang, currentView, syncTabUi);
     }
   }
 

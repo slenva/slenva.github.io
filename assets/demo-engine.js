@@ -12,6 +12,7 @@
       saveWorkspace: '+ 存为工作区', saveWsTitle: '保存当前图钉为工作区',
       saveWsDefaultName: '核心联调现场', saveWsConfirm: '保存', saveWsCancel: '取消',
       wsRestore: '恢复', wsActiveLabel: '收起', wsMetaPins: '个图钉', wsMetaDocs: '篇文档', wsMetaNotes: '条便签', wsJustNow: '刚刚',
+      themeMenuTitle: '外观主题', themeDefault: '默认浅色玻璃', themePureLight: '纯白', themeDark: '夜间',
       capRect: '矩形', capEllipse: '椭圆', capPen: '画笔', capArrow: '箭头', capText: '文字', capMosaic: '马赛克',
       capUndo: '撤销', capRedo: '重做', capSave: '保存', capPin: '钉住', capOcr: '识文', capCancel: '取消', capDone: '完成',
       emptySearch: '未找到匹配的记录',
@@ -19,10 +20,10 @@
       toastImported: '支持拖入图片或 Markdown 文件', toastPasted: '已从剪贴板创建记录',
       toastDockedAll: '已收纳全部图钉', toastRestoredAll: '已恢复全部图钉', toastClosedAll: '已清空图钉会话',
       toastSavedWs: '已保存工作区：', toastRestoredWs: '已恢复工作区布局', toastClosedWs: '已收起工作区图钉',
-      toastSettings: '原生夜间主题 · 本地目录就绪', toastCaptured: '新截图已保存到工作台',
-      toastSavedMd: '已存为 Markdown 文档', toastSavedNote: '已保存便签',
+      toastCaptured: '新截图已保存到工作台', toastSavedMd: '已存为 Markdown 文档', toastSavedNote: '已保存便签',
+      toastTranslated: '已切换中英译文',
       npTitlePlaceholder: '无标题', npTranslateTip: '翻译', npSaveTip: '保存', npPinTip: '置顶为图钉',
-      npTime: '今天 14:20', npBadgeMd: 'Markdown',
+      npTime: '2026-12-24 14:20',
       npDemoTyping: '\n- 透传 AbortSignal，客户端取消时立即中止重试链路',
       wsNpTitle: 'cache-invalidation.md',
       wsNpBase: '# 分布式缓存失效策略\n\n## 1. 一致性边界\n- 写库完成后异步广播版本号，避免热点 key 并发击穿\n- 本地 L1 缓存 TTL 设为 15s，兜底防脏读\n\n## 2. 降级与观测\n- 监控命中率低于 92% 时自动输出分片追踪快照',
@@ -37,9 +38,10 @@
       aiManualMdReply: '已读取 Markdown 附件并保留完整标题层级，建议实现如下：',
       aiManualImgReply: '已接收原图附件，给出核心排查步骤：',
       ocrDocLabel: 'architecture-rfc.pdf · Page 4', ocrDocMeta: 'PP-OCRv5 · 112 ms',
-      ocrCopy: '复制', ocrCopied: '已复制', ocrTranslate: '贴面翻译', ocrOriginal: '原文', ocrSaveNote: '存为便签',
+      ocrCopy: '复制', ocrCopied: '已复制', ocrSaved: '已存便签', ocrTranslate: '翻译', ocrSaveNote: '存为便签',
       ocrBarCopy: '复制', ocrBarTranslate: '翻译', ocrBarOriginal: '原文',
-      pinTitle: 'API Gateway Latency Spec', pinOpacityPrefix: '透明度', popTitle: '截图 #1', ideProject: 'gateway-service'
+      ocrPopCopy: '复制译文', ocrPopOverlay: '贴面覆盖', ocrPopToNote: '存为便签',
+      pinTitle: 'API Gateway Latency Spec', popTitle: '截图 #1', ideProject: 'gateway-service'
     },
     en: {
       all: 'All', images: 'Captures', notes: 'Notes', docs: 'Docs', workspaces: 'Workspaces', settings: 'Settings',
@@ -51,6 +53,7 @@
       saveWorkspace: '+ Save Workspace', saveWsTitle: 'Save active pins as workspace',
       saveWsDefaultName: 'Core Debug Session', saveWsConfirm: 'Save', saveWsCancel: 'Cancel',
       wsRestore: 'Restore', wsActiveLabel: 'Close', wsMetaPins: 'pins', wsMetaDocs: 'doc', wsMetaNotes: 'note', wsJustNow: 'Just now',
+      themeMenuTitle: 'Appearance', themeDefault: 'Default Glass', themePureLight: 'Pure White', themeDark: 'Dark',
       capRect: 'Rectangle', capEllipse: 'Ellipse', capPen: 'Pen', capArrow: 'Arrow', capText: 'Text', capMosaic: 'Mosaic',
       capUndo: 'Undo', capRedo: 'Redo', capSave: 'Save', capPin: 'Pin', capOcr: 'Live Text', capCancel: 'Cancel', capDone: 'Done',
       emptySearch: 'No matching items',
@@ -58,10 +61,10 @@
       toastImported: 'Drop images or Markdown files to import', toastPasted: 'Created from clipboard',
       toastDockedAll: 'Docked all pins', toastRestoredAll: 'Restored all pins', toastClosedAll: 'Closed active pins',
       toastSavedWs: 'Workspace saved: ', toastRestoredWs: 'Workspace restored', toastClosedWs: 'Workspace pins closed',
-      toastSettings: 'Native Dark theme · Local storage ready', toastCaptured: 'Capture saved to gallery',
-      toastSavedMd: 'Saved as Markdown', toastSavedNote: 'Note saved',
+      toastCaptured: 'Capture saved to gallery', toastSavedMd: 'Saved as Markdown', toastSavedNote: 'Note saved',
+      toastTranslated: 'Toggled bilingual translation',
       npTitlePlaceholder: 'Untitled', npTranslateTip: 'Translate', npSaveTip: 'Save', npPinTip: 'Pin to desktop',
-      npTime: 'Today 14:20', npBadgeMd: 'Markdown',
+      npTime: '2026-12-24 14:20',
       npDemoTyping: '\n- Forward AbortSignal to cancel in-flight retries cleanly',
       wsNpTitle: 'cache-invalidation.md',
       wsNpBase: '# Distributed Cache Invalidation\n\n## 1. Consistency Boundary\n- Broadcast version ticks after DB commit to avoid hot-key stampedes\n- Cap local L1 TTL at 15s as a stale-read safeguard\n\n## 2. Observability\n- Emit shard trace snapshot automatically when hit ratio drops below 92%',
@@ -76,9 +79,10 @@
       aiManualMdReply: 'Parsed full Markdown attachment with headings intact. Implementation:',
       aiManualImgReply: 'Received lossless PNG attachment. Key findings and next steps:',
       ocrDocLabel: 'architecture-rfc.pdf · Page 4', ocrDocMeta: 'PP-OCRv5 · 112 ms',
-      ocrCopy: 'Copy', ocrCopied: 'Copied', ocrTranslate: 'Translate', ocrOriginal: 'Original', ocrSaveNote: 'Save Note',
+      ocrCopy: 'Copy', ocrCopied: 'Copied', ocrSaved: 'Saved', ocrTranslate: 'Translate', ocrSaveNote: 'Save Note',
       ocrBarCopy: 'Copy', ocrBarTranslate: 'Translate', ocrBarOriginal: 'Original',
-      pinTitle: 'API Gateway Latency Spec', pinOpacityPrefix: 'Opacity', popTitle: 'Capture #1', ideProject: 'gateway-service'
+      ocrPopCopy: 'Copy', ocrPopOverlay: 'Overlay', ocrPopToNote: 'Save Note',
+      pinTitle: 'API Gateway Latency Spec', popTitle: 'Capture #1', ideProject: 'gateway-service'
     }
   };
 
@@ -111,21 +115,30 @@
     check: 'M3,9 L7,13 L15,5'
   };
 
+  var OCR_LANGS = [
+    { code: 'en', label: 'English' },
+    { code: 'zh', label: '简体中文' },
+    { code: 'ja', label: '日本語' }
+  ];
+
   var OCR_BLOCKS = [
     {
       id: 'b1', kicker: '01 · LOCAL-FIRST ARCHITECTURE',
       en: 'Every screenshot, desktop pin, and Markdown document stays strictly on your local disk in open .png and .md formats with zero cloud lock-in.',
-      zh: '每一张截图、桌面图钉与 Markdown 文档均以开放的 .png 与 .md 格式保存在本机硬盘，零云端锁定。'
+      zh: '每一张截图、桌面图钉与 Markdown 文档均以开放的 .png 与 .md 格式保存在本机硬盘，零云端锁定。',
+      ja: 'すべてのスクリーンショット、ピン、Markdown 文書はオープンな .png / .md 形式でローカルディスクに保存されます。'
     },
     {
       id: 'b2', kicker: '02 · SMART CONTEXT ROUTING',
       en: 'Short snippets drop directly into AI chat inputs as clean plain text, while structured notes above 350 characters automatically route as Markdown attachments.',
-      zh: '短文本片段拖入 AI 输入框时直接落为干净纯文本；超过 350 字的结构化长文自动转为 Markdown 附件挂载。'
+      zh: '短文本片段拖入 AI 输入框时直接落为干净纯文本；超过 350 字的结构化长文自动转为 Markdown 附件挂载。',
+      ja: '短いメモはプレーンテキストとして直接貼り付け、350 文字以上の文書は自動的に Markdown 添付へ振り分けます。'
     },
     {
       id: 'b3', kicker: '03 · OFFLINE LIVE TEXT',
       en: 'Select paragraphs directly on any pinned screenshot and translate in place without uploading images or burning vision tokens.',
-      zh: '直接在任意置顶截图上划选段落并原位贴面翻译，无需上传原图，也不消耗额外视觉 Token。'
+      zh: '直接在任意置顶截图上划选段落并原位贴面翻译，无需上传原图，也不消耗额外视觉 Token。',
+      ja: 'ピン留めした画像上で段落を選択し、画像をアップロードせずにその場で翻訳できます。'
     }
   ];
 
@@ -190,21 +203,23 @@
   }
 
   var IDLE_RESUME_MS = 2500;
-  var DURATIONS = { workspace: 30.0, md: 11.5, ocr: 10.5, pin: 11.5 };
+  var DURATIONS = { workspace: 30.0, md: 11.5, ocr: 11.0, pin: 12.0 };
 
   var state = {
-    lang: 'zh', tab: 'workspace', manual: false, visible: true,
+    lang: 'zh', theme: 'dark', tab: 'workspace', manual: false, visible: true,
     items: initialItems(), workspaces: initialWorkspaces(),
-    category: 'all', search: '', activePins: 2,
+    category: 'all', mdCategory: 'all', search: '', activePins: 2,
     ocrSelected: { b1: true, b2: true, b3: false }, ocrTranslated: false,
-    pinPos: { x: 180, y: 124 }, pinOpacity: 1.0, pinDocked: false, pinHoverPop: false,
-    aiAttachment: null, captureTool: 'rect', captureShapes: []
+    ocrPopOpen: false, ocrSrcLang: 'en', ocrTgtLang: 'zh', ocrPopPos: { x: 206, y: 232 }, ocrOverrides: {},
+    pinPos: { x: 180, y: 124 }, pinScale: 1.0, pinOpacity: 1.0, pinDocked: false, pinHoverPop: false,
+    aiAttachment: null, captureTool: 'rect', captureShapes: [], captureRedo: [],
+    wsNpTranslated: false, mdNpTranslated: false
   };
 
-  var root, $, scenes;
+  var root, $, scenes, onTabSyncCb = null;
   var rafId = null, lastTs = null, directorTime = 0;
   var toastTimer = null, aiStreamTimer = null, idleTimer = null;
-  var isPointerPressed = false, manualDrag = null, manualPinDrag = null, manualCaptureDrag = null, ocrDragSelecting = false;
+  var isPointerPressed = false, manualDrag = null, manualPinDrag = null, manualCaptureDrag = null, manualOcrPopDrag = null, ocrDragSelecting = false;
   var lastAiThreadHtml = '', lastWsPhase = '', lastOcrPhase = '';
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -216,6 +231,10 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function svgIcon(d, size, vb) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + (vb || '24 24') + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+  }
+  function langLabel(code) {
+    var hit = OCR_LANGS.find(function (l) { return l.code === code; });
+    return hit ? hit.label : 'English';
   }
   function highlightTs(str) {
     return esc(str)
@@ -231,7 +250,7 @@
   }
 
   function isActiveDrag() {
-    return Boolean(isPointerPressed || manualDrag || manualPinDrag || manualCaptureDrag || ocrDragSelecting);
+    return Boolean(isPointerPressed || manualDrag || manualPinDrag || manualCaptureDrag || manualOcrPopDrag || ocrDragSelecting);
   }
 
   function scheduleIdleResume() {
@@ -240,6 +259,19 @@
     idleTimer = setTimeout(function () {
       if (state.manual && !isActiveDrag() && !isInputFocused()) resumeDirector();
     }, IDLE_RESUME_MS);
+  }
+
+  function applyAppTheme(nextTheme) {
+    state.theme = nextTheme;
+    root.setAttribute('data-app-theme', state.theme);
+    root.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-theme-pick') === state.theme);
+    });
+  }
+
+  function closeThemePopovers() {
+    $.wsThemePopover.classList.remove('is-open');
+    $.mdThemePopover.classList.remove('is-open');
   }
 
   function buildCardMarkup(item, withHoverBar) {
@@ -301,6 +333,15 @@
     '</aside>';
   }
 
+  function buildThemePopoverHtml(id) {
+    return '<div class="theme-popover" id="' + id + '">' +
+      '<div class="theme-pop-head" data-i18n="themeMenuTitle"></div>' +
+      '<button type="button" class="theme-opt-btn" data-theme-pick="default"><span class="theme-swatch is-default"></span><span data-i18n="themeDefault"></span><span class="theme-opt-check">✓</span></button>' +
+      '<button type="button" class="theme-opt-btn" data-theme-pick="pure-light"><span class="theme-swatch is-pure-light"></span><span data-i18n="themePureLight"></span><span class="theme-opt-check">✓</span></button>' +
+      '<button type="button" class="theme-opt-btn is-active" data-theme-pick="dark"><span class="theme-swatch is-dark"></span><span data-i18n="themeDark"></span><span class="theme-opt-check">✓</span></button>' +
+    '</div>';
+  }
+
   function buildQuickActionBtns(prefix) {
     return '<div class="app-quick-actions">' +
       '<button type="button" class="app-tool-btn" id="' + prefix + 'NewNoteBtn" data-tip-key="newNoteTip" title="' + esc(T('newNoteTip')) + '">' + svgIcon(ICONS.newNote, 13, '20 20') + '</button>' +
@@ -309,51 +350,53 @@
     '</div>';
   }
 
-  function buildNotepadHtml(id, cls, titleId, taId, saveId, closeId, statusId, timeId) {
+  function buildNotepadHtml(id, cls, scope, titleId, taId, saveId, closeId, statusId, timeId) {
     return '<div class="np-win ' + cls + '" id="' + id + '">' +
       '<div class="np-titlebar">' +
         '<div class="np-title-left">' + svgIcon(ICONS.doc, 13) + '<input type="text" class="np-title-input" id="' + titleId + '"></div>' +
         '<div class="np-win-caps"><span>—</span><span>□</span><span id="' + closeId + '" style="cursor:pointer;">×</span></div>' +
       '</div>' +
       '<div class="np-action-strip">' +
-        '<button type="button" class="np-icon-btn" data-tip-key="npTranslateTip">' + svgIcon(ICONS.translate, 13, '18 18') + '</button>' +
+        '<button type="button" class="np-icon-btn" data-np-act="translate" data-np-scope="' + scope + '" data-tip-key="npTranslateTip">' + svgIcon(ICONS.translate, 13, '18 18') + '</button>' +
         '<button type="button" class="np-icon-btn" id="' + saveId + '" data-tip-key="npSaveTip">' + svgIcon(ICONS.save, 13, '18 18') + '</button>' +
-        '<button type="button" class="np-icon-btn" data-tip-key="npPinTip">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
+        '<button type="button" class="np-icon-btn" data-np-act="pin" data-np-scope="' + scope + '" data-tip-key="npPinTip">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
       '</div>' +
       '<textarea class="np-editor-area" id="' + taId + '" spellcheck="false"></textarea>' +
-      '<div class="np-status-bar"><span class="np-status-count" id="' + statusId + '"></span><span id="' + timeId + '"></span></div>' +
+      '<div class="np-status-bar"><span id="' + timeId + '"></span><span id="' + statusId + '"></span></div>' +
     '</div>';
   }
 
   function buildCaptureToolbarHtml() {
     return '<div class="capture-toolbar" id="captureToolbar">' +
-      '<button type="button" class="cap-ico-btn is-active" id="capRectBtn" data-tip-key="capRect">' + svgIcon(ICONS.rect, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capEllipse">' + svgIcon(ICONS.ellipse, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capPen">' + svgIcon(ICONS.pen, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" id="capArrowBtn" data-tip-key="capArrow">' + svgIcon(ICONS.arrow, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capText">' + svgIcon(ICONS.text, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capMosaic">' + svgIcon(ICONS.mosaic, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn is-active" id="capRectBtn" data-cap-tool="rect" data-tip-key="capRect">' + svgIcon(ICONS.rect, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-tool="ellipse" data-tip-key="capEllipse">' + svgIcon(ICONS.ellipse, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-tool="pen" data-tip-key="capPen">' + svgIcon(ICONS.pen, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" id="capArrowBtn" data-cap-tool="arrow" data-tip-key="capArrow">' + svgIcon(ICONS.arrow, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-tool="text" data-tip-key="capText">' + svgIcon(ICONS.text, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-tool="mosaic" data-tip-key="capMosaic">' + svgIcon(ICONS.mosaic, 13, '18 18') + '</button>' +
       '<span class="cap-sep"></span>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capUndo">' + svgIcon(ICONS.undo, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capRedo">' + svgIcon(ICONS.redo, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capSave">' + svgIcon(ICONS.download, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capPin">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
-      '<button type="button" class="cap-ico-btn" data-tip-key="capOcr">' + svgIcon(ICONS.ocr, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-act="undo" data-tip-key="capUndo">' + svgIcon(ICONS.undo, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-act="redo" data-tip-key="capRedo">' + svgIcon(ICONS.redo, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-act="save" data-tip-key="capSave">' + svgIcon(ICONS.download, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-act="pin" data-tip-key="capPin">' + svgIcon(ICONS.pin, 13, '20 20') + '</button>' +
+      '<button type="button" class="cap-ico-btn" data-cap-act="ocr" data-tip-key="capOcr">' + svgIcon(ICONS.ocr, 13, '18 18') + '</button>' +
       '<span class="cap-sep"></span>' +
-      '<button type="button" class="cap-ico-btn is-cancel" id="capCancelBtn" data-tip-key="capCancel">' + svgIcon(ICONS.close, 13, '18 18') + '</button>' +
-      '<button type="button" class="cap-ico-btn is-done" id="capDoneBtn" data-tip-key="capDone">' + svgIcon(ICONS.check, 14, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn is-cancel" id="capCancelBtn" data-cap-act="cancel" data-tip-key="capCancel">' + svgIcon(ICONS.close, 13, '18 18') + '</button>' +
+      '<button type="button" class="cap-ico-btn is-done" id="capDoneBtn" data-cap-act="done" data-tip-key="capDone">' + svgIcon(ICONS.check, 14, '18 18') + '</button>' +
     '</div>';
   }
 
   function buildDom() {
+    root.setAttribute('data-app-theme', state.theme);
     root.innerHTML =
       '<div class="md-scaler" id="mdScaler">' +
         '<div class="md-wallpaper"></div>' +
 
-        /* SCENE 1: RESTRAINED 4x3 WORKSPACE */
+        /* SCENE 1: WORKSPACE */
         '<div class="md-scene is-active" id="sceneWorkspace">' +
           '<div class="app-win ws-full">' +
             buildRailHtml('ws') +
+            buildThemePopoverHtml('wsThemePopover') +
             '<div class="app-body">' +
               '<div class="app-caption-strip"><span>—</span><span>□</span><span>×</span></div>' +
               '<div class="app-header">' +
@@ -365,7 +408,7 @@
                 '</div>' +
                 '<div class="app-header-right">' +
                   '<div class="app-search-box">' +
-                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
                     '<input type="text" class="app-search-input" id="wsSearchInput" autocomplete="off" spellcheck="false">' +
                   '</div>' +
                   '<button type="button" class="app-capture-btn" id="wsCaptureBtn">' +
@@ -398,15 +441,14 @@
             '</div>' +
           '</div>' +
 
-          buildNotepadHtml('wsQuickNotepad', 'ws-quick-notepad', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpStatus', 'wsNpTime') +
+          buildNotepadHtml('wsQuickNotepad', 'ws-quick-notepad', 'ws', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpStatus', 'wsNpTime') +
 
           '<div class="ws-float-pin" id="wsFloatPin">' +
             '<img class="ws-float-pin-img" src="assets/thumb-chart.webp" alt="" draggable="false">' +
-            '<span class="ws-float-pin-hud" id="wsFloatPinHud">100%</span>' +
           '</div>' +
 
           '<div class="dock-capsule ws-dock-mini" id="wsDockMini">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
             '<div class="dock-stripe"></div>' +
           '</div>' +
 
@@ -423,6 +465,7 @@
         '<div class="md-scene" id="sceneMd">' +
           '<div class="app-win ws-split">' +
             buildRailHtml('md') +
+            buildThemePopoverHtml('mdThemePopover') +
             '<div class="app-body">' +
               '<div class="app-caption-strip"><span>—</span><span>□</span><span>×</span></div>' +
               '<div class="app-header">' +
@@ -434,7 +477,7 @@
                 '</div>' +
                 '<div class="app-header-right">' +
                   '<div class="app-search-box" style="width:130px;">' +
-                    '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+                    '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
                     '<input type="text" class="app-search-input" id="mdSearchInput" autocomplete="off" spellcheck="false">' +
                   '</div>' +
                 '</div>' +
@@ -444,12 +487,12 @@
             '</div>' +
           '</div>' +
 
-          buildNotepadHtml('darkNotepad', 'dark-notepad', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npCloseBtn', 'npStatus', 'npTime') +
+          buildNotepadHtml('darkNotepad', 'dark-notepad', 'md', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npCloseBtn', 'npStatus', 'npTime') +
 
           '<div class="ai-win">' +
             '<div class="ai-head">' +
-              '<div style="display:flex;align-items:center;gap:8px;font-weight:600;"><span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span><span id="aiHeaderTitle"></span></div>' +
-              '<span style="font-family:var(--md-font-mono);font-size:10px;color:#6b7280;" id="aiHeaderMeta"></span>' +
+              '<div style="display:flex;align-items:center;gap:8px;font-weight:600;"><span style="width:6px;height:6px;border-radius:50%;background:#6ee7b7;"></span><span id="aiHeaderTitle"></span></div>' +
+              '<span style="font-family:var(--md-font-mono);font-size:10px;color:#7a7a7a;" id="aiHeaderMeta"></span>' +
             '</div>' +
             '<div class="ai-thread" id="aiThread"></div>' +
             '<div class="ai-composer-shell">' +
@@ -467,10 +510,10 @@
           '<div class="md-drag-ghost" id="mdDragGhost"></div>' +
         '</div>' +
 
-        /* SCENE 3: FRAMELESS PIN + LIVE TEXT SELECTION + BOTTOM-RIGHT 3-ITEM BAR */
+        /* SCENE 3: LIVE TEXT + DRAGGABLE SELECTION TRANSLATION POPOVER + FULL-IMAGE OVERLAY BAR */
         '<div class="md-scene" id="sceneOcr">' +
           '<div class="ocr-stage-wrap">' +
-            '<div class="ocr-pin-card">' +
+            '<div class="ocr-pin-card" id="ocrPinCard">' +
               '<div class="ocr-pin-paper" id="ocrPaper">' +
                 '<div class="ocr-doc-eyebrow"><span id="ocrDocLabel"></span><span id="ocrDocMeta"></span></div>' +
                 '<div id="ocrBlocksHost"></div>' +
@@ -478,6 +521,23 @@
                   '<button type="button" class="ocr-cap-btn" id="ocrCopyBtn"></button>' +
                   '<button type="button" class="ocr-cap-btn is-primary" id="ocrTranslateBtn"></button>' +
                   '<button type="button" class="ocr-cap-btn" id="ocrSaveNoteBtn"></button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ocr-trans-popover" id="ocrTransPopover">' +
+                '<div class="ocr-pop-head" id="ocrPopDragHandle">' +
+                  '<div class="ocr-pop-langs">' +
+                    '<span class="ocr-pop-grip" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="currentColor"><circle cx="1.5" cy="2" r="1.1"/><circle cx="5.5" cy="2" r="1.1"/><circle cx="1.5" cy="6" r="1.1"/><circle cx="5.5" cy="6" r="1.1"/><circle cx="1.5" cy="10" r="1.1"/><circle cx="5.5" cy="10" r="1.1"/></svg></span>' +
+                    '<button type="button" class="ocr-lang-pill" id="ocrPopSrcBtn">English ▾</button>' +
+                    '<button type="button" class="ocr-swap-btn" id="ocrPopSwapBtn" title="⇄">⇄</button>' +
+                    '<button type="button" class="ocr-lang-pill is-target" id="ocrPopTgtBtn">简体中文 ▾</button>' +
+                  '</div>' +
+                  '<button type="button" class="ocr-pop-close" id="ocrPopCloseBtn">×</button>' +
+                '</div>' +
+                '<textarea class="ocr-pop-editor" id="ocrPopEditor" spellcheck="false"></textarea>' +
+                '<div class="ocr-pop-foot">' +
+                  '<button type="button" class="ocr-pop-act is-primary" id="ocrPopCopyBtn"></button>' +
+                  '<button type="button" class="ocr-pop-act" id="ocrPopOverlayBtn"></button>' +
+                  '<button type="button" class="ocr-pop-act" id="ocrPopToNoteBtn"></button>' +
                 '</div>' +
               '</div>' +
               '<div class="ocr-bottom-bar">' +
@@ -489,16 +549,16 @@
           '</div>' +
         '</div>' +
 
-        /* SCENE 4: DARK IDE + FRAMELESS PIN + 28x42 EDGE CAPSULE & PREVIEW POPOVER */
+        /* SCENE 4: DARK IDE + FRAMELESS PIN (#303030 BORDER) + EDGE DOCK */
         '<div class="md-scene" id="scenePin">' +
           '<div class="ide-win">' +
             '<div class="ide-tabs">' +
               '<div class="ide-tab-list">' +
-                '<div class="ide-tab is-active"><span style="color:#38bdf8;font-weight:700;">TS</span> retry-client.ts</div>' +
+                '<div class="ide-tab is-active"><span style="color:#d4d4d4;font-weight:700;">TS</span> retry-client.ts</div>' +
                 '<div class="ide-tab">stream-router.ts</div>' +
                 '<div class="ide-tab">rate-limit.ts</div>' +
               '</div>' +
-              '<div style="font-family:var(--md-font-mono);font-size:11px;color:#6b7280;" id="ideProject"></div>' +
+              '<div style="font-family:var(--md-font-mono);font-size:11px;color:#787878;" id="ideProject"></div>' +
             '</div>' +
             '<div class="ide-main">' +
               '<div class="ide-tree">' +
@@ -541,17 +601,15 @@
           '</div>' +
 
           '<div class="pin-card" id="pinCard">' +
-            '<span class="pin-hud-pill" id="pinHudPill">100%</span>' +
-            '<div class="pin-hover-caption"><input type="range" class="pin-opacity-slider" id="pinOpacitySlider" min="15" max="100" step="5" value="100" aria-label="Opacity"></div>' +
             '<div class="pin-body">' +
-              '<div class="pin-doc-title"><span id="pinCardTitle"></span><span style="font-family:var(--md-font-mono);font-size:10px;color:#2f6bff;">200 OK · 14 ms</span></div>' +
+              '<div class="pin-doc-title"><span id="pinCardTitle"></span><span style="font-family:var(--md-font-mono);font-size:10px;color:#525252;">200 OK · 14 ms</span></div>' +
               '<div class="diag-row">' +
-                '<div class="diag-node is-blue"><div class="diag-k">Edge Ingress</div><div class="diag-v">14 ms</div></div>' +
-                '<span style="color:#94a3b8;font-weight:700;">→</span>' +
+                '<div class="diag-node is-accent"><div class="diag-k">Edge Ingress</div><div class="diag-v">14 ms</div></div>' +
+                '<span style="color:#8c8c8c;font-weight:700;">→</span>' +
                 '<div class="diag-node"><div class="diag-k">Rate Limit</div><div class="diag-v">429 Check</div></div>' +
-                '<span style="color:#94a3b8;font-weight:700;">→</span>' +
+                '<span style="color:#8c8c8c;font-weight:700;">→</span>' +
                 '<div class="diag-node"><div class="diag-k">Backoff</div><div class="diag-v">200ms × 2ⁿ</div></div>' +
-                '<span style="color:#94a3b8;font-weight:700;">→</span>' +
+                '<span style="color:#8c8c8c;font-weight:700;">→</span>' +
                 '<div class="diag-node is-green"><div class="diag-k">SSE Stream</div><div class="diag-v">200 OK</div></div>' +
               '</div>' +
               '<div class="diag-metrics">' +
@@ -564,14 +622,14 @@
 
           '<div class="dock-glow-bar" id="dockGlowBar"></div>' +
           '<div class="dock-capsule" id="dockCapsule">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
             '<div class="dock-stripe"></div>' +
           '</div>' +
           '<div class="dock-popover" id="dockPopover">' +
             '<div class="dock-pop-thumb">' +
-              '<div style="font-size:10px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;"><span>API Gateway Spec</span><span style="color:#2f6bff;font-family:var(--md-font-mono);">200 OK</span></div>' +
+              '<div style="font-size:10px;font-weight:700;color:#181818;display:flex;justify-content:space-between;"><span>API Gateway Spec</span><span style="color:#525252;font-family:var(--md-font-mono);">200 OK</span></div>' +
               '<div class="diag-row" style="transform:scale(0.92);transform-origin:left;">' +
-                '<div class="diag-node is-blue" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Ingress</div></div>' +
+                '<div class="diag-node is-accent" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Ingress</div></div>' +
                 '<div class="diag-node" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Backoff</div></div>' +
                 '<div class="diag-node is-green" style="padding:5px 3px;"><div class="diag-k" style="font-size:8.5px;">Stream</div></div>' +
               '</div>' +
@@ -583,23 +641,26 @@
         /* CLEAN WINDOWS NATIVE POINTER CURSOR */
         '<div class="md-cursor-layer">' +
           '<svg class="md-cursor" id="mdCursor" viewBox="0 0 20 20" fill="none">' +
-            '<path d="M2 1.5L14.5 13.5L9.1 13.9L11.6 18.8L9.6 19.8L7.1 14.9L3.5 18.2V1.5Z" fill="#ffffff" stroke="#111113" stroke-width="1.25" stroke-linejoin="round"/>' +
+            '<path d="M2 1.5L14.5 13.5L9.1 13.9L11.6 18.8L9.6 19.8L7.1 14.9L3.5 18.2V1.5Z" fill="#ffffff" stroke="#111111" stroke-width="1.25" stroke-linejoin="round"/>' +
           '</svg>' +
         '</div>' +
       '</div>';
 
     var ids = [
-      'mdScaler', 'mdCursor', 'wsTitle', 'wsCount', 'wsSearchInput', 'wsCaptureBtn', 'wsCaptureText',
+      'mdScaler', 'mdCursor', 'wsThemePopover', 'mdThemePopover',
+      'wsTitle', 'wsCount', 'wsSearchInput', 'wsCaptureBtn', 'wsCaptureText',
       'wsGrid', 'wsPinStatus', 'wsBtnRestore', 'wsBtnDock', 'wsBtnClose', 'wsBtnSaveWs',
       'wsSavePopover', 'wsSavePopTitle', 'wsSavePopMeta', 'wsSaveNameInput', 'wsSaveCancelBtn', 'wsSaveConfirmBtn', 'wsToast',
       'wsQuickNotepad', 'wsNpTitleInput', 'wsNpTextarea', 'wsNpSaveBtn', 'wsNpCloseBtn', 'wsNpStatus', 'wsNpTime',
-      'wsFloatPin', 'wsFloatPinHud', 'wsDockMini', 'wsNewNoteBtn',
+      'wsFloatPin', 'wsDockMini', 'wsNewNoteBtn',
       'snipMask', 'captureSel', 'captureDim', 'captureSvg', 'captureToolbar', 'capRectBtn', 'capArrowBtn', 'capDoneBtn', 'capCancelBtn',
       'mdWsTitle', 'mdWsCount', 'mdNewNoteBtn', 'mdSearchInput', 'mdGrid', 'mdToast',
       'darkNotepad', 'npTitleInput', 'npTextarea', 'npSaveBtn', 'npCloseBtn', 'npStatus', 'npTime',
       'aiHeaderTitle', 'aiHeaderMeta', 'aiThread', 'aiComposer', 'aiDropMaskText', 'aiAttachChip', 'aiAttachChipText', 'aiInput', 'aiSendBtn', 'mdDragGhost',
-      'ocrDocLabel', 'ocrDocMeta', 'ocrPaper', 'ocrBlocksHost', 'ocrCapsule', 'ocrCopyBtn', 'ocrTranslateBtn', 'ocrSaveNoteBtn', 'ocrBarCopyBtn', 'ocrBarToggleBtn', 'ocrBarClearBtn',
-      'ideProject', 'pinCard', 'pinCardTitle', 'pinOpacitySlider', 'pinHudPill', 'dockGlowBar', 'dockCapsule', 'dockPopover', 'dockPopTitle'
+      'ocrPinCard', 'ocrDocLabel', 'ocrDocMeta', 'ocrPaper', 'ocrBlocksHost', 'ocrCapsule', 'ocrCopyBtn', 'ocrTranslateBtn', 'ocrSaveNoteBtn',
+      'ocrTransPopover', 'ocrPopDragHandle', 'ocrPopSrcBtn', 'ocrPopSwapBtn', 'ocrPopTgtBtn', 'ocrPopCloseBtn', 'ocrPopEditor', 'ocrPopCopyBtn', 'ocrPopOverlayBtn', 'ocrPopToNoteBtn',
+      'ocrBarCopyBtn', 'ocrBarToggleBtn', 'ocrBarClearBtn',
+      'ideProject', 'pinCard', 'pinCardTitle', 'dockGlowBar', 'dockCapsule', 'dockPopover', 'dockPopTitle'
     ];
     $ = {};
     ids.forEach(function (id) { $[id] = document.getElementById(id); });
@@ -643,10 +704,14 @@
       if (highlightFirst && $.wsGrid.firstElementChild) $.wsGrid.firstElementChild.classList.add('is-new-glow');
     }
 
-    var mdItems = getFilteredItems('all', $.mdSearchInput.value);
-    $.mdWsTitle.textContent = T('all');
+    var mdCat = state.mdCategory === 'workspaces' ? 'all' : state.mdCategory;
+    var mdItems = getFilteredItems(mdCat, $.mdSearchInput.value);
+    syncRailActive('md', state.mdCategory);
+    $.mdWsTitle.textContent = catNames[mdCat];
     $.mdWsCount.textContent = mdItems.length + ' ' + T('itemsUnit');
-    $.mdGrid.innerHTML = mdItems.slice(0, 9).map(function (it) { return buildCardMarkup(it, false); }).join('');
+    $.mdGrid.innerHTML = mdItems.length
+      ? mdItems.slice(0, 9).map(function (it) { return buildCardMarkup(it, false); }).join('')
+      : '<div class="app-empty" style="grid-column:1/-1;">' + esc(T('emptySearch')) + '</div>';
 
     $.wsPinStatus.textContent = state.activePins + ' ' + T('pinsRunning');
     $.wsSavePopMeta.textContent = Math.max(1, state.activePins) + ' ' + T('wsMetaPins');
@@ -671,30 +736,59 @@
     });
   }
 
+  function getSelectedOcrBlocks() {
+    var list = OCR_BLOCKS.filter(function (b) { return state.ocrSelected[b.id]; });
+    return list.length ? list : [OCR_BLOCKS[0], OCR_BLOCKS[1]];
+  }
+
+  function getTranslatedTextForBlocks(blocks, targetLang) {
+    return blocks.map(function (b) { return b[targetLang] || b.zh; }).join('\n\n');
+  }
+
+  function syncOcrPopoverUi() {
+    $.ocrTransPopover.classList.toggle('is-open', state.ocrPopOpen);
+    $.ocrTransPopover.style.left = state.ocrPopPos.x.toFixed(1) + 'px';
+    $.ocrTransPopover.style.top = state.ocrPopPos.y.toFixed(1) + 'px';
+    $.ocrPopSrcBtn.textContent = langLabel(state.ocrSrcLang) + ' ▾';
+    $.ocrPopTgtBtn.textContent = langLabel(state.ocrTgtLang) + ' ▾';
+    var hasSel = OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; });
+    $.ocrCapsule.classList.toggle('is-shown', hasSel && !state.ocrPopOpen);
+  }
+
+  function openOcrPopover() {
+    if (!OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; })) {
+      state.ocrSelected = { b1: true, b2: true, b3: false };
+    }
+    state.ocrPopOpen = true;
+    $.ocrPopEditor.value = getTranslatedTextForBlocks(getSelectedOcrBlocks(), state.ocrTgtLang);
+    renderOcrBlocks();
+    syncOcrPopoverUi();
+  }
+
   function renderOcrBlocks() {
     $.ocrBlocksHost.innerHTML = OCR_BLOCKS.map(function (b) {
       var sel = Boolean(state.ocrSelected[b.id]);
-      var tr = sel && state.ocrTranslated;
+      var override = state.ocrOverrides[b.id];
+      var tr = state.ocrTranslated || Boolean(override);
+      var displayText = override ? override : (state.ocrTranslated ? b[state.ocrTgtLang] || b.zh : b.en);
       return '<div class="ocr-block' + (sel ? ' is-selected' : '') + (tr ? ' is-translated' : '') + '" data-ocr-block="' + b.id + '">' +
         '<div class="ocr-block-kicker">' + b.kicker + '</div>' +
-        '<div class="ocr-block-text">' + esc(tr ? b.zh : b.en) + '</div>' +
+        '<div class="ocr-block-text">' + esc(displayText) + '</div>' +
       '</div>';
     }).join('');
-    $.ocrCapsule.classList.toggle('is-shown', OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; }));
-    $.ocrTranslateBtn.textContent = state.ocrTranslated ? T('ocrOriginal') : T('ocrTranslate');
+    $.ocrTranslateBtn.textContent = T('ocrTranslate');
     $.ocrBarToggleBtn.textContent = state.ocrTranslated ? T('ocrBarOriginal') : T('ocrBarTranslate');
     $.ocrBarToggleBtn.classList.toggle('is-active', state.ocrTranslated);
+    syncOcrPopoverUi();
   }
 
   function renderAiWelcome() {
-    $.aiThread.innerHTML = '<div class="ai-row"><div class="ai-badge">AI</div><div style="font-size:12px;line-height:1.58;color:#9ba0ae;">' + esc(T('aiWelcome')) + '</div></div>';
+    $.aiThread.innerHTML = '<div class="ai-row"><div class="ai-badge">AI</div><div style="font-size:12px;line-height:1.58;color:#999999;">' + esc(T('aiWelcome')) + '</div></div>';
   }
 
   function syncNotepadStatus(ta, statusEl) {
     var len = ta.value.trim().length;
-    var isMd = len >= 350;
-    statusEl.classList.toggle('is-md', isMd);
-    statusEl.textContent = isMd ? (len + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (len + ' ' + T('charsUnit'));
+    statusEl.textContent = len + ' ' + T('charsUnit');
   }
 
   function syncComposerState() {
@@ -704,7 +798,6 @@
   }
 
   function syncPinManualVisual() {
-    var pct = Math.round(state.pinOpacity * 100);
     if (state.pinDocked) {
       $.pinCard.style.opacity = '0';
       $.pinCard.style.pointerEvents = 'none';
@@ -717,15 +810,13 @@
       $.pinCard.style.pointerEvents = 'auto';
       $.pinCard.style.left = state.pinPos.x.toFixed(1) + 'px';
       $.pinCard.style.top = state.pinPos.y.toFixed(1) + 'px';
+      $.pinCard.style.transform = 'scale(' + state.pinScale.toFixed(3) + ')';
       $.pinCard.style.opacity = String(state.pinOpacity);
       $.dockCapsule.style.opacity = '0';
       $.dockCapsule.style.transform = 'translate3d(32px,0,0)';
       $.dockCapsule.classList.remove('is-interactive');
       $.dockPopover.style.opacity = '0';
     }
-    $.pinHudPill.textContent = T('pinOpacityPrefix') + ' ' + pct + '%';
-    $.pinHudPill.style.opacity = state.pinOpacity < 0.99 ? '1' : '0';
-    $.pinOpacitySlider.value = String(pct);
   }
 
   function showToast(el, msg) {
@@ -741,10 +832,13 @@
       wsBtnSaveWs: 'saveWorkspace', wsSavePopTitle: 'saveWsTitle', wsSaveConfirmBtn: 'saveWsConfirm', wsSaveCancelBtn: 'saveWsCancel',
       wsNpTime: 'npTime', npTime: 'npTime',
       aiHeaderTitle: 'aiHeader', aiHeaderMeta: 'aiHeaderMeta',
-      ocrDocLabel: 'ocrDocLabel', ocrDocMeta: 'ocrDocMeta', ocrCopyBtn: 'ocrCopy', ocrSaveNoteBtn: 'ocrSaveNote', ocrBarCopyBtn: 'ocrBarCopy',
+      ocrDocLabel: 'ocrDocLabel', ocrDocMeta: 'ocrDocMeta', ocrCopyBtn: 'ocrCopy', ocrSaveNoteBtn: 'ocrSaveNote',
+      ocrPopCopyBtn: 'ocrPopCopy', ocrPopOverlayBtn: 'ocrPopOverlay', ocrPopToNoteBtn: 'ocrPopToNote',
+      ocrBarCopyBtn: 'ocrBarCopy',
       pinCardTitle: 'pinTitle', dockPopTitle: 'popTitle', ideProject: 'ideProject'
     };
     for (var id in textMap) $[id].textContent = T(textMap[id]);
+    root.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = T(n.getAttribute('data-i18n')); });
     root.querySelectorAll('[data-tip-key]').forEach(function (b) { b.title = T(b.getAttribute('data-tip-key')); });
     $.wsSearchInput.placeholder = T('searchPlaceholder');
     $.mdSearchInput.placeholder = T('searchPlaceholder');
@@ -768,35 +862,69 @@
     if (w > 0) $.mdScaler.style.transform = 'scale(' + (w / 1280) + ')';
   }
 
+  function renderCaptureShapes(shapes) {
+    $.captureSvg.innerHTML = shapes.map(function (s) {
+      if (s.type === 'rect') {
+        return '<rect x="' + s.x + '" y="' + s.y + '" width="' + s.w + '" height="' + s.h + '" rx="4" fill="rgba(248,113,113,0.06)" stroke="#f87171" stroke-width="2.2"/>';
+      }
+      if (s.type === 'ellipse') {
+        return '<ellipse cx="' + s.cx + '" cy="' + s.cy + '" rx="' + s.rx + '" ry="' + s.ry + '" fill="rgba(248,113,113,0.06)" stroke="#f87171" stroke-width="2.2"/>';
+      }
+      if (s.type === 'pen') {
+        return '<path d="' + s.d + '" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+      if (s.type === 'arrow') {
+        var ang = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+        var a1 = ang - 2.6, a2 = ang + 2.6;
+        var p1 = (s.x2 + Math.cos(a1) * 12).toFixed(1) + ',' + (s.y2 + Math.sin(a1) * 12).toFixed(1);
+        var p2 = (s.x2 + Math.cos(a2) * 12).toFixed(1) + ',' + (s.y2 + Math.sin(a2) * 12).toFixed(1);
+        return '<line x1="' + s.x1 + '" y1="' + s.y1 + '" x2="' + s.x2 + '" y2="' + s.y2 + '" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<polygon points="' + s.x2 + ',' + s.y2 + ' ' + p1 + ' ' + p2 + '" fill="#f87171"/>';
+      }
+      if (s.type === 'text') {
+        return '<text x="' + s.x + '" y="' + s.y + '" fill="#f87171" font-family="Segoe UI Variable Text, sans-serif" font-size="14" font-weight="600">' + esc(s.text) + '</text>';
+      }
+      if (s.type === 'mosaic') {
+        var cells = '';
+        for (var r = 0; r < 3; r++) {
+          for (var c = 0; c < 6; c++) {
+            var shade = (r + c) % 2 === 0 ? 'rgba(229,229,229,0.28)' : 'rgba(110,110,110,0.34)';
+            cells += '<rect x="' + (s.x + c * 12) + '" y="' + (s.y + r * 12) + '" width="12" height="12" fill="' + shade + '"/>';
+          }
+        }
+        return '<g>' + cells + '</g>';
+      }
+      return '';
+    }).join('');
+  }
+
+  function syncCaptureToolButtons() {
+    root.querySelectorAll('[data-cap-tool]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-cap-tool') === state.captureTool);
+    });
+  }
+
   /* =========================================================================
-     1:1 WPF-CALIBRATED AUTO-DIRECTORS
+     AUTO-DIRECTORS (TIGHTENED FIRST-5S OPENING RHYTHM)
      ========================================================================= */
   function renderDirectorWorkspace(t) {
-    var phase = t < 2.45 ? 'all-init'
-      : t < 4.15 ? 'cat-image'
-      : t < 10.65 ? 'all-clean'
-      : t < 16.1 ? 'captured'
-      : t < 17.95 ? 'noted'
-      : t < 24.65 ? 'pinned'
-      : t < 25.85 ? 'ws-created'
-      : t < 28.65 ? 'ws-view'
-      : 'all-end';
+    var phase = t < 5.2 ? 'init'
+      : t < 11.75 ? 'captured'
+      : t < 13.75 ? 'noted'
+      : t < 22.85 ? 'pinned'
+      : t < 24.05 ? 'ws-created'
+      : t < 28.05 ? 'ws-view'
+      : 'end';
 
     if (phase !== lastWsPhase) {
       lastWsPhase = phase;
       state.search = '';
       $.wsSearchInput.value = '';
-      if (phase === 'all-init' || phase === 'all-end') {
+      if (phase === 'init' || phase === 'end') {
         state.category = 'all';
         state.activePins = 2;
         state.items = state.items.filter(function (it) { return it.id !== 'demo-cap-1' && it.id !== 'demo-note-1'; });
         state.workspaces = state.workspaces.filter(function (w) { return w.id !== 'demo-ws-saved'; });
-        renderGalleries(false);
-      } else if (phase === 'cat-image') {
-        state.category = 'image';
-        renderGalleries(false);
-      } else if (phase === 'all-clean') {
-        state.category = 'all';
         renderGalleries(false);
       } else if (phase === 'captured') {
         state.category = 'all';
@@ -823,32 +951,29 @@
 
     var cards = $.wsGrid.children;
     for (var i = 0; i < cards.length; i++) {
-      cards[i].classList.toggle('is-hovered',
-        (t >= 0.35 && t < 0.95 && i === 0) ||
-        (t >= 0.95 && t < 1.55 && i === 1) ||
-        (t >= 1.55 && t < 2.05 && i === 2) ||
-        (t >= 17.15 && t < 18.05 && i === 1)
-      );
+      cards[i].classList.toggle('is-hovered', t >= 12.65 && t < 13.75 && i === 1);
     }
     if (state.category === 'workspaces' && cards[0]) {
-      cards[0].querySelector('.ws-restore-pill').classList.toggle('is-hovered', t >= 26.8 && t < 28.05);
+      cards[0].querySelector('.ws-restore-pill').classList.toggle('is-hovered', t >= 25.4 && t < 27.2);
     }
 
-    $.wsCaptureBtn.classList.toggle('is-pressed', t >= 5.65 && t < 5.88);
-    var capOpen = t >= 5.88 && t < 10.65;
+    /* 0.85s - 5.20s: Immediate Signature Capture + Vector Annotation */
+    $.wsCaptureBtn.classList.toggle('is-pressed', t >= 0.85 && t < 1.08);
+    var capOpen = t >= 1.08 && t < 5.2;
     $.snipMask.classList.toggle('is-open', capOpen);
     if (capOpen) {
-      var dragP = easeOutQuint(seg(t, 6.2, 7.35));
+      var dragP = easeOutQuint(seg(t, 1.32, 2.35));
       var w = Math.round(lerp(24, 520, dragP)), h = Math.round(lerp(18, 296, dragP));
       $.captureSel.style.left = '360px';
       $.captureSel.style.top = '174px';
       $.captureSel.style.width = w + 'px';
       $.captureSel.style.height = h + 'px';
       $.captureDim.textContent = w + ' × ' + h + ' px';
-      $.captureToolbar.style.opacity = t >= 7.3 ? '1' : '0';
-      $.capRectBtn.classList.toggle('is-active', t < 8.75);
-      $.capArrowBtn.classList.toggle('is-active', t >= 8.75);
-      var rP = easeOutCubic(seg(t, 7.65, 8.65)), aP = easeOutCubic(seg(t, 8.8, 9.7));
+      $.captureSvg.setAttribute('viewBox', '0 0 520 296');
+      $.captureToolbar.style.opacity = t >= 2.3 ? '1' : '0';
+      $.capRectBtn.classList.toggle('is-active', t < 3.45);
+      $.capArrowBtn.classList.toggle('is-active', t >= 3.45);
+      var rP = easeOutCubic(seg(t, 2.55, 3.35)), aP = easeOutCubic(seg(t, 3.5, 4.35));
       var svg = rP > 0.01 ? '<rect x="78" y="62" width="' + (218 * rP).toFixed(1) + '" height="' + (120 * rP).toFixed(1) + '" rx="4" fill="rgba(248,113,113,0.06)" stroke="#f87171" stroke-width="2.2"/>' : '';
       if (aP > 0.01) {
         svg += '<line x1="420" y1="216" x2="' + lerp(420, 316, aP).toFixed(1) + '" y2="' + lerp(216, 134, aP).toFixed(1) + '" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/>';
@@ -857,78 +982,77 @@
       $.captureSvg.innerHTML = svg;
     }
 
-    var npOpen = t >= 12.25 && t < 16.25;
+    /* 6.50s - 11.75s: Quick Notepad */
+    var npOpen = t >= 6.5 && t < 11.75;
     $.wsQuickNotepad.classList.toggle('is-open', npOpen);
     if (npOpen) {
       $.wsNpTitleInput.value = T('wsNpTitle');
-      var typP = seg(t, 12.55, 15.2);
+      var typP = seg(t, 6.85, 10.4);
       $.wsNpTextarea.value = T('wsNpBase') + T('wsNpExtra').slice(0, Math.floor(typP * T('wsNpExtra').length));
       var len = Math.round(lerp(298, 386, typP));
-      $.wsNpStatus.classList.toggle('is-md', len >= 350);
-      $.wsNpStatus.textContent = len >= 350 ? (len + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (len + ' ' + T('charsUnit'));
-      $.wsNpSaveBtn.classList.toggle('is-pressed', t >= 15.95 && t < 16.18);
+      $.wsNpStatus.textContent = len + ' ' + T('charsUnit');
+      $.wsNpSaveBtn.classList.toggle('is-pressed', t >= 11.4 && t < 11.68);
     }
 
-    var fpOp = 0, fpX = 720, fpY = 172, fpPct = 100, dockOp = 0, dockTx = 30;
-    if (t >= 18.0 && t < 18.7) {
-      fpOp = easeOutCubic(seg(t, 18.0, 18.22));
-    } else if (t >= 18.7 && t < 20.0) {
-      var dp = easeOutQuint(seg(t, 18.85, 19.9));
-      fpOp = 1; fpX = lerp(720, 796, dp); fpY = lerp(172, 224, dp);
-    } else if (t >= 20.0 && t < 21.3) {
-      fpX = 796; fpY = 224;
-      fpPct = Math.round(lerp(100, 45, easeOutCubic(seg(t, 20.05, 21.05))) / 5) * 5;
-      fpOp = fpPct / 100;
-    } else if (t >= 21.3 && t < 22.3) {
-      var ep = easeOutQuint(seg(t, 21.35, 22.05));
-      fpX = lerp(796, 1140, ep); fpY = lerp(224, 309, ep); fpOp = lerp(0.9, 0, ep);
-      var cp = easeOutQuint(seg(t, 21.85, 22.15));
+    /* 13.75s - 19.65s: Frameless Mini Pin Zoom + Translucent Compare + Edge Dock */
+    var fpOp = 0, fpX = 720, fpY = 172, fpScale = 1.0, dockOp = 0, dockTx = 30;
+    if (t >= 13.75 && t < 14.5) {
+      fpOp = easeOutCubic(seg(t, 13.75, 14.0));
+    } else if (t >= 14.5 && t < 15.8) {
+      var dp = easeOutQuint(seg(t, 14.55, 15.65));
+      fpOp = 1; fpX = lerp(720, 796, dp); fpY = lerp(172, 220, dp);
+    } else if (t >= 15.8 && t < 17.1) {
+      fpX = 796; fpY = 220; fpOp = 1;
+      fpScale = t < 16.45 ? lerp(1.0, 1.12, easeOutCubic(seg(t, 15.8, 16.4))) : lerp(1.12, 1.0, easeOutCubic(seg(t, 16.45, 17.05)));
+    } else if (t >= 17.1 && t < 18.45) {
+      fpX = 796; fpY = 220;
+      fpOp = lerp(1.0, 0.45, easeOutCubic(seg(t, 17.15, 18.2)));
+    } else if (t >= 18.45 && t < 19.55) {
+      var ep = easeOutQuint(seg(t, 18.5, 19.25));
+      fpX = lerp(796, 1140, ep); fpY = lerp(220, 309, ep); fpOp = lerp(0.85, 0, ep);
+      var cp = easeOutQuint(seg(t, 19.0, 19.35));
       dockOp = cp; dockTx = lerp(30, 0, cp);
-    } else if (t >= 22.3 && t < 28.4) {
+    } else if (t >= 19.55 && t < 27.6) {
       dockOp = 1; dockTx = 0;
-    } else if (t >= 28.4 && t < 28.9) {
-      var outP = easeOutCubic(seg(t, 28.4, 28.8));
+    } else if (t >= 27.6 && t < 28.2) {
+      var outP = easeOutCubic(seg(t, 27.6, 28.05));
       dockOp = 1 - outP; dockTx = lerp(0, 30, outP);
     }
     $.wsFloatPin.style.opacity = String(fpOp.toFixed(3));
     $.wsFloatPin.style.left = fpX.toFixed(1) + 'px';
     $.wsFloatPin.style.top = fpY.toFixed(1) + 'px';
-    $.wsFloatPinHud.textContent = fpPct + '%';
-    $.wsFloatPinHud.style.opacity = fpPct < 99 ? '1' : '0';
+    $.wsFloatPin.style.transform = 'scale(' + fpScale.toFixed(3) + ')';
     $.wsDockMini.style.opacity = String(dockOp.toFixed(3));
     $.wsDockMini.style.transform = 'translate3d(' + dockTx.toFixed(1) + 'px,0,0)';
+    $.wsDockMini.classList.toggle('is-interactive', dockOp > 0.5);
 
-    var saveOpen = t >= 23.25 && t < 24.75;
+    /* 20.6s - 22.85s: Save Workspace Popover */
+    var saveOpen = t >= 20.6 && t < 22.85;
     $.wsSavePopover.classList.toggle('is-open', saveOpen);
     if (saveOpen) {
       var nm = T('saveWsDefaultName');
-      $.wsSaveNameInput.value = nm.slice(0, Math.max(1, Math.floor(seg(t, 23.4, 24.2) * nm.length)));
+      $.wsSaveNameInput.value = nm.slice(0, Math.max(1, Math.floor(seg(t, 20.85, 22.0) * nm.length)));
     }
 
-    var cx = 296, cy = 172, p;
-    if (t < 0.95) { p = easeOutQuint(seg(t, 0.1, 0.85)); cx = lerp(640, 296, p); cy = lerp(360, 172, p); }
-    else if (t < 1.55) { cx = lerp(296, 545, easeOutCubic(seg(t, 0.95, 1.45))); cy = 172; }
-    else if (t < 2.05) { cx = lerp(545, 794, easeOutCubic(seg(t, 1.55, 1.98))); cy = 172; }
-    else if (t < 2.55) { p = easeOutQuint(seg(t, 2.05, 2.42)); cx = lerp(794, 126, p); cy = lerp(172, 168, p); }
-    else if (t < 4.25) { cx = 126; cy = lerp(168, 124, easeOutCubic(seg(t, 3.65, 4.12))); }
-    else if (t < 5.88) { p = easeOutQuint(seg(t, 4.95, 5.7)); cx = lerp(126, 1084, p); cy = lerp(124, 78, p); }
-    else if (t < 6.2) { p = easeOutCubic(seg(t, 5.88, 6.2)); cx = lerp(1084, 360, p); cy = lerp(78, 174, p); }
-    else if (t < 7.35) { p = easeOutQuint(seg(t, 6.2, 7.35)); cx = lerp(360, 880, p); cy = lerp(174, 470, p); }
-    else if (t < 8.65) { p = easeOutCubic(seg(t, 7.65, 8.65)); cx = lerp(438, 656, p); cy = lerp(236, 356, p); }
-    else if (t < 9.75) { p = easeOutCubic(seg(t, 8.8, 9.7)); cx = lerp(780, 676, p); cy = lerp(390, 308, p); }
-    else if (t < 10.65) { p = easeOutQuint(seg(t, 9.85, 10.48)); cx = lerp(676, 862, p); cy = lerp(308, 496, p); }
-    else if (t < 12.35) { p = easeOutQuint(seg(t, 11.45, 12.2)); cx = lerp(862, 276, p); cy = lerp(496, 78, p); }
-    else if (t < 16.2) { p = easeOutQuint(seg(t, 15.25, 16.0)); cx = lerp(620, 834, p); cy = lerp(310, 182, p); }
-    else if (t < 18.0) { p = easeOutQuint(seg(t, 17.0, 17.85)); cx = lerp(834, 626, p); cy = lerp(182, 124, p); }
-    else if (t < 18.9) { p = easeOutCubic(seg(t, 18.2, 18.85)); cx = lerp(626, 878, p); cy = lerp(124, 186, p); }
-    else if (t < 20.0) { p = easeOutQuint(seg(t, 18.85, 19.9)); cx = lerp(878, 954, p); cy = lerp(186, 238, p); }
-    else if (t < 21.35) { cx = 954; cy = 266; }
-    else if (t < 22.15) { p = easeOutQuint(seg(t, 21.35, 22.05)); cx = lerp(954, 1168, p); cy = lerp(266, 326, p); }
-    else if (t < 23.35) { p = easeOutQuint(seg(t, 22.45, 23.2)); cx = lerp(1168, 1118, p); cy = lerp(326, 672, p); }
-    else if (t < 24.75) { p = easeOutCubic(seg(t, 24.1, 24.6)); cx = lerp(1118, 1122, p); cy = lerp(672, 626, p); }
-    else if (t < 25.95) { p = easeOutQuint(seg(t, 24.95, 25.8)); cx = lerp(1122, 126, p); cy = lerp(626, 300, p); }
-    else if (t < 28.2) { p = easeOutQuint(seg(t, 26.2, 26.95)); cx = lerp(126, 216, p); cy = lerp(300, 294, p); }
-    else { p = easeOutQuint(seg(t, 28.2, 28.62)); cx = lerp(216, 126, p); cy = lerp(294, 124, p); }
+    var cx = 1084, cy = 78, p;
+    if (t < 1.08) { p = easeOutQuint(seg(t, 0.12, 0.85)); cx = lerp(740, 1084, p); cy = lerp(260, 78, p); }
+    else if (t < 1.32) { p = easeOutCubic(seg(t, 1.08, 1.32)); cx = lerp(1084, 360, p); cy = lerp(78, 174, p); }
+    else if (t < 2.35) { p = easeOutQuint(seg(t, 1.32, 2.35)); cx = lerp(360, 880, p); cy = lerp(174, 470, p); }
+    else if (t < 3.45) { p = easeOutCubic(seg(t, 2.55, 3.35)); cx = lerp(438, 656, p); cy = lerp(236, 356, p); }
+    else if (t < 4.4) { p = easeOutCubic(seg(t, 3.5, 4.35)); cx = lerp(780, 676, p); cy = lerp(390, 308, p); }
+    else if (t < 5.2) { p = easeOutQuint(seg(t, 4.45, 5.05)); cx = lerp(676, 862, p); cy = lerp(308, 496, p); }
+    else if (t < 6.55) { p = easeOutQuint(seg(t, 5.65, 6.45)); cx = lerp(862, 276, p); cy = lerp(496, 78, p); }
+    else if (t < 11.75) { p = easeOutQuint(seg(t, 10.6, 11.45)); cx = lerp(620, 834, p); cy = lerp(310, 182, p); }
+    else if (t < 13.75) { p = easeOutQuint(seg(t, 12.45, 13.5)); cx = lerp(834, 626, p); cy = lerp(182, 124, p); }
+    else if (t < 14.55) { p = easeOutCubic(seg(t, 13.9, 14.5)); cx = lerp(626, 878, p); cy = lerp(124, 186, p); }
+    else if (t < 15.8) { p = easeOutQuint(seg(t, 14.55, 15.65)); cx = lerp(878, 954, p); cy = lerp(186, 238, p); }
+    else if (t < 18.5) { cx = 954; cy = 266; }
+    else if (t < 19.35) { p = easeOutQuint(seg(t, 18.5, 19.25)); cx = lerp(954, 1168, p); cy = lerp(266, 326, p); }
+    else if (t < 20.7) { p = easeOutQuint(seg(t, 19.65, 20.55)); cx = lerp(1168, 1118, p); cy = lerp(326, 672, p); }
+    else if (t < 22.85) { p = easeOutCubic(seg(t, 22.05, 22.65)); cx = lerp(1118, 1122, p); cy = lerp(672, 626, p); }
+    else if (t < 24.15) { p = easeOutQuint(seg(t, 23.15, 24.0)); cx = lerp(1122, 126, p); cy = lerp(626, 300, p); }
+    else if (t < 27.6) { p = easeOutQuint(seg(t, 24.5, 25.4)); cx = lerp(126, 216, p); cy = lerp(300, 294, p); }
+    else { p = easeOutQuint(seg(t, 27.6, 28.15)); cx = lerp(216, 126, p); cy = lerp(294, 124, p); }
     $.mdCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   }
 
@@ -936,10 +1060,8 @@
     var typeP = seg(t, 0.15, 1.55);
     $.npTextarea.value = NP_BASE[state.lang] + T('npDemoTyping').slice(0, Math.floor(typeP * T('npDemoTyping').length));
     var count = Math.round(lerp(334, 464, typeP));
-    var isMd = count >= 350;
     $.npSaveBtn.classList.toggle('is-pressed', t >= 1.6 && t < 1.85);
-    $.npStatus.classList.toggle('is-md', isMd);
-    $.npStatus.textContent = isMd ? (count + ' ' + T('charsUnit') + ' · ' + T('npBadgeMd')) : (count + ' ' + T('charsUnit'));
+    $.npStatus.textContent = count + ' ' + T('charsUnit');
 
     if (t < 2.2) {
       $.darkNotepad.style.display = 'flex';
@@ -979,78 +1101,98 @@
     $.aiInput.value = attached ? T('aiDemoPrompt') : '';
     $.aiSendBtn.classList.toggle('is-muted', !attached);
 
-    var html = '<div class="ai-row"><div class="ai-badge">AI</div><div style="font-size:12px;line-height:1.58;color:#9ba0ae;">' + esc(T('aiWelcome')) + '</div></div>';
+    var html = '<div class="ai-row"><div class="ai-badge">AI</div><div style="font-size:12px;line-height:1.58;color:#999999;">' + esc(T('aiWelcome')) + '</div></div>';
     if (sent) {
       html += '<div class="ai-user-col"><div class="ai-md-chip">api-retry-spec.md · 1.8 KB</div><div class="ai-user-bubble">' + esc(T('aiDemoPrompt')) + '</div></div>';
     }
     if (t >= 7.15) {
       var intro = T('aiDemoIntro'), ip = seg(t, 7.15, 7.85);
       var code = t >= 7.9 ? '<div class="ai-code-box">' + highlightTs(AI_CODE_SNIPPET.slice(0, Math.floor(seg(t, 7.9, 10.35) * AI_CODE_SNIPPET.length))) + (t < 10.35 ? '<span class="ai-caret"></span>' : '') + '</div>' : '';
-      html += '<div class="ai-row"><div class="ai-badge">AI</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;line-height:1.55;color:#e5e7eb;">' + esc(intro.slice(0, Math.floor(ip * intro.length))) + (ip < 1 ? '<span class="ai-caret"></span>' : '') + '</div>' + code + '</div></div>';
+      html += '<div class="ai-row"><div class="ai-badge">AI</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;line-height:1.55;color:#e5e5e5;">' + esc(intro.slice(0, Math.floor(ip * intro.length))) + (ip < 1 ? '<span class="ai-caret"></span>' : '') + '</div>' + code + '</div></div>';
     }
     if (html !== lastAiThreadHtml) { lastAiThreadHtml = html; $.aiThread.innerHTML = html; }
   }
 
   function renderDirectorOcr(t) {
-    var ocrState = t < 1.55 ? 'b1' : (t < 4.15 ? 'b1b2' : 'b1b2-zh');
+    var ocrState = t < 1.45 ? 'b1'
+      : t < 3.65 ? 'b1b2'
+      : t < 7.25 ? 'popover'
+      : 'overlaid';
+
     if (ocrState !== lastOcrPhase) {
       lastOcrPhase = ocrState;
+      state.ocrSrcLang = 'en';
+      state.ocrTgtLang = 'zh';
+      state.ocrOverrides = {};
+      state.ocrPopPos = { x: 206, y: 232 };
       state.ocrSelected = { b1: true, b2: ocrState !== 'b1', b3: false };
-      state.ocrTranslated = ocrState === 'b1b2-zh';
+      if (ocrState === 'popover') {
+        state.ocrTranslated = false;
+        state.ocrPopOpen = true;
+        $.ocrPopEditor.value = getTranslatedTextForBlocks([OCR_BLOCKS[0], OCR_BLOCKS[1]], 'zh');
+      } else if (ocrState === 'overlaid') {
+        state.ocrPopOpen = false;
+        state.ocrTranslated = true;
+      } else {
+        state.ocrPopOpen = false;
+        state.ocrTranslated = false;
+      }
       renderOcrBlocks();
     }
+
     var cx = 310, cy = 228, p;
-    if (t < 2.6) { p = easeOutQuint(seg(t, 0.45, 2.45)); cx = lerp(310, 845, p); cy = lerp(228, 336, p); }
-    else if (t < 4.25) { p = easeOutQuint(seg(t, 2.85, 4.02)); cx = lerp(845, 640, p); cy = lerp(336, 408, p); }
-    else if (t < 7.45) { cx = lerp(640, 718, easeOutCubic(seg(t, 6.1, 7.25))); cy = 408; }
-    else { p = easeOutQuint(seg(t, 7.55, 8.6)); cx = lerp(718, 780, p); cy = lerp(408, 466, p); }
+    if (t < 2.2) { p = easeOutQuint(seg(t, 0.35, 2.05)); cx = lerp(310, 845, p); cy = lerp(228, 336, p); }
+    else if (t < 3.7) { p = easeOutQuint(seg(t, 2.45, 3.55)); cx = lerp(845, 640, p); cy = lerp(336, 408, p); }
+    else if (t < 7.3) { p = easeOutQuint(seg(t, 5.65, 7.15)); cx = lerp(640, 742, p); cy = lerp(408, 526, p); }
+    else { p = easeOutQuint(seg(t, 7.6, 8.9)); cx = lerp(742, 956, p); cy = lerp(526, 560, p); }
     $.mdCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   }
 
   function renderDirectorPin(t) {
-    var px = 180, py = 124, pOp = 1.0, hudOp = 0, hudPct = 100, glowOp = 0, capOp = 0, capTx = 32, popOp = 0, popTx = 6, p;
-    if (t >= 0.95 && t < 2.15) {
-      p = easeOutQuint(seg(t, 0.95, 2.1));
-      px = lerp(180, 420, p); py = lerp(124, 212, p);
-    } else if (t >= 2.15 && t < 4.45) {
-      px = 420; py = 212;
-      hudPct = Math.round(lerp(100, 40, easeOutCubic(seg(t, 2.25, 3.85))) / 5) * 5;
-      pOp = hudPct / 100; hudOp = 1;
-    } else if (t >= 4.45 && t < 6.05) {
-      hudPct = Math.round(lerp(40, 100, easeOutCubic(seg(t, 4.45, 4.85))) / 5) * 5;
-      pOp = hudPct / 100; hudOp = t < 4.9 ? 1 : 0;
-      p = easeOutQuint(seg(t, 4.85, 6.0));
-      px = lerp(420, 868, p); py = lerp(212, 236, p);
-    } else if (t >= 6.05 && t < 7.15) {
-      glowOp = t < 6.45 ? easeOutCubic(seg(t, 5.95, 6.35)) : 1 - easeOutCubic(seg(t, 6.45, 6.8));
-      var mp = easeOutQuint(seg(t, 6.1, 6.68));
+    var px = 180, py = 124, pScale = 1.0, pOp = 1.0, glowOp = 0, capOp = 0, capTx = 32, popOp = 0, popTx = 6, p;
+    if (t >= 0.85 && t < 1.95) {
+      p = easeOutQuint(seg(t, 0.85, 1.9));
+      px = lerp(180, 412, p); py = lerp(124, 198, p);
+    } else if (t >= 1.95 && t < 3.65) {
+      px = 412; py = 198;
+      pScale = t < 2.8 ? lerp(1.0, 1.16, easeOutCubic(seg(t, 2.0, 2.75))) : lerp(1.16, 1.0, easeOutCubic(seg(t, 2.85, 3.6)));
+    } else if (t >= 3.65 && t < 5.45) {
+      px = 412; py = 198;
+      pOp = lerp(1.0, 0.42, easeOutCubic(seg(t, 3.7, 5.0)));
+    } else if (t >= 5.45 && t < 6.85) {
+      pOp = lerp(0.42, 1.0, easeOutCubic(seg(t, 5.45, 5.85)));
+      p = easeOutQuint(seg(t, 5.8, 6.8));
+      px = lerp(412, 868, p); py = lerp(198, 236, p);
+    } else if (t >= 6.85 && t < 7.85) {
+      glowOp = t < 7.25 ? easeOutCubic(seg(t, 6.75, 7.15)) : 1 - easeOutCubic(seg(t, 7.25, 7.6));
+      var mp = easeOutQuint(seg(t, 6.9, 7.45));
       px = lerp(868, 1244, mp); py = lerp(236, 309, mp); pOp = lerp(1.0, 0, mp);
-      var cp = easeOutQuint(seg(t, 6.5, 6.82));
+      var cp = easeOutQuint(seg(t, 7.28, 7.6));
       capOp = cp; capTx = lerp(32, 0, cp);
-    } else if (t >= 7.15 && t < 10.2) {
+    } else if (t >= 7.85 && t < 10.6) {
       pOp = 0; capOp = 1; capTx = 0;
-      if (t >= 7.64) {
-        var sp = easeOutQuint(seg(t, 7.64, 7.78));
+      if (t >= 8.35) {
+        var sp = easeOutQuint(seg(t, 8.35, 8.5));
         popOp = sp; popTx = lerp(6, 0, sp);
       }
-    } else if (t >= 10.2) {
-      var tp = easeOutCubic(seg(t, 10.2, 10.4));
+    } else if (t >= 10.6) {
+      var tp = easeOutCubic(seg(t, 10.6, 10.8));
       popOp = 1 - tp; popTx = lerp(0, 6, tp);
-      var rp = easeOutQuint(seg(t, 10.45, 11.1));
+      var rp = easeOutQuint(seg(t, 10.85, 11.5));
       capOp = 1 - rp; capTx = lerp(0, 32, rp);
       px = lerp(780, 180, rp); py = lerp(220, 124, rp); pOp = rp;
     }
 
     state.pinPos.x = px; state.pinPos.y = py;
+    state.pinScale = pScale;
     state.pinOpacity = pOp > 0.1 ? pOp : 1.0;
     state.pinDocked = capOp > 0.5;
 
     $.pinCard.style.pointerEvents = pOp > 0.1 ? 'auto' : 'none';
     $.pinCard.style.left = px.toFixed(1) + 'px';
     $.pinCard.style.top = py.toFixed(1) + 'px';
+    $.pinCard.style.transform = 'scale(' + pScale.toFixed(3) + ')';
     $.pinCard.style.opacity = String(pOp.toFixed(3));
-    $.pinHudPill.style.opacity = String(hudOp);
-    $.pinHudPill.textContent = T('pinOpacityPrefix') + ' ' + hudPct + '%';
     $.dockGlowBar.style.opacity = String(glowOp.toFixed(3));
     $.dockCapsule.style.opacity = String(capOp.toFixed(3));
     $.dockCapsule.style.transform = 'translate3d(' + capTx.toFixed(1) + 'px,0,0)';
@@ -1059,13 +1201,13 @@
     $.dockPopover.style.transform = 'translate3d(' + popTx.toFixed(1) + 'px,0,0)';
 
     var cx = 680, cy = 440;
-    if (t < 0.95) { p = easeOutQuint(seg(t, 0.12, 0.9)); cx = lerp(680, 326, p); cy = lerp(440, 142, p); }
-    else if (t < 2.15) { p = easeOutQuint(seg(t, 0.95, 2.1)); cx = lerp(326, 566, p); cy = lerp(142, 232, p); }
-    else if (t < 4.55) { p = easeOutCubic(seg(t, 2.15, 2.45)); cx = lerp(566, 624, p); cy = lerp(232, 286, p); }
-    else if (t < 6.05) { p = easeOutQuint(seg(t, 4.85, 6.0)); cx = lerp(624, 1080, p); cy = lerp(286, 256, p); }
-    else if (t < 7.6) { p = easeOutQuint(seg(t, 6.85, 7.5)); cx = lerp(1080, 1264, p); cy = lerp(256, 330, p); }
-    else if (t < 10.2) { cx = 1264; cy = 330; }
-    else { p = easeOutQuint(seg(t, 10.2, 11.0)); cx = lerp(1264, 980, p); cy = lerp(330, 420, p); }
+    if (t < 0.85) { p = easeOutQuint(seg(t, 0.12, 0.8)); cx = lerp(680, 326, p); cy = lerp(440, 142, p); }
+    else if (t < 1.95) { p = easeOutQuint(seg(t, 0.85, 1.9)); cx = lerp(326, 560, p); cy = lerp(142, 224, p); }
+    else if (t < 5.8) { cx = 610; cy = 278; }
+    else if (t < 6.85) { p = easeOutQuint(seg(t, 5.8, 6.8)); cx = lerp(610, 1080, p); cy = lerp(278, 256, p); }
+    else if (t < 8.3) { p = easeOutQuint(seg(t, 7.6, 8.2)); cx = lerp(1080, 1264, p); cy = lerp(256, 330, p); }
+    else if (t < 10.6) { cx = 1264; cy = 330; }
+    else { p = easeOutQuint(seg(t, 10.6, 11.4)); cx = lerp(1264, 980, p); cy = lerp(330, 420, p); }
     $.mdCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   }
 
@@ -1117,14 +1259,18 @@
     clearTimeout(idleTimer);
     state.manual = false;
     root.classList.remove('is-manual');
+    closeThemePopovers();
     $.snipMask.classList.remove('is-open');
     $.wsQuickNotepad.classList.remove('is-open');
     $.wsSavePopover.classList.remove('is-open');
     $.wsFloatPin.style.opacity = '0';
     $.wsDockMini.style.opacity = '0';
     state.category = 'all';
+    state.mdCategory = 'all';
     state.search = '';
     $.wsSearchInput.value = '';
+    state.ocrPopOpen = false;
+    state.ocrOverrides = {};
     directorTime = 0;
     lastTs = null;
     lastWsPhase = '';
@@ -1138,6 +1284,81 @@
     var r = root.getBoundingClientRect();
     var s = r.width / 1280;
     return { x: (x - r.left) / s, y: (y - r.top) / s };
+  }
+
+  function navigateTab(nextTab, keepManual) {
+    if (!scenes[nextTab]) return;
+    state.tab = nextTab;
+    for (var k in scenes) scenes[k].classList.toggle('is-active', k === nextTab);
+    if (onTabSyncCb) onTabSyncCb(nextTab);
+    if (keepManual) {
+      state.manual = true;
+      root.classList.add('is-manual');
+      if (nextTab === 'pin') {
+        state.pinDocked = false; state.pinScale = 1.0; state.pinOpacity = 1.0; state.pinPos = { x: 240, y: 140 };
+        syncPinManualVisual();
+      } else if (nextTab === 'ocr') {
+        state.ocrSelected = { b1: true, b2: true, b3: false };
+        state.ocrPopOpen = false;
+        state.ocrTranslated = false;
+        renderOcrBlocks();
+      }
+      scheduleIdleResume();
+    } else {
+      resumeDirector();
+    }
+    ensureRunning();
+  }
+
+  function commitCaptureToGallery() {
+    $.snipMask.classList.remove('is-open');
+    if (state.category === 'workspaces') state.category = 'all';
+    state.items.unshift({ id: 'cap-' + Date.now(), kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'capture-' + (state.items.length + 1) + '.png', titleEn: 'capture-' + (state.items.length + 1) + '.png' });
+    renderGalleries(true);
+    showToast($.wsToast, T('toastCaptured'));
+  }
+
+  function saveNotepad(scope, alsoPin) {
+    var ta = scope === 'ws' ? $.wsNpTextarea : $.npTextarea;
+    var titleInput = scope === 'ws' ? $.wsNpTitleInput : $.npTitleInput;
+    var win = scope === 'ws' ? $.wsQuickNotepad : $.darkNotepad;
+    var toastEl = scope === 'ws' ? $.wsToast : $.mdToast;
+    var text = ta.value.trim();
+    if (!text) return;
+    var isMd = text.length >= 350;
+    var title = titleInput.value.trim() || (isMd ? 'note-spec.md' : T('noteBadge'));
+    if (isMd && title.slice(-3).toLowerCase() !== '.md') title += '.md';
+    state.items.unshift({ id: 'note-' + Date.now(), kind: isMd ? 'doc' : 'note', titleZh: title, titleEn: title, textZh: text, textEn: text, chars: text.length });
+    if (scope === 'ws') { win.classList.remove('is-open'); if (state.category === 'workspaces') state.category = 'all'; }
+    else win.style.display = 'none';
+    ta.blur();
+    if (alsoPin) {
+      state.activePins += 1;
+      renderGalleries(true);
+      showToast(toastEl, T('toastPinned'));
+      navigateTab('pin', true);
+      return;
+    }
+    renderGalleries(true);
+    showToast(toastEl, isMd ? T('toastSavedMd') : T('toastSavedNote'));
+    scheduleIdleResume();
+  }
+
+  function toggleNotepadTranslate(scope) {
+    var ta = scope === 'ws' ? $.wsNpTextarea : $.npTextarea;
+    var statusEl = scope === 'ws' ? $.wsNpStatus : $.npStatus;
+    var toastEl = scope === 'ws' ? $.wsToast : $.mdToast;
+    if (scope === 'ws') {
+      state.wsNpTranslated = !state.wsNpTranslated;
+      var target = state.wsNpTranslated ? (state.lang === 'zh' ? 'en' : 'zh') : state.lang;
+      ta.value = I18N[target].wsNpBase + I18N[target].wsNpExtra;
+    } else {
+      state.mdNpTranslated = !state.mdNpTranslated;
+      var targetMd = state.mdNpTranslated ? (state.lang === 'zh' ? 'en' : 'zh') : state.lang;
+      ta.value = NP_BASE[targetMd];
+    }
+    syncNotepadStatus(ta, statusEl);
+    showToast(toastEl, T('toastTranslated'));
   }
 
   function sendManualAiMessage() {
@@ -1158,7 +1379,7 @@
     var replyRow = document.createElement('div');
     replyRow.className = 'ai-row';
     var intro = kind === 'doc' ? T('aiManualMdReply') : (kind === 'image' ? T('aiManualImgReply') : T('aiManualPlainReply'));
-    replyRow.innerHTML = '<div class="ai-badge">AI</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;line-height:1.55;color:#e5e7eb;">' + esc(intro) + '</div><div class="ai-code-box"></div></div>';
+    replyRow.innerHTML = '<div class="ai-badge">AI</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;line-height:1.55;color:#e5e5e5;">' + esc(intro) + '</div><div class="ai-code-box"></div></div>';
     $.aiThread.appendChild(replyRow);
 
     var codeBox = replyRow.querySelector('.ai-code-box'), idx = 0;
@@ -1175,6 +1396,19 @@
     }, 24);
   }
 
+  function addSampleShape(tool) {
+    var n = state.captureShapes.length;
+    var dx = (n % 3) * 26, dy = (n % 2) * 18;
+    state.captureRedo = [];
+    if (tool === 'rect') state.captureShapes.push({ type: 'rect', x: 54 + dx, y: 52 + dy, w: 170, h: 92 });
+    else if (tool === 'ellipse') state.captureShapes.push({ type: 'ellipse', cx: 290 + dx, cy: 138 + dy, rx: 74, ry: 42 });
+    else if (tool === 'pen') state.captureShapes.push({ type: 'pen', d: 'M' + (110 + dx) + ',' + (190 + dy) + ' Q' + (175 + dx) + ',' + (142 + dy) + ' ' + (248 + dx) + ',' + (182 + dy) + ' T' + (342 + dx) + ',' + (164 + dy) });
+    else if (tool === 'arrow') state.captureShapes.push({ type: 'arrow', x1: 410, y1: 215 - dy, x2: 292 - dx, y2: 134 });
+    else if (tool === 'text') state.captureShapes.push({ type: 'text', x: 86 + dx, y: 234 - dy, text: state.lang === 'en' ? 'P95 Spike +42ms' : 'P95 延迟毛刺' });
+    else if (tool === 'mosaic') state.captureShapes.push({ type: 'mosaic', x: 318 - dx, y: 46 + dy });
+    renderCaptureShapes(state.captureShapes);
+  }
+
   function bindEvents() {
     root.addEventListener('pointerdown', function (e) { isPointerPressed = true; enterManualMode(e.target); }, true);
     root.addEventListener('wheel', function (e) { enterManualMode(e.target); }, { capture: true, passive: true });
@@ -1186,9 +1420,61 @@
     window.addEventListener('pointercancel', function () { isPointerPressed = false; scheduleIdleResume(); });
 
     root.addEventListener('click', function (e) {
+      var themePick = e.target.closest('[data-theme-pick]');
+      if (themePick) {
+        applyAppTheme(themePick.getAttribute('data-theme-pick'));
+        closeThemePopovers();
+        return;
+      }
+
       var settingsBtn = e.target.closest('[data-rail-action="settings"]');
       if (settingsBtn) {
-        showToast(settingsBtn.getAttribute('data-rail-scope') === 'md' ? $.mdToast : $.wsToast, T('toastSettings'));
+        var pop = settingsBtn.getAttribute('data-rail-scope') === 'md' ? $.mdThemePopover : $.wsThemePopover;
+        var next = !pop.classList.contains('is-open');
+        closeThemePopovers();
+        pop.classList.toggle('is-open', next);
+        return;
+      }
+
+      if (!e.target.closest('.theme-popover')) closeThemePopovers();
+
+      var npAct = e.target.closest('[data-np-act]');
+      if (npAct) {
+        var sc = npAct.getAttribute('data-np-scope');
+        if (npAct.getAttribute('data-np-act') === 'translate') toggleNotepadTranslate(sc);
+        else saveNotepad(sc, true);
+        return;
+      }
+
+      var capToolBtn = e.target.closest('[data-cap-tool]');
+      if (capToolBtn) {
+        state.captureTool = capToolBtn.getAttribute('data-cap-tool');
+        syncCaptureToolButtons();
+        addSampleShape(state.captureTool);
+        return;
+      }
+
+      var capActBtn = e.target.closest('[data-cap-act]');
+      if (capActBtn) {
+        var ca = capActBtn.getAttribute('data-cap-act');
+        if (ca === 'undo' && state.captureShapes.length) {
+          state.captureRedo.push(state.captureShapes.pop());
+          renderCaptureShapes(state.captureShapes);
+        } else if (ca === 'redo' && state.captureRedo.length) {
+          state.captureShapes.push(state.captureRedo.pop());
+          renderCaptureShapes(state.captureShapes);
+        } else if (ca === 'save' || ca === 'done') {
+          commitCaptureToGallery();
+        } else if (ca === 'pin') {
+          $.snipMask.classList.remove('is-open');
+          state.activePins += 1;
+          navigateTab('pin', true);
+        } else if (ca === 'ocr') {
+          $.snipMask.classList.remove('is-open');
+          navigateTab('ocr', true);
+        } else if (ca === 'cancel') {
+          $.snipMask.classList.remove('is-open');
+        }
         return;
       }
 
@@ -1210,10 +1496,11 @@
         var cat = railBtn.getAttribute('data-rail-cat');
         if (railBtn.getAttribute('data-rail-scope') === 'ws') {
           state.category = cat;
-          renderGalleries(false);
         } else {
-          syncRailActive('md', cat);
+          state.mdCategory = cat;
+          if (cat === 'workspaces') { state.category = 'workspaces'; navigateTab('workspace', true); }
         }
+        renderGalleries(false);
         return;
       }
 
@@ -1233,7 +1520,7 @@
         e.stopPropagation();
         var act = cardAct.getAttribute('data-card-act'), cid = cardAct.getAttribute('data-id');
         if (act === 'copy') showToast($.wsToast, T('toastCopied'));
-        else if (act === 'pin') { state.activePins += 1; showToast($.wsToast, T('toastPinned')); }
+        else if (act === 'pin') { state.activePins += 1; showToast($.wsToast, T('toastPinned')); navigateTab('pin', true); }
         else if (act === 'delete') { state.items = state.items.filter(function (x) { return x.id !== cid; }); showToast($.wsToast, T('toastDeleted')); }
         renderGalleries(false);
         return;
@@ -1261,6 +1548,7 @@
         if (ocrDragSelecting) { ocrDragSelecting = false; return; }
         var bid = ocrBlock.getAttribute('data-ocr-block');
         state.ocrSelected[bid] = !state.ocrSelected[bid];
+        if (!OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; })) state.ocrPopOpen = false;
         renderOcrBlocks();
       }
     });
@@ -1282,6 +1570,7 @@
     });
 
     $.wsNewNoteBtn.addEventListener('click', function () {
+      state.wsNpTranslated = false;
       $.wsNpTitleInput.value = T('wsNpTitle');
       $.wsNpTextarea.value = T('wsNpBase');
       syncNotepadStatus($.wsNpTextarea, $.wsNpStatus);
@@ -1290,37 +1579,21 @@
     });
     $.wsNpTextarea.addEventListener('input', function () { syncNotepadStatus($.wsNpTextarea, $.wsNpStatus); });
     $.wsNpCloseBtn.addEventListener('click', function () { $.wsQuickNotepad.classList.remove('is-open'); $.wsNpTextarea.blur(); scheduleIdleResume(); });
-    $.wsNpSaveBtn.addEventListener('click', function () {
-      var text = $.wsNpTextarea.value.trim();
-      if (!text) return;
-      var isMd = text.length >= 350;
-      var title = $.wsNpTitleInput.value.trim() || (isMd ? 'note-spec.md' : T('noteBadge'));
-      if (isMd && title.slice(-3).toLowerCase() !== '.md') title += '.md';
-      state.items.unshift({ id: 'wsnote-' + Date.now(), kind: isMd ? 'doc' : 'note', titleZh: title, titleEn: title, textZh: text, textEn: text, chars: text.length });
-      $.wsQuickNotepad.classList.remove('is-open');
-      $.wsNpTextarea.blur();
-      if (state.category === 'workspaces') state.category = 'all';
-      renderGalleries(true);
-      showToast($.wsToast, isMd ? T('toastSavedMd') : T('toastSavedNote'));
-      scheduleIdleResume();
-    });
+    $.wsNpSaveBtn.addEventListener('click', function () { saveNotepad('ws', false); });
 
     $.wsSearchInput.addEventListener('input', function () { state.search = $.wsSearchInput.value; renderGalleries(false); });
     $.mdSearchInput.addEventListener('input', function () { renderGalleries(false); });
 
-    function redrawManualCapture() {
-      $.captureSvg.innerHTML = state.captureShapes.map(function (s) {
-        return s.type === 'rect'
-          ? '<rect x="' + s.x + '" y="' + s.y + '" width="' + s.w + '" height="' + s.h + '" rx="4" fill="rgba(248,113,113,0.06)" stroke="#f87171" stroke-width="2.2"/>'
-          : '<line x1="' + s.x1 + '" y1="' + s.y1 + '" x2="' + s.x2 + '" y2="' + s.y2 + '" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/>';
-      }).join('');
-    }
     $.wsCaptureBtn.addEventListener('click', function () {
+      state.captureTool = 'rect';
       state.captureShapes = [{ type: 'rect', x: 78, y: 62, w: 218, h: 120 }];
+      state.captureRedo = [];
+      syncCaptureToolButtons();
       $.captureSel.style.left = '360px'; $.captureSel.style.top = '174px'; $.captureSel.style.width = '520px'; $.captureSel.style.height = '296px';
       $.captureDim.textContent = '520 × 296 px';
+      $.captureSvg.setAttribute('viewBox', '0 0 520 296');
       $.captureToolbar.style.opacity = '1';
-      redrawManualCapture();
+      renderCaptureShapes(state.captureShapes);
       $.snipMask.classList.add('is-open');
     });
     $.snipMask.addEventListener('pointerdown', function (e) {
@@ -1342,29 +1615,12 @@
       $.captureSvg.setAttribute('viewBox', '0 0 ' + Math.round(w) + ' ' + Math.round(h));
     });
     $.snipMask.addEventListener('pointerup', function () { manualCaptureDrag = null; });
-    $.capRectBtn.addEventListener('click', function () {
-      $.capRectBtn.classList.add('is-active'); $.capArrowBtn.classList.remove('is-active');
-      state.captureShapes.push({ type: 'rect', x: 54 + state.captureShapes.length * 22, y: 56 + state.captureShapes.length * 14, w: 170, h: 92 });
-      redrawManualCapture();
-    });
-    $.capArrowBtn.addEventListener('click', function () {
-      $.capArrowBtn.classList.add('is-active'); $.capRectBtn.classList.remove('is-active');
-      state.captureShapes.push({ type: 'arrow', x1: 400, y1: 215, x2: 290, y2: 135 });
-      redrawManualCapture();
-    });
-    $.capCancelBtn.addEventListener('click', function () { $.snipMask.classList.remove('is-open'); });
-    $.capDoneBtn.addEventListener('click', function () {
-      $.snipMask.classList.remove('is-open');
-      if (state.category === 'workspaces') state.category = 'all';
-      state.items.unshift({ id: 'cap-' + Date.now(), kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'capture-' + (state.items.length + 1) + '.png', titleEn: 'capture-' + (state.items.length + 1) + '.png' });
-      renderGalleries(true);
-      showToast($.wsToast, T('toastCaptured'));
-    });
 
     $.mdNewNoteBtn.addEventListener('click', function () {
       var open = $.darkNotepad.style.display === 'flex';
       $.darkNotepad.style.display = open ? 'none' : 'flex';
       if (!open) {
+        state.mdNpTranslated = false;
         $.darkNotepad.style.opacity = '1';
         if (!$.npTextarea.value.trim()) $.npTextarea.value = NP_BASE[state.lang];
         syncNotepadStatus($.npTextarea, $.npStatus);
@@ -1373,19 +1629,7 @@
     });
     $.npCloseBtn.addEventListener('click', function () { $.darkNotepad.style.display = 'none'; $.npTextarea.blur(); scheduleIdleResume(); });
     $.npTextarea.addEventListener('input', function () { syncNotepadStatus($.npTextarea, $.npStatus); });
-    $.npSaveBtn.addEventListener('click', function () {
-      var text = $.npTextarea.value.trim();
-      if (!text) return;
-      var isMd = text.length >= 350;
-      var title = $.npTitleInput.value.trim() || (isMd ? 'note-spec.md' : T('noteBadge'));
-      if (isMd && title.slice(-3).toLowerCase() !== '.md') title += '.md';
-      state.items.unshift({ id: 'note-' + Date.now(), kind: isMd ? 'doc' : 'note', titleZh: title, titleEn: title, textZh: text, textEn: text, chars: text.length });
-      $.darkNotepad.style.display = 'none';
-      $.npTextarea.blur();
-      renderGalleries(true);
-      showToast($.mdToast, isMd ? T('toastSavedMd') : T('toastSavedNote'));
-      scheduleIdleResume();
-    });
+    $.npSaveBtn.addEventListener('click', function () { saveNotepad('md', false); });
 
     $.mdGrid.addEventListener('pointerdown', function (e) {
       var cardEl = e.target.closest('.app-card');
@@ -1415,6 +1659,69 @@
       window.addEventListener('pointerup', onUp);
     });
 
+    /* Draggable OCR Selection Translation Popover */
+    $.ocrPopDragHandle.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      var pt = clientToStage(e.clientX, e.clientY);
+      manualOcrPopDrag = { startX: pt.x, startY: pt.y, origX: state.ocrPopPos.x, origY: state.ocrPopPos.y };
+      e.preventDefault();
+    });
+
+    function cycleLang(current, other) {
+      var idx = OCR_LANGS.findIndex(function (l) { return l.code === current; });
+      for (var step = 1; step <= OCR_LANGS.length; step++) {
+        var cand = OCR_LANGS[(idx + step) % OCR_LANGS.length].code;
+        if (cand !== other) return cand;
+      }
+      return current;
+    }
+
+    $.ocrPopSrcBtn.addEventListener('click', function () {
+      state.ocrSrcLang = cycleLang(state.ocrSrcLang, state.ocrTgtLang);
+      $.ocrPopEditor.value = getTranslatedTextForBlocks(getSelectedOcrBlocks(), state.ocrTgtLang);
+      syncOcrPopoverUi();
+    });
+    $.ocrPopTgtBtn.addEventListener('click', function () {
+      state.ocrTgtLang = cycleLang(state.ocrTgtLang, state.ocrSrcLang);
+      $.ocrPopEditor.value = getTranslatedTextForBlocks(getSelectedOcrBlocks(), state.ocrTgtLang);
+      syncOcrPopoverUi();
+    });
+    $.ocrPopSwapBtn.addEventListener('click', function () {
+      var tmp = state.ocrSrcLang;
+      state.ocrSrcLang = state.ocrTgtLang;
+      state.ocrTgtLang = tmp;
+      $.ocrPopEditor.value = getTranslatedTextForBlocks(getSelectedOcrBlocks(), state.ocrTgtLang);
+      syncOcrPopoverUi();
+    });
+    $.ocrPopCloseBtn.addEventListener('click', function () {
+      state.ocrPopOpen = false;
+      syncOcrPopoverUi();
+    });
+    $.ocrPopCopyBtn.addEventListener('click', function () {
+      var txt = $.ocrPopEditor.value;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      var orig = $.ocrPopCopyBtn.textContent;
+      $.ocrPopCopyBtn.textContent = orig + ' ✓';
+      setTimeout(function () { $.ocrPopCopyBtn.textContent = T('ocrPopCopy'); }, 1200);
+    });
+    $.ocrPopOverlayBtn.addEventListener('click', function () {
+      var blocks = getSelectedOcrBlocks();
+      var parts = $.ocrPopEditor.value.split(/\n{2,}/);
+      blocks.forEach(function (b, idx) {
+        state.ocrOverrides[b.id] = parts[idx] || (idx === 0 ? $.ocrPopEditor.value : b[state.ocrTgtLang] || b.zh);
+      });
+      state.ocrPopOpen = false;
+      renderOcrBlocks();
+    });
+    $.ocrPopToNoteBtn.addEventListener('click', function () {
+      var text = $.ocrPopEditor.value.trim();
+      if (!text) return;
+      state.items.unshift({ id: 'ocr-' + Date.now(), kind: text.length >= 350 ? 'doc' : 'note', titleZh: 'OCR 译文摘录', titleEn: 'OCR Translation Note', textZh: text, textEn: text, chars: text.length });
+      renderGalleries(true);
+      $.ocrPopToNoteBtn.textContent = T('ocrSaved');
+      setTimeout(function () { $.ocrPopToNoteBtn.textContent = T('ocrPopToNote'); }, 1200);
+    });
+
     window.addEventListener('pointermove', function (e) {
       if (manualDrag) {
         var pt = clientToStage(e.clientX, e.clientY);
@@ -1434,11 +1741,18 @@
           scheduleIdleResume();
         }
       }
+      if (manualOcrPopDrag) {
+        var oPt = clientToStage(e.clientX, e.clientY);
+        state.ocrPopPos.x = clamp(manualOcrPopDrag.origX + (oPt.x - manualOcrPopDrag.startX), 16, 396);
+        state.ocrPopPos.y = clamp(manualOcrPopDrag.origY + (oPt.y - manualOcrPopDrag.startY), 16, 268);
+        syncOcrPopoverUi();
+        scheduleIdleResume();
+      }
       if (manualPinDrag) {
         var pPt = clientToStage(e.clientX, e.clientY);
         state.pinPos.x = clamp(pPt.x - manualPinDrag.offX, 24, 1040);
         state.pinPos.y = clamp(pPt.y - manualPinDrag.offY, 24, 560);
-        $.dockGlowBar.style.opacity = state.pinPos.x + 444 >= 1228 ? '1' : '0';
+        $.dockGlowBar.style.opacity = state.pinPos.x + 444 * state.pinScale >= 1228 ? '1' : '0';
         syncPinManualVisual();
         scheduleIdleResume();
       }
@@ -1466,10 +1780,11 @@
           }
         }
       }
+      if (manualOcrPopDrag) manualOcrPopDrag = null;
       if (manualPinDrag) {
         manualPinDrag = null;
         $.dockGlowBar.style.opacity = '0';
-        if (state.pinPos.x + 444 >= 1228) { state.pinDocked = true; state.pinHoverPop = false; }
+        if (state.pinPos.x + 444 * state.pinScale >= 1228) { state.pinDocked = true; state.pinHoverPop = false; }
         syncPinManualVisual();
       }
       if (wasPressed && state.manual) scheduleIdleResume();
@@ -1481,48 +1796,57 @@
 
     function getSelectedOcrText() {
       var list = OCR_BLOCKS.filter(function (b) { return state.ocrSelected[b.id]; });
-      return (list.length ? list : OCR_BLOCKS).map(function (b) { return state.ocrTranslated ? b.zh : b.en; }).join('\n\n');
+      return (list.length ? list : OCR_BLOCKS).map(function (b) {
+        return state.ocrOverrides[b.id] || (state.ocrTranslated ? b[state.ocrTgtLang] || b.zh : b.en);
+      }).join('\n\n');
     }
-    function copyOcr(btn) {
+    function copyOcr(btn, labelKey) {
       if (navigator.clipboard) navigator.clipboard.writeText(getSelectedOcrText()).catch(function () {});
-      var orig = btn.textContent;
       btn.textContent = T('ocrCopied');
-      setTimeout(function () { btn.textContent = orig; }, 1200);
+      setTimeout(function () { btn.textContent = T(labelKey); }, 1200);
     }
-    $.ocrCopyBtn.addEventListener('click', function () { copyOcr($.ocrCopyBtn); });
-    $.ocrBarCopyBtn.addEventListener('click', function () { copyOcr($.ocrBarCopyBtn); });
-
-    function toggleOcrTranslate() {
-      if (!OCR_BLOCKS.some(function (b) { return state.ocrSelected[b.id]; })) { state.ocrSelected.b1 = true; state.ocrSelected.b2 = true; }
+    $.ocrCopyBtn.addEventListener('click', function () { copyOcr($.ocrCopyBtn, 'ocrCopy'); });
+    $.ocrBarCopyBtn.addEventListener('click', function () { copyOcr($.ocrBarCopyBtn, 'ocrBarCopy'); });
+    $.ocrTranslateBtn.addEventListener('click', openOcrPopover);
+    $.ocrBarToggleBtn.addEventListener('click', function () {
+      state.ocrPopOpen = false;
+      state.ocrOverrides = {};
       state.ocrTranslated = !state.ocrTranslated;
       renderOcrBlocks();
-    }
-    $.ocrTranslateBtn.addEventListener('click', toggleOcrTranslate);
-    $.ocrBarToggleBtn.addEventListener('click', toggleOcrTranslate);
+    });
     $.ocrSaveNoteBtn.addEventListener('click', function () {
       var text = getSelectedOcrText();
       state.items.unshift({ id: 'ocr-' + Date.now(), kind: text.length >= 350 ? 'doc' : 'note', titleZh: state.ocrTranslated ? 'OCR 译文摘录' : 'OCR 识文摘录', titleEn: 'OCR Extract Note', textZh: text, textEn: text, chars: text.length });
       renderGalleries(true);
-      var orig = $.ocrSaveNoteBtn.textContent;
-      $.ocrSaveNoteBtn.textContent = T('ocrCopied');
-      setTimeout(function () { $.ocrSaveNoteBtn.textContent = orig; }, 1200);
+      $.ocrSaveNoteBtn.textContent = T('ocrSaved');
+      setTimeout(function () { $.ocrSaveNoteBtn.textContent = T('ocrSaveNote'); }, 1200);
     });
-    $.ocrBarClearBtn.addEventListener('click', function () { state.ocrSelected = { b1: false, b2: false, b3: false }; state.ocrTranslated = false; renderOcrBlocks(); });
+    $.ocrBarClearBtn.addEventListener('click', function () {
+      state.ocrSelected = { b1: false, b2: false, b3: false };
+      state.ocrTranslated = false;
+      state.ocrPopOpen = false;
+      state.ocrOverrides = {};
+      renderOcrBlocks();
+    });
 
+    /* Desktop Pin: Drag + Direct Wheel Zoom + Shift+Wheel 5% Opacity */
     $.pinCard.addEventListener('pointerdown', function (e) {
-      if (e.target === $.pinOpacitySlider) return;
       var pt = clientToStage(e.clientX, e.clientY);
       manualPinDrag = { offX: pt.x - state.pinPos.x, offY: pt.y - state.pinPos.y };
     });
     $.pinCard.addEventListener('wheel', function (e) {
       e.preventDefault();
-      state.pinOpacity = clamp(Math.round((state.pinOpacity + (e.deltaY > 0 ? -0.05 : 0.05)) * 20) / 20, 0.15, 1.0);
+      if (e.shiftKey) {
+        state.pinOpacity = clamp(Math.round((state.pinOpacity + (e.deltaY > 0 ? -0.05 : 0.05)) * 20) / 20, 0.15, 1.0);
+      } else {
+        state.pinScale = clamp(state.pinScale * (e.deltaY > 0 ? (1 / 1.1) : 1.1), 0.65, 1.45);
+      }
       syncPinManualVisual();
     }, { passive: false });
-    $.pinOpacitySlider.addEventListener('input', function () { state.pinOpacity = clamp(Number($.pinOpacitySlider.value) / 100, 0.15, 1.0); syncPinManualVisual(); });
-    $.dockCapsule.addEventListener('pointerenter', function () { if (state.manual && state.pinDocked) { state.pinHoverPop = true; syncPinManualVisual(); } });
-    $.dockCapsule.addEventListener('pointerleave', function () { if (state.manual && state.pinDocked) { state.pinHoverPop = false; syncPinManualVisual(); } });
-    $.dockCapsule.addEventListener('click', function () { state.pinDocked = false; state.pinHoverPop = false; state.pinPos = { x: 420, y: 180 }; syncPinManualVisual(); });
+    $.dockCapsule.addEventListener('pointerenter', function () { if (state.pinDocked) { state.pinHoverPop = true; syncPinManualVisual(); } });
+    $.dockCapsule.addEventListener('pointerleave', function () { if (state.pinDocked) { state.pinHoverPop = false; syncPinManualVisual(); } });
+    $.dockCapsule.addEventListener('click', function () { state.pinDocked = false; state.pinHoverPop = false; state.pinScale = 1.0; state.pinOpacity = 1.0; state.pinPos = { x: 412, y: 180 }; syncPinManualVisual(); });
+    $.wsDockMini.addEventListener('click', function () { navigateTab('pin', true); });
   }
 
   function tick(ts) {
@@ -1542,21 +1866,17 @@
 
   function ensureRunning() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      if (state.tab === 'workspace') renderDirectorWorkspace(11.0);
+      if (state.tab === 'workspace') renderDirectorWorkspace(5.5);
       else if (state.tab === 'md') renderDirectorMd(5.2);
-      else if (state.tab === 'ocr') renderDirectorOcr(5.6);
-      else renderDirectorPin(3.4);
+      else if (state.tab === 'ocr') renderDirectorOcr(5.2);
+      else renderDirectorPin(3.2);
       return;
     }
     if (state.visible && rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); }
   }
 
   function switchTab(nextTab) {
-    if (!scenes[nextTab]) return;
-    state.tab = nextTab;
-    for (var k in scenes) scenes[k].classList.toggle('is-active', k === nextTab);
-    resumeDirector();
-    ensureRunning();
+    navigateTab(nextTab, false);
   }
 
   function setLanguage(lang) {
@@ -1564,9 +1884,10 @@
     if (root) syncStaticLabels();
   }
 
-  function mount(lang, initialTab) {
+  function mount(lang, initialTab, onTabSync) {
     root = document.getElementById('microDesktop');
     if (!root) return;
+    onTabSyncCb = typeof onTabSync === 'function' ? onTabSync : null;
     state.lang = lang === 'en' ? 'en' : 'zh';
     state.tab = initialTab || 'workspace';
     buildDom();
