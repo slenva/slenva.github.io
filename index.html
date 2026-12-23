@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v2">
 </head>
 <body>
   <div class="page-ambient" aria-hidden="true"></div>
@@ -29,8 +29,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#features" data-zh="特性" data-en="Features">特性</a>
         <a href="#themes" data-zh="主题" data-en="Themes">主题</a>
+        <a href="#playground" data-zh="体验" data-en="Playground">体验</a>
+        <a href="#features" data-zh="特性" data-en="Features">特性</a>
         <a href="#privacy" data-zh="隐私" data-en="Privacy">隐私</a>
         <a href="#support" data-zh="支持" data-en="Support">支持</a>
       </nav>
@@ -62,8 +63,9 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <div class="mobile-drawer-links">
-        <a href="#features" data-zh="特性" data-en="Features">特性</a>
         <a href="#themes" data-zh="主题" data-en="Themes">主题</a>
+        <a href="#playground" data-zh="交互沙盘" data-en="Playground">交互沙盘</a>
+        <a href="#features" data-zh="特性" data-en="Features">特性</a>
         <a href="#privacy" data-zh="隐私" data-en="Privacy">隐私</a>
         <a href="#support" data-zh="支持" data-en="Support">支持</a>
         <a href="https://github.com/slenva/slenva.github.io/releases/download/v0.4.1/Slenva-0.4.1-win-x64-Setup.exe" data-zh="Windows 11 下载 (.exe)" data-en="Download for Windows 11 (.exe)">Windows 11 下载 (.exe)</a>
@@ -109,39 +111,88 @@
           </a>
         </div>
 
-        <p class="hero-note"
-           data-zh="Windows 11 (x64) · v0.4.1 · 免费 · 首次运行如遇 SmartScreen 提示请点「更多信息 → 仍要运行」"
-           data-en="Windows 11 (x64) · v0.4.1 · Free · If SmartScreen appears on first launch, click &quot;More info → Run anyway&quot;">Windows 11 (x64) · v0.4.1 · 免费 · 首次运行如遇 SmartScreen 提示请点「更多信息 → 仍要运行」</p>
+        <div class="hero-meta-row">
+          <p class="hero-note"
+             data-zh="Windows 11 (x64) · v0.4.1 · 免费 · 首次运行如遇 SmartScreen 提示请点「更多信息 → 仍要运行」"
+             data-en="Windows 11 (x64) · v0.4.1 · Free · If SmartScreen appears on first launch, click &quot;More info → Run anyway&quot;">Windows 11 (x64) · v0.4.1 · 免费 · 首次运行如遇 SmartScreen 提示请点「更多信息 → 仍要运行」</p>
 
-        <div class="hero-stage">
-          <div class="stage-frame">
-            <button type="button"
-                    class="zoom-trigger"
-                    style="border: 0;"
-                    data-lightbox-src="assets/05-dashboard-dark.webp"
-                    data-lightbox-zh="Slenva 夜间模式工作台 · 截图、图钉与便签统一画廊"
-                    data-lightbox-en="Slenva Dark Dashboard · Unified gallery for captures, pins, and notes"
-                    data-aria-zh="放大查看夜间模式工作台"
-                    data-aria-en="Inspect dark dashboard screenshot"
-                    aria-label="放大查看夜间模式工作台">
-              <img src="assets/05-dashboard-dark.webp" alt="Slenva Dark Mode Workspace" width="1920" height="1080" fetchpriority="high">
-              <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
-            </button>
+          <button type="button" id="hotkeyTrigger" class="hotkey-trigger">
+            <span class="kbd">Ctrl</span>
+            <span>+</span>
+            <span class="kbd">Alt</span>
+            <span>+</span>
+            <span class="kbd">A</span>
+            <span data-zh="按下或点击体验定格取景" data-en="Press or click to test shutter">按下或点击体验定格取景</span>
+          </button>
+        </div>
+
+        <!-- Precision Viewfinder Stage -->
+        <div id="heroStage" class="hero-stage">
+          <span class="vf-corner vf-tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+          <div class="vf-hud" aria-hidden="true">
+            <span class="vf-hud-status"><span class="vf-hud-dot"></span>1920 × 1080 · 100%</span>
+            <span>DWM Mica(2) · Win11 x64</span>
+          </div>
+
+          <div class="stage-frame spotlight-surface">
+            <div class="stage-media">
+              <div class="vf-flash-layer" aria-hidden="true"></div>
+              <div id="vfCaptureToast" class="vf-capture-toast" role="status" aria-live="polite"></div>
+              <button type="button"
+                      class="zoom-trigger"
+                      style="border: 0;"
+                      data-lightbox-src="assets/05-dashboard-dark.webp"
+                      data-lightbox-zh="Slenva 夜间模式工作台 · 截图、图钉与便签统一画廊"
+                      data-lightbox-en="Slenva Dark Dashboard · Unified gallery for captures, pins, and notes"
+                      data-aria-zh="放大查看夜间模式工作台"
+                      data-aria-en="Inspect dark dashboard screenshot"
+                      aria-label="放大查看夜间模式工作台">
+                <img src="assets/05-dashboard-dark.webp" alt="Slenva Dark Mode Workspace" width="1920" height="1080" fetchpriority="high">
+                <span class="zoom-hint" data-zh="点击放大" data-en="Zoom">点击放大</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Theme Switch -->
+    <!-- Engineering Spec Strip -->
+    <div class="spec-strip" aria-label="Performance and Privacy Specs">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="spec-val">14 ms</span>
+            <span class="spec-lbl" data-zh="截屏启动" data-en="Capture launch">截屏启动</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">112 ms</span>
+            <span class="spec-lbl" data-zh="离线 PP-OCRv5" data-en="Offline PP-OCRv5">离线 PP-OCRv5</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">PNG + MD</span>
+            <span class="spec-lbl" data-zh="开放本地格式" data-en="Open local files">开放本地格式</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val" data-zh="0 账号 · 0 遥测" data-en="0 Accounts · 0 Telemetry">0 账号 · 0 遥测</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Way Interactive Theme Switch (Defaults to Default Frosted Light for Hero Contrast) -->
     <section id="themes" class="section">
       <div class="container">
         <div class="section-header centered">
           <h2 class="section-title"
-              data-zh="原生 Windows 11 质感，三套主题随心切换"
-              data-en="Native Windows 11 craft, three distinct themes">原生 Windows 11 质感，三套主题随心切换</h2>
+              data-zh="原生 Windows 11 质感"
+              data-en="Native Windows 11 craft">原生 Windows 11 质感</h2>
           <p class="section-desc"
-             data-zh="遵循 Windows 11 Mica(2) 原生背景材质与精密边缘高光，内置默认浅色玻璃、极简纯白与夜间三套主题，一键实时切换。"
-             data-en="Built on native Windows 11 Mica(2) backdrop with crisp 1px rim highlights. Switch instantaneously between Default Frosted, Pure White Minimal, and Dark themes.">遵循 Windows 11 Mica(2) 原生背景材质与精密边缘高光，内置默认浅色玻璃、极简纯白与夜间三套主题，一键实时切换。</p>
+             data-zh="内置默认浅色玻璃、极简纯白与夜间三套 Mica(2) 主题，一键实时切换，融入桌面而不抢戏。"
+             data-en="Switch in one click between Default Frosted, Pure White Minimal, and Dark Mica(2) themes tailored to Windows 11.">内置默认浅色玻璃、极简纯白与夜间三套 Mica(2) 主题，一键实时切换，融入桌面而不抢戏。</p>
         </div>
 
         <div class="theme-controls">
@@ -171,13 +222,13 @@
         </div>
 
         <div class="theme-stage">
-          <div class="stage-frame">
+          <div class="stage-frame spotlight-surface">
             <div class="theme-viewport">
               <img class="theme-slide is-visible"
                    data-theme-slide="default"
                    src="assets/01-dashboard-light.webp"
                    alt="Slenva Default Frosted Glass Theme"
-                   width="1920" height="1080" loading="lazy">
+                   width="1920" height="1080" loading="eager">
               <img class="theme-slide"
                    data-theme-slide="pure-light"
                    src="assets/07-dashboard-pure-light.webp"
@@ -204,7 +255,82 @@
       </div>
     </section>
 
-    <!-- Core Capabilities Bento Grid -->
+    <!-- Interactive Mini Sandbox: Desktop Pin + Live Text OCR & In-Place Translation -->
+    <section id="playground" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"
+              data-zh="无需下载，3 秒体感图钉与实况识文"
+              data-en="Try desktop pins &amp; Live Text right here">无需下载，3 秒体感图钉与实况识文</h2>
+          <p class="section-desc"
+             data-zh="拖住下方图钉顶栏自由移动（靠右可贴边收纳），调节透明度，或直接划选卡片里的英文体验原位贴面翻译。"
+             data-en="Drag the pin by its header (snap to the right edge to dock), adjust opacity, or select the text inside to test Live Text &amp; in-place translation.">拖住下方图钉顶栏自由移动（靠右可贴边收纳），调节透明度，或直接划选卡片里的英文体验原位贴面翻译。</p>
+        </div>
+
+        <div class="sandbox-stage spotlight-surface">
+          <div class="sandbox-toolbar">
+            <div class="sandbox-toolbar-hints">
+              <span data-zh="⋮⋮ 拖拽顶栏移动 / 贴右吸附" data-en="⋮⋮ Drag header / dock right">⋮⋮ 拖拽顶栏移动 / 贴右吸附</span>
+              <span data-zh="◐ 滑块或顶栏滚轮调透明度" data-en="◐ Slider or header scroll for opacity">◐ 滑块或顶栏滚轮调透明度</span>
+              <span data-zh="A 划选文字呼出识文胶囊" data-en="A Select text for Live Text pill">A 划选文字呼出识文胶囊</span>
+            </div>
+            <button type="button" id="sandboxResetBtn" class="sandbox-reset-btn" data-zh="重置沙盘" data-en="Reset">重置沙盘</button>
+          </div>
+
+          <div id="sandboxCanvas" class="sandbox-canvas">
+            <div id="sandboxDockZone" class="sandbox-dock-zone" aria-hidden="true">
+              <span data-zh="松手贴边收纳" data-en="Release to dock">松手贴边收纳</span>
+            </div>
+
+            <button type="button" id="sandboxDockPill" class="sandbox-dock-pill">
+              <span class="pin-status-dot" aria-hidden="true"></span>
+              <span data-zh="已收纳图钉 · 点击展开" data-en="Docked Pin · Restore">已收纳图钉 · 点击展开</span>
+            </button>
+
+            <div id="sandboxPin" class="sandbox-pin">
+              <div id="sandboxPinHeader" class="pin-header">
+                <div class="pin-title-wrap">
+                  <span class="pin-status-dot" aria-hidden="true"></span>
+                  <span data-zh="桌面置顶图钉 · Live Text" data-en="Desktop Pin · Live Text">桌面置顶图钉 · Live Text</span>
+                </div>
+
+                <label class="pin-opacity-ctrl">
+                  <span data-zh="透明度" data-en="Opacity">透明度</span>
+                  <input id="sandboxOpacitySlider" class="pin-opacity-slider" type="range" min="40" max="100" value="100" aria-label="Pin Opacity">
+                  <span id="sandboxOpacityVal">100%</span>
+                </label>
+              </div>
+
+              <div class="pin-body">
+                <div id="sandboxCapsule" class="sandbox-capsule" role="toolbar" aria-label="Live Text Actions">
+                  <button type="button" id="sandboxCopyBtn" class="capsule-btn" data-zh="复制" data-en="Copy">复制</button>
+                  <span class="capsule-sep" aria-hidden="true"></span>
+                  <button type="button" id="sandboxTransBtn" class="capsule-btn is-accent" data-zh="贴面翻译" data-en="Translate">贴面翻译</button>
+                  <span class="capsule-sep" aria-hidden="true"></span>
+                  <button type="button" id="sandboxNoteBtn" class="capsule-btn" data-zh="存为便签" data-en="Save as Note">存为便签</button>
+                </div>
+
+                <div class="pin-ocr-header">
+                  <span class="pin-ocr-label">PP-OCRv5 · LIVE TEXT LAYER</span>
+                  <button type="button" id="sandboxDemoSelectBtn" class="pin-select-demo-btn" data-zh="一键划选演示" data-en="Select demo text">一键划选演示</button>
+                </div>
+
+                <p id="sandboxOcrText" class="pin-ocr-text">Capture everything on screen, keep your fleeting thoughts. Built-in PP-OCRv5 runs 100% locally offline — select text directly on any pinned image and translate in place.</p>
+
+                <div class="pin-footer-bar">
+                  <span data-zh="划选或点击上方正文即可呼出悬浮操作胶囊" data-en="Select or click the text above to reveal the floating capsule">划选或点击上方正文即可呼出悬浮操作胶囊</span>
+                  <span style="font-family: var(--font-mono);">PP-OCRv5</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="sandboxNoteToast" class="sandbox-note-toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Bento Grid (Unified 2x2 Equal 16:9) -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-header">
@@ -217,8 +343,7 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Card 1 -->
-          <article class="bento-card">
+          <article class="bento-card spotlight-surface">
             <div class="bento-body">
               <h3 class="bento-title"
                   data-zh="区域捕获与纯矢量标注"
@@ -242,8 +367,7 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="bento-card">
+          <article class="bento-card spotlight-surface">
             <div class="bento-body">
               <h3 class="bento-title"
                   data-zh="桌面图钉与进程内离线识文"
@@ -267,8 +391,7 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="bento-card">
+          <article class="bento-card spotlight-surface">
             <div class="bento-body">
               <h3 class="bento-title"
                   data-zh="Fluent 便签与 Markdown 协同"
@@ -292,8 +415,7 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
-          <article class="bento-card">
+          <article class="bento-card spotlight-surface">
             <div class="bento-body">
               <h3 class="bento-title"
                   data-zh="按需多语种模型与隐私透明"
@@ -440,6 +562,6 @@
     </div>
   </div>
 
-  <script src="assets/site.js"></script>
+  <script src="assets/site.js?v=0.4.1-v2"></script>
 </body>
 </html>

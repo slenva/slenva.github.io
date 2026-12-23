@@ -14,6 +14,7 @@
 
   var currentLang = detectInitialLang();
   var currentTheme = 'default';
+  var sandboxTranslated = false;
 
   function applyLanguage(lang) {
     currentLang = lang === 'en' ? 'en' : 'zh';
@@ -55,6 +56,7 @@
     }
 
     updateThemeCaption();
+    syncSandboxTranslationLabels();
   }
 
   function updateThemeCaption() {
@@ -63,6 +65,16 @@
     var key = 'data-' + currentTheme + '-' + currentLang;
     var val = caption.getAttribute(key);
     if (val) caption.textContent = val;
+  }
+
+  function syncSandboxTranslationLabels() {
+    var transBtn = document.getElementById('sandboxTransBtn');
+    if (!transBtn) return;
+    if (sandboxTranslated) {
+      transBtn.textContent = currentLang === 'en' ? 'Show Original' : '查看原文';
+    } else {
+      transBtn.textContent = currentLang === 'en' ? 'Translate' : '贴面翻译';
+    }
   }
 
   function initLanguageToggle() {
@@ -102,6 +114,61 @@
     }
   }
 
+  function initSpotlightSurfaces() {
+    var surfaces = document.querySelectorAll('.spotlight-surface');
+    for (var i = 0; i < surfaces.length; i++) {
+      (function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      })(surfaces[i]);
+    }
+  }
+
+  function initCaptureHotkeyEasterEgg() {
+    var stage = document.getElementById('heroStage');
+    var triggerBtn = document.getElementById('hotkeyTrigger');
+    var toast = document.getElementById('vfCaptureToast');
+    if (!stage) return;
+    var flashTimer = null;
+    var toastTimer = null;
+
+    function fireShutter() {
+      stage.classList.remove('is-capturing');
+      void stage.offsetWidth;
+      stage.classList.add('is-capturing');
+
+      if (toast) {
+        toast.textContent = currentLang === 'en'
+          ? '✓ Captured region · 1920 × 1080 (Ready to Pin / OCR)'
+          : '✓ 已定格取景选区 · 1920 × 1080（可置顶或识文）';
+        toast.classList.add('is-shown');
+      }
+
+      clearTimeout(flashTimer);
+      clearTimeout(toastTimer);
+      flashTimer = setTimeout(function () {
+        stage.classList.remove('is-capturing');
+      }, 540);
+      toastTimer = setTimeout(function () {
+        if (toast) toast.classList.remove('is-shown');
+      }, 2100);
+    }
+
+    if (triggerBtn) {
+      triggerBtn.addEventListener('click', fireShutter);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
+        e.preventDefault();
+        fireShutter();
+      }
+    });
+  }
+
   function initThemeShowcase() {
     var seg = document.getElementById('themeSegmented');
     if (!seg) return;
@@ -131,6 +198,227 @@
     }
 
     selectTheme('default');
+  }
+
+  function initPinSandbox() {
+    var canvas = document.getElementById('sandboxCanvas');
+    var pin = document.getElementById('sandboxPin');
+    var header = document.getElementById('sandboxPinHeader');
+    var opacitySlider = document.getElementById('sandboxOpacitySlider');
+    var opacityVal = document.getElementById('sandboxOpacityVal');
+    var dockZone = document.getElementById('sandboxDockZone');
+    var dockPill = document.getElementById('sandboxDockPill');
+    var resetBtn = document.getElementById('sandboxResetBtn');
+    var ocrText = document.getElementById('sandboxOcrText');
+    var demoSelectBtn = document.getElementById('sandboxDemoSelectBtn');
+    var capsule = document.getElementById('sandboxCapsule');
+    var copyBtn = document.getElementById('sandboxCopyBtn');
+    var transBtn = document.getElementById('sandboxTransBtn');
+    var noteBtn = document.getElementById('sandboxNoteBtn');
+    var noteToast = document.getElementById('sandboxNoteToast');
+
+    if (!canvas || !pin || !header || !ocrText) return;
+
+    var EN_TEXT = 'Capture everything on screen, keep your fleeting thoughts. Built-in PP-OCRv5 runs 100% locally offline — select text directly on any pinned image and translate in place.';
+    var ZH_TEXT = '捕捉屏幕上的一切，留住碎片化的思考。内置 PP-OCRv5 纯本地离线运行——直接在任意桌面图钉上划选文字并原位贴面翻译。';
+
+    var posX = 0;
+    var posY = 48;
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var originX = 0;
+    var originY = 0;
+    var noteToastTimer = null;
+    var copyResetTimer = null;
+
+    function centerPin() {
+      var cw = canvas.clientWidth;
+      var pw = pin.offsetWidth || Math.min(560, cw - 32);
+      posX = Math.max(16, Math.round((cw - pw) / 2));
+      posY = 58;
+      pin.classList.remove('is-docked');
+      if (dockPill) dockPill.classList.remove('is-visible');
+      if (dockZone) dockZone.classList.remove('is-active');
+      applyTransform();
+    }
+
+    function applyTransform() {
+      pin.style.transform = 'translate3d(' + posX + 'px, ' + posY + 'px, 0)';
+    }
+
+    function clampPos(x, y) {
+      var cw = canvas.clientWidth;
+      var ch = canvas.clientHeight;
+      var pw = pin.offsetWidth;
+      var ph = pin.offsetHeight;
+      var maxX = Math.max(12, cw - pw - 12);
+      var maxY = Math.max(12, ch - ph - 12);
+      return {
+        x: Math.max(12, Math.min(x, maxX)),
+        y: Math.max(12, Math.min(y, maxY)),
+        nearRightEdge: x >= maxX - 24 && cw > pw + 60
+      };
+    }
+
+    function setOpacity(pct) {
+      var clamped = Math.max(40, Math.min(100, Math.round(pct)));
+      pin.style.opacity = String(clamped / 100);
+      if (opacitySlider) opacitySlider.value = String(clamped);
+      if (opacityVal) opacityVal.textContent = clamped + '%';
+    }
+
+    header.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('input, button')) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      originX = posX;
+      originY = posY;
+      pin.classList.add('is-dragging');
+      if (header.setPointerCapture) header.setPointerCapture(e.pointerId);
+    });
+
+    header.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var next = clampPos(originX + (e.clientX - dragStartX), originY + (e.clientY - dragStartY));
+      posX = next.x;
+      posY = next.y;
+      applyTransform();
+      if (dockZone) dockZone.classList.toggle('is-active', next.nearRightEdge);
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      pin.classList.remove('is-dragging');
+      if (dockZone && dockZone.classList.contains('is-active')) {
+        dockZone.classList.remove('is-active');
+        pin.classList.add('is-docked');
+        if (dockPill) dockPill.classList.add('is-visible');
+      }
+    }
+
+    header.addEventListener('pointerup', endDrag);
+    header.addEventListener('pointercancel', endDrag);
+
+    if (dockPill) {
+      dockPill.addEventListener('click', function () {
+        pin.classList.remove('is-docked');
+        dockPill.classList.remove('is-visible');
+        centerPin();
+      });
+    }
+
+    if (opacitySlider) {
+      opacitySlider.addEventListener('input', function () {
+        setOpacity(Number(opacitySlider.value));
+      });
+    }
+
+    header.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var cur = opacitySlider ? Number(opacitySlider.value) : 100;
+      var delta = e.deltaY < 0 ? 5 : -5;
+      setOpacity(cur + delta);
+    }, { passive: false });
+
+    function showCapsule() {
+      ocrText.classList.add('is-selected');
+      if (capsule) capsule.classList.add('is-visible');
+    }
+
+    function hideCapsule() {
+      ocrText.classList.remove('is-selected');
+      if (capsule) capsule.classList.remove('is-visible');
+    }
+
+    ocrText.addEventListener('mouseup', function () {
+      var sel = window.getSelection ? String(window.getSelection()).trim() : '';
+      if (sel.length > 0) {
+        showCapsule();
+      }
+    });
+
+    ocrText.addEventListener('click', function () {
+      var sel = window.getSelection ? String(window.getSelection()).trim() : '';
+      if (sel.length === 0 && capsule && !capsule.classList.contains('is-visible')) {
+        showCapsule();
+      }
+    });
+
+    if (demoSelectBtn) {
+      demoSelectBtn.addEventListener('click', function () {
+        showCapsule();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var sel = window.getSelection ? String(window.getSelection()).trim() : '';
+        var textToCopy = sel.length > 0 ? sel : ocrText.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textToCopy);
+          }
+        } catch (_) {}
+        copyBtn.classList.add('is-done');
+        copyBtn.textContent = currentLang === 'en' ? '✓ Copied' : '✓ 已复制';
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(function () {
+          copyBtn.classList.remove('is-done');
+          copyBtn.textContent = currentLang === 'en' ? 'Copy' : '复制';
+        }, 1600);
+      });
+    }
+
+    if (transBtn) {
+      transBtn.addEventListener('click', function () {
+        sandboxTranslated = !sandboxTranslated;
+        ocrText.textContent = sandboxTranslated ? ZH_TEXT : EN_TEXT;
+        ocrText.classList.toggle('is-translated', sandboxTranslated);
+        syncSandboxTranslationLabels();
+      });
+    }
+
+    if (noteBtn) {
+      noteBtn.addEventListener('click', function () {
+        if (!noteToast) return;
+        noteToast.textContent = currentLang === 'en'
+          ? '✓ Saved selection to local Markdown note · notes/live-text.md'
+          : '✓ 已存为本地 Markdown 便签 · notes/live-text.md';
+        noteToast.classList.add('is-visible');
+        clearTimeout(noteToastTimer);
+        noteToastTimer = setTimeout(function () {
+          noteToast.classList.remove('is-visible');
+        }, 2800);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        sandboxTranslated = false;
+        ocrText.textContent = EN_TEXT;
+        ocrText.classList.remove('is-translated');
+        syncSandboxTranslationLabels();
+        hideCapsule();
+        setOpacity(100);
+        centerPin();
+      });
+    }
+
+    window.addEventListener('resize', function () {
+      if (!pin.classList.contains('is-docked')) {
+        var clamped = clampPos(posX, posY);
+        posX = clamped.x;
+        posY = clamped.y;
+        applyTransform();
+      }
+    });
+
+    ocrText.textContent = EN_TEXT;
+    setOpacity(100);
+    centerPin();
   }
 
   function initLightbox() {
@@ -194,7 +482,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderScroll();
     initMobileMenu();
+    initSpotlightSurfaces();
+    initCaptureHotkeyEasterEgg();
     initThemeShowcase();
+    initPinSandbox();
     initLightbox();
     initLanguageToggle();
   });
