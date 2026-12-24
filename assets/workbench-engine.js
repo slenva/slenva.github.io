@@ -130,7 +130,7 @@
           '<span class="wb-note-badge">' + svgIcon(isMd ? ICONS.doc : ICONS.note, 10) + esc(isMd ? T('mdBadge') : T('noteBadge')) + '</span>' +
           '<span class="wb-note-chars">' + item.chars + ' ' + T('charsUnit') + '</span>' +
         '</div>' +
-        '<div class="wb-note-body">' + esc(text) + '</div>';
+        '<div class="wb-note-body"><div class="wb-note-clamp">' + esc(text) + '</div></div>';
     }
     return '<div class="wb-card" data-wb-card="' + item.id + '">' +
       '<div class="wb-card-box">' + body +

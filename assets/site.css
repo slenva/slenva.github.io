@@ -342,6 +342,20 @@ html[lang="en"] .hero-subtitle {
   transform: translate(-50%, 0);
 }
 
+.hero-app-badge,
+.hero-scroll-cue {
+  display: none;
+}
+
+.hero-version-meta {
+  margin: 15px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 450;
+  letter-spacing: 0.045em;
+  color: #666666;
+}
+
 /* Third Screen: Editorial Statement in Generous Whitespace */
 .statement-section {
   padding: 84px 0 64px;
@@ -670,35 +684,60 @@ html[lang="en"] .doc-title {
 
 @media (max-width: 899px) {
   .wrap-spatial {
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .hero-center-anchor {
     max-width: 100%;
-    padding: 0 18px;
+    padding: 0 22px;
+  }
+
+  .hero-app-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #141416;
+    border: 1px solid #303033;
+    border-top-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 18px 42px rgba(0, 0, 0, 0.82),
+      0 4px 12px rgba(0, 0, 0, 0.56);
+  }
+
+  .hero-app-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
-    margin-bottom: 10px;
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    margin-bottom: 11px;
   }
 
   .hero-subtitle {
-    font-size: 0.9375rem;
-    margin-bottom: 22px;
+    font-size: 0.94rem;
+    margin-bottom: 28px;
   }
 
   .hero-keycaps {
     width: 100%;
-    max-width: 356px;
+    max-width: 348px;
     gap: 10px;
   }
 
   .keycap-btn {
     flex: 1 1 0;
-    height: 42px;
+    height: 44px;
     padding: 0 12px;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     gap: 7px;
   }
 
@@ -706,8 +745,41 @@ html[lang="en"] .doc-title {
     display: none;
   }
 
+  .hero-version-meta {
+    margin-top: 18px;
+    font-size: 0.72rem;
+    color: #5e5e5e;
+  }
+
+  .hero-scroll-cue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+  }
+
+  .hero-scroll-cue span {
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.36);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.36);
+    transform: rotate(45deg);
+    animation: heroCueBreath 2.4s ease-in-out infinite;
+  }
+
+  @keyframes heroCueBreath {
+    0%, 100% { opacity: 0.28; transform: translateY(0) rotate(45deg); }
+    50% { opacity: 0.68; transform: translateY(4px) rotate(45deg); }
+  }
+
   .statement-section {
-    padding: 56px 0 42px;
+    padding: 58px 0 42px;
   }
 }
 

@@ -27,7 +27,7 @@
       aiDropMd: '松开挂载 Markdown 附件 (.md)', aiDropText: '松开直贴纯文本',
       aiPlaceholder: '输入消息，或保存上方长便签挂载 .md...',
       aiDemoPrompt: '按这份规范给出带抖动的重试实现',
-      aiDemoIntro: '已读取 api-retry-spec.md（464 字）：',
+      aiDemoIntroPrefix: '已读取 api-retry-spec.md（', aiDemoIntroSuffix: ' 字）：',
       aiManualReply: '已收到上下文，生成带 AbortSignal 的实现：',
       ocrHead: 'optics-poster-04.png', ocrMeta: 'PP-OCRv5',
       ocrCopy: '复制', ocrCopied: '已复制', ocrTranslate: '翻译', ocrSaveNote: '存为便签', ocrSaved: '已存便签',
@@ -48,7 +48,7 @@
       aiDropMd: 'Release to attach Markdown (.md)', aiDropText: 'Release to insert plain text',
       aiPlaceholder: 'Ask anything, or save the note above...',
       aiDemoPrompt: 'Implement jittered exponential backoff from this spec',
-      aiDemoIntro: 'Loaded api-retry-spec.md (464 chars):',
+      aiDemoIntroPrefix: 'Loaded api-retry-spec.md (', aiDemoIntroSuffix: ' chars):',
       aiManualReply: 'Context attached. AbortSignal-aware retry helper:',
       ocrHead: 'optics-poster-04.png', ocrMeta: 'PP-OCRv5',
       ocrCopy: 'Copy', ocrCopied: 'Copied', ocrTranslate: 'Translate', ocrSaveNote: 'Save Note', ocrSaved: 'Saved',
@@ -62,14 +62,15 @@
     }
   };
 
+  /* Authentic >=350-char specs so live .length matches displayed char counts 1:1 */
   var NP_BASE = {
-    zh: '# API 指数退避重试规范\n\n## 1. 退避算法与抖动\n- 初始延迟 200ms，逐次指数翻倍：200 → 400 → 800ms\n- 叠加随机抖动 Jitter ≤ 15%，避免高峰期雪崩\n\n## 2. 限流策略\n- 针对 429 / 503 优先遵循 Retry-After 秒数，上限 3 次',
-    en: '# API Exponential Backoff Spec\n\n## 1. Backoff & Jitter\n- Start at 200ms, double per retry: 200 -> 400 -> 800ms\n- Add random jitter <= 15% against thundering-herd spikes\n\n## 2. Rate Limit Policy\n- Honor Retry-After on HTTP 429 / 503 with max 3 retries'
+    zh: '# API 指数退避重试规范（网关核心链路）\n\n## 1. 退避算法与抖动窗口\n- 初始延迟设定为 200ms，失败后按 2 的幂次逐次翻倍：200ms → 400ms → 800ms，单次请求上限 3 次重试。\n- 每次等待叠加随机全抖动（Full Jitter ≤ 15%），打散上游故障恢复瞬间的同步重试风暴，避免热点接口雪崩。\n\n## 2. 限流响应与熔断保护\n- 捕获 HTTP 429 Too Many Requests 与 503 Service Unavailable 时，优先解析服务端返回的 Retry-After 秒数。\n- 连续 5 次触发上游超时后自动开启半开熔断窗口，输出分片延迟指标并快速降级返回缓存快照。',
+    en: '# API Backoff & Retry Spec\n\n## 1. Backoff & Full Jitter\n- Start at 200ms and double per retry: 200ms -> 400ms -> 800ms, capped at 3 attempts.\n- Apply <= 15% jitter per wait to prevent retry storms during recovery.\n\n## 2. Rate Limits\n- Honor server Retry-After headers on HTTP 429 / 503 before scheduling.'
   };
 
   var NP_EXTRA = {
-    zh: '\n- 透传 AbortSignal，客户端取消时立即中止重试链路',
-    en: '\n- Forward AbortSignal to cancel in-flight retries cleanly'
+    zh: '\n- 全链路透传 AbortSignal，客户端主动取消或页面关闭时立即中止挂起重试并释放底层连接。',
+    en: '\n- Forward AbortSignal across every attempt so canceled requests close sockets immediately.'
   };
 
   var AI_CODE =
@@ -121,7 +122,7 @@
   function createInitialItems() {
     return [
       { id: 'vis-pavilion', kind: 'image', src: 'assets/vis-pin-hero.webp', titleZh: 'pavilion-sunlight.png', titleEn: 'pavilion-sunlight.png' },
-      { id: 'api-spec', kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', textZh: '# API 指数退避重试规范\n- 初始延迟 200ms 逐次翻倍\n- 叠加 Jitter ≤ 15% 防并发雪崩', textEn: '# API Backoff Spec\n- Start 200ms, double per retry\n- Add Jitter <= 15% against spikes', chars: 464 },
+      { id: 'api-spec', kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', textZh: '# API 指数退避重试规范\n- 初始延迟 200ms 逐次翻倍\n- 叠加 Jitter ≤ 15% 防并发雪崩', textEn: '# API Backoff Spec\n- Start 200ms, double per retry\n- Add Jitter <= 15% against spikes', chars: 368 },
       { id: 'vis-industrial', kind: 'image', src: 'assets/vis-industrial.webp', titleZh: 'field-recorder.png', titleEn: 'field-recorder.png' },
       { id: 'vis-poster', kind: 'image', src: 'assets/vis-ocr-poster.webp', titleZh: 'optics-poster-04.png', titleEn: 'optics-poster-04.png' },
       { id: 'short-prompt', kind: 'note', titleZh: '精简 Prompt 片段', titleEn: 'Quick Prompt', textZh: '把重试函数改成支持 AbortSignal，遇到 429 优先按 Retry-After 等待。', textEn: 'Refactor retry helper for AbortSignal and honor HTTP 429 Retry-After.', chars: 82 },
@@ -608,8 +609,10 @@
     /* 0.0s - 7.4s: LEFT FLANK (Notepad saves >=350 chars -> transient .md card glides straight into AI Chat -> streams code) */
     var typeP = seg(t, 0.25, 1.85);
     var fullExtra = NP_EXTRA[state.lang];
-    $.spNpEditor.value = NP_BASE[state.lang] + fullExtra.slice(0, Math.floor(typeP * fullExtra.length));
-    $.spNpChars.textContent = Math.round(lerp(334, 464, typeP)) + ' ' + T('charsUnit');
+    var typedText = NP_BASE[state.lang] + fullExtra.slice(0, Math.floor(typeP * fullExtra.length));
+    var fullLen = (NP_BASE[state.lang] + fullExtra).trim().length;
+    $.spNpEditor.value = typedText;
+    $.spNpChars.textContent = typedText.trim().length + ' ' + T('charsUnit');
     $.spNpSaveBtn.classList.toggle('is-pressed', t >= 1.9 && t < 2.2);
 
     var flyingMd = t >= 2.2 && t < 3.85;
@@ -617,7 +620,7 @@
       var dp = easeOutQuint(seg(t, 2.2, 3.85));
       var sx = L.notepad.x + L.notepad.w * 0.52, sy = L.notepad.y + L.notepad.h - 22;
       var ex = L.ai.x + L.ai.w * 0.5, ey = L.ai.y + L.ai.h - 42;
-      $.spDragGhost.innerHTML = '<div style="font-size:9.5px;color:#b0b0b0;font-family:var(--font-mono);">Markdown · 464 ' + T('charsUnit') + '</div><div style="font-size:11px;font-weight:560;">api-retry-spec.md</div>';
+      $.spDragGhost.innerHTML = '<div style="font-size:9.5px;color:#b0b0b0;font-family:var(--font-mono);">Markdown · ' + fullLen + ' ' + T('charsUnit') + '</div><div style="font-size:11px;font-weight:560;">api-retry-spec.md</div>';
       $.spDragGhost.style.opacity = String(dp < 0.12 ? dp / 0.12 : (dp > 0.9 ? (1 - dp) / 0.1 : 1));
       $.spDragGhost.style.transform = 'translate3d(' + (lerp(sx, ex, dp) - 96).toFixed(1) + 'px,' + (lerp(sy, ey, dp) - 22).toFixed(1) + 'px,0)';
     } else {
@@ -640,7 +643,7 @@
     if (t >= 4.8) {
       var ip = seg(t, 4.8, 5.35);
       var codeP = seg(t, 5.35, 7.15);
-      var intro = T('aiDemoIntro');
+      var intro = T('aiDemoIntroPrefix') + fullLen + T('aiDemoIntroSuffix');
       var codeBlock = t >= 5.35
         ? '<div class="sp-ai-code">' + highlightTs(AI_CODE.slice(0, Math.floor(codeP * AI_CODE.length))) + (codeP < 1 ? '<span class="sp-ai-caret"></span>' : '') + '</div>'
         : '';
