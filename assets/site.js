@@ -13,7 +13,6 @@
   }
 
   var currentLang = detectLang();
-  var currentView = 'workspace';
 
   function applyLanguage(lang) {
     currentLang = lang === 'en' ? 'en' : 'zh';
@@ -54,8 +53,11 @@
       langBtn.textContent = currentLang === 'en' ? '中文' : 'EN';
     }
 
-    if (window.SlenvaMicroDesktop && typeof window.SlenvaMicroDesktop.setLanguage === 'function') {
-      window.SlenvaMicroDesktop.setLanguage(currentLang);
+    if (window.SlenvaSpatial && typeof window.SlenvaSpatial.setLanguage === 'function') {
+      window.SlenvaSpatial.setLanguage(currentLang);
+    }
+    if (window.SlenvaWorkbench && typeof window.SlenvaWorkbench.setLanguage === 'function') {
+      window.SlenvaWorkbench.setLanguage(currentLang);
     }
   }
 
@@ -63,7 +65,7 @@
     var header = document.querySelector('.site-header');
     if (header) {
       var syncScroll = function () {
-        header.classList.toggle('is-scrolled', window.scrollY > 10);
+        header.classList.toggle('is-scrolled', window.scrollY > 14);
       };
       syncScroll();
       window.addEventListener('scroll', syncScroll, { passive: true });
@@ -74,35 +76,6 @@
       langBtn.addEventListener('click', function () {
         applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
       });
-    }
-  }
-
-  function initStageTabs() {
-    var tabs = document.querySelectorAll('[data-stage-view]');
-    if (!tabs.length) return;
-
-    function syncTabUi(nextView) {
-      currentView = nextView;
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-stage-view') === currentView ? 'true' : 'false');
-      }
-    }
-
-    function selectView(nextView) {
-      syncTabUi(nextView);
-      if (window.SlenvaMicroDesktop && typeof window.SlenvaMicroDesktop.switchTab === 'function') {
-        window.SlenvaMicroDesktop.switchTab(currentView);
-      }
-    }
-
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].addEventListener('click', function () {
-        selectView(this.getAttribute('data-stage-view'));
-      });
-    }
-
-    if (window.SlenvaMicroDesktop && typeof window.SlenvaMicroDesktop.mount === 'function') {
-      window.SlenvaMicroDesktop.mount(currentLang, currentView, syncTabUi);
     }
   }
 
@@ -120,8 +93,13 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
-    initStageTabs();
     initFaq();
+    if (window.SlenvaSpatial && typeof window.SlenvaSpatial.mount === 'function') {
+      window.SlenvaSpatial.mount(currentLang);
+    }
+    if (window.SlenvaWorkbench && typeof window.SlenvaWorkbench.mount === 'function') {
+      window.SlenvaWorkbench.mount(currentLang);
+    }
     applyLanguage(currentLang);
   });
 })();

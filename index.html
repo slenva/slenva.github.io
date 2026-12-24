@@ -16,98 +16,79 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v13">
-  <link rel="stylesheet" href="assets/demo-stage.css?v=0.4.1-v13">
+  <link rel="stylesheet" href="assets/site.css?v=0.4.1-v14">
+  <link rel="stylesheet" href="assets/spatial-stage.css?v=0.4.1-v14">
 </head>
 <body>
-  <div class="above-fold">
-    <header class="site-header">
-      <div class="wrap-wide header-inner">
-        <a class="brand" href="/">
-          <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="22" height="22">
-          <span>Slenva</span>
+  <header class="site-header site-header-fixed">
+    <div class="wrap-spatial header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="assets/logo.png" alt="Slenva" width="22" height="22">
+        <span>Slenva</span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FIRST SCREEN: 100dvh OPEN OBSIDIAN DESKTOP SPACE -->
+  <section id="spatialDesktop" class="spatial-desktop" aria-label="Slenva Open Desktop">
+    <div id="spatialWindows" class="spatial-windows"></div>
+
+    <div class="hero-center-anchor">
+      <h1 class="hero-title" data-zh="截图，但不只是截图" data-en="Screenshot, and beyond">截图，但不只是截图</h1>
+      <p class="hero-subtitle"
+         data-zh="捕捉屏幕上的一切，留住碎片化的思考"
+         data-en="Capture everything on screen, keep your fleeting thoughts">捕捉屏幕上的一切，留住碎片化的思考</p>
+
+      <div class="hero-keycaps" data-aria-zh="下载 Slenva" data-aria-en="Download Slenva" aria-label="下载 Slenva">
+        <a class="keycap-btn is-primary"
+           href="https://github.com/slenva/slenva.github.io/releases/download/v0.4.1/Slenva-0.4.1-win-x64-Setup.exe"
+           data-tip="x64 · v0.4.1 · 离线免费"
+           data-tip-zh="x64 · v0.4.1 · 离线免费"
+           data-tip-en="x64 · v0.4.1 · Offline &amp; Free">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="8.6" height="8.6" rx="1"/>
+            <rect x="12.9" y="2.5" width="8.6" height="8.6" rx="1"/>
+            <rect x="2.5" y="12.9" width="8.6" height="8.6" rx="1"/>
+            <rect x="12.9" y="12.9" width="8.6" height="8.6" rx="1"/>
+          </svg>
+          <span data-zh="Win11 下载" data-en="Win11 Download">Win11 下载</span>
         </a>
 
-        <div class="header-controls">
-          <button type="button" id="langToggleBtn" class="lang-btn-inline" data-aria-zh="切换至英文" data-aria-en="Switch to Chinese" aria-label="切换至英文">EN</button>
-        </div>
+        <a class="keycap-btn is-store"
+           href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-tip="Microsoft Store · 审核中"
+           data-tip-zh="Microsoft Store · 审核中"
+           data-tip-en="Microsoft Store · In Review">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8.5 7V5.4C8.5 4.07 9.57 3 10.9 3H13.1C14.43 3 15.5 4.07 15.5 5.4V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="3.5" y="7" width="17" height="14" rx="2.4" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="8.2" y="10.4" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
+            <rect x="12.5" y="10.4" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
+            <rect x="8.2" y="14.7" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
+            <rect x="12.5" y="14.7" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
+          </svg>
+          <span data-zh="Store 下载" data-en="Microsoft Store">Store 下载</span>
+        </a>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <section class="hero">
-      <div class="wrap-wide">
-        <div class="hero-top">
-          <h1 class="hero-title" data-zh="截图，但不只是截图" data-en="Screenshot, and beyond">截图，但不只是截图</h1>
-          <p class="hero-subtitle"
-             data-zh="捕捉屏幕上的一切，留住碎片化的思考"
-             data-en="Capture everything on screen, keep your fleeting thoughts">捕捉屏幕上的一切，留住碎片化的思考</p>
+  <!-- BROWSER ACTUAL RIGHT EDGE: MAGNETIC DOCK CAPSULE, PREVIEW POPOVER & FLOATING PIN -->
+  <div id="edgePinLayer" class="edge-pin-layer"></div>
 
-          <div class="hero-actions" data-aria-zh="下载 Slenva" data-aria-en="Download Slenva" aria-label="下载 Slenva">
-            <a class="hero-icon-btn is-primary"
-               href="https://github.com/slenva/slenva.github.io/releases/download/v0.4.1/Slenva-0.4.1-win-x64-Setup.exe"
-               data-tip="Windows 11 x64 · v0.4.1 · 离线免费"
-               data-tip-zh="Windows 11 x64 · v0.4.1 · 离线免费"
-               data-tip-en="Windows 11 x64 · v0.4.1 · Offline &amp; Free"
-               data-aria-zh="下载 Windows 11 安装包（v0.4.1，离线免费）"
-               data-aria-en="Download Windows 11 installer (v0.4.1, offline &amp; free)"
-               aria-label="下载 Windows 11 安装包（v0.4.1，离线免费）">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="2.5" y="2.5" width="8.6" height="8.6" rx="1"/>
-                <rect x="12.9" y="2.5" width="8.6" height="8.6" rx="1"/>
-                <rect x="2.5" y="12.9" width="8.6" height="8.6" rx="1"/>
-                <rect x="12.9" y="12.9" width="8.6" height="8.6" rx="1"/>
-              </svg>
-            </a>
+  <!-- SECOND SCREEN: INDEPENDENT FLOATING FULL INTERACTIVE WORKBENCH -->
+  <section id="workbenchSection" class="workbench-section" aria-label="Slenva Workbench">
+    <div id="workbenchMount" class="workbench-mount"></div>
+  </section>
 
-            <a class="hero-icon-btn is-store"
-               href="https://apps.microsoft.com/detail/9NPNFJTTWLJ9"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-tip="Microsoft Store · 审核中"
-               data-tip-zh="Microsoft Store · 审核中"
-               data-tip-en="Microsoft Store · In Review"
-               data-aria-zh="前往 Microsoft Store（审核中）"
-               data-aria-en="Open Microsoft Store (In Review)"
-               aria-label="前往 Microsoft Store（审核中）">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M8.5 7V5.4C8.5 4.07 9.57 3 10.9 3H13.1C14.43 3 15.5 4.07 15.5 5.4V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                <rect x="3.5" y="7" width="17" height="14" rx="2.4" stroke="currentColor" stroke-width="1.65"/>
-                <rect x="8.2" y="10.4" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
-                <rect x="12.5" y="10.4" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
-                <rect x="8.2" y="14.7" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
-                <rect x="12.5" y="14.7" width="3.3" height="3.3" rx="0.4" fill="currentColor"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="stage-section">
-          <div id="heroStage" class="hero-stage">
-            <span class="vf-tick vf-tl" aria-hidden="true"></span>
-            <span class="vf-tick vf-tr" aria-hidden="true"></span>
-            <span class="vf-tick vf-bl" aria-hidden="true"></span>
-            <span class="vf-tick vf-br" aria-hidden="true"></span>
-
-            <div class="stage-viewport">
-              <div id="microDesktop" class="micro-desktop"></div>
-            </div>
-          </div>
-
-          <div class="stage-bar">
-            <div class="stage-tabs" role="tablist" data-aria-zh="交互演示视图" data-aria-en="Interactive product demos" aria-label="交互演示视图">
-              <button type="button" class="stage-tab" role="tab" data-stage-view="workspace" aria-selected="true" data-zh="工作台" data-en="Workspace">工作台</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="md" aria-selected="false" data-zh="一键 MD" data-en="Instant MD">一键 MD</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="ocr" aria-selected="false" data-zh="识文翻译" data-en="OCR &amp; Translate">识文翻译</button>
-              <button type="button" class="stage-tab" role="tab" data-stage-view="pin" aria-selected="false" data-zh="桌面图钉" data-en="Desktop Pins">桌面图钉</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
+  <!-- THIRD SCREEN: EDITORIAL STATEMENT & HAIRLINE FAQ -->
   <main>
-
     <section class="statement-section">
       <div class="wrap-narrow">
         <p class="statement-copy"
@@ -204,7 +185,8 @@
     </div>
   </footer>
 
-  <script src="assets/demo-engine.js?v=0.4.1-v13"></script>
-  <script src="assets/site.js?v=0.4.1-v13"></script>
+  <script src="assets/spatial-engine.js?v=0.4.1-v14"></script>
+  <script src="assets/workbench-engine.js?v=0.4.1-v14"></script>
+  <script src="assets/site.js?v=0.4.1-v14"></script>
 </body>
 </html>
