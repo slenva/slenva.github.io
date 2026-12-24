@@ -357,7 +357,7 @@
   function commitWbCapture() {
     $.wbSnipMask.classList.remove('is-open');
     if (state.category === 'workspaces') state.category = 'all';
-    store.addItem({ id: 'wb-cap-' + Date.now(), kind: 'image', src: 'assets/thumb-chart.webp', titleZh: 'capture-' + (store.items.length + 1) + '.png', titleEn: 'capture-' + (store.items.length + 1) + '.png' });
+    store.addItem({ id: 'wb-cap-' + Date.now(), kind: 'image', src: 'assets/vis-scifi.webp', titleZh: 'capture-' + (store.items.length + 1) + '.png', titleEn: 'capture-' + (store.items.length + 1) + '.png' });
     showToast(T('toastCaptured'));
   }
 
@@ -515,10 +515,10 @@
         pinCount: Math.max(2, store.activePins), docCount: 1, noteCount: 1, active: false,
         timeZh: I18N.zh.wsJustNow, timeEn: I18N.en.wsJustNow,
         tiles: [
-          { kind: 'image', src: 'assets/thumb-chart.webp' },
+          { kind: 'image', src: 'assets/vis-pin-hero.webp' },
           { kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', excerptZh: '200ms 指数退避 + 15% 抖动', excerptEn: '200ms backoff + 15% jitter' },
-          { kind: 'image', src: 'assets/thumb-code.webp' },
-          { kind: 'note', titleZh: 'Prompt 片段', titleEn: 'Prompt Snippet', excerptZh: '透传 AbortSignal 中止链路', excerptEn: 'Forward AbortSignal cleanly' }
+          { kind: 'image', src: 'assets/vis-industrial.webp' },
+          { kind: 'note', titleZh: '设计走查清单', titleEn: 'Design Checklist', excerptZh: '核对 1px 顶边微高光与投影层次', excerptEn: 'Verify 1px top specular rim' }
         ]
       });
       $.wbSavePopover.classList.remove('is-open');

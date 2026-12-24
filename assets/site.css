@@ -668,11 +668,53 @@ html[lang="en"] .doc-title {
   display: block;
 }
 
+@media (max-width: 899px) {
+  .wrap-spatial {
+    padding: 0 18px;
+  }
+
+  .hero-center-anchor {
+    max-width: 100%;
+    padding: 0 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-keycaps {
+    width: 100%;
+    max-width: 356px;
+    gap: 10px;
+  }
+
+  .keycap-btn {
+    flex: 1 1 0;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+
+  .keycap-btn::after {
+    display: none;
+  }
+
+  .statement-section {
+    padding: 56px 0 42px;
+  }
+}
+
 @media (max-width: 640px) {
   .wrap-wide,
-  .wrap-narrow,
-  .wrap-spatial {
-    padding: 0 20px;
+  .wrap-narrow {
+    padding: 0 18px;
   }
 
   .arch-section {

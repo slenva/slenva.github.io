@@ -59,6 +59,9 @@
     if (window.SlenvaWorkbench && typeof window.SlenvaWorkbench.setLanguage === 'function') {
       window.SlenvaWorkbench.setLanguage(currentLang);
     }
+    if (window.SlenvaMobile && typeof window.SlenvaMobile.setLanguage === 'function') {
+      window.SlenvaMobile.setLanguage(currentLang);
+    }
   }
 
   function initHeader() {
@@ -99,6 +102,9 @@
     }
     if (window.SlenvaWorkbench && typeof window.SlenvaWorkbench.mount === 'function') {
       window.SlenvaWorkbench.mount(currentLang);
+    }
+    if (window.SlenvaMobile && typeof window.SlenvaMobile.mount === 'function') {
+      window.SlenvaMobile.mount(currentLang);
     }
     applyLanguage(currentLang);
   });
