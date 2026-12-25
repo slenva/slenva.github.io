@@ -82,10 +82,11 @@
       if (it.kind === 'image') {
         body = '<img src="' + it.src + '" alt="" draggable="false">';
       } else {
-        var isMd = it.kind === 'doc' || it.chars >= 350;
+        var realChars = (state.lang === 'en' ? it.textEn : it.textZh).trim().length;
+        var isMd = it.kind === 'doc' || realChars >= 350;
         var text = state.lang === 'en' ? it.textEn : it.textZh;
         body =
-          '<div class="mob-reel-note-head"><span class="mob-reel-note-badge">' + esc(isMd ? T('mdBadge') : T('noteBadge')) + '</span><span class="mob-reel-note-cnt">' + it.chars + ' ' + T('charsUnit') + '</span></div>' +
+          '<div class="mob-reel-note-head"><span class="mob-reel-note-badge">' + esc(isMd ? T('mdBadge') : T('noteBadge')) + '</span><span class="mob-reel-note-cnt">' + realChars + ' ' + T('charsUnit') + '</span></div>' +
           '<div class="mob-reel-note-body"><div class="mob-reel-note-clamp">' + esc(text) + '</div></div>';
       }
       return '<div class="mob-reel-card" data-rc="' + idx + '"><div class="mob-reel-thumb">' + body + '</div><div class="mob-reel-card-title">' + esc(title) + '</div></div>';
@@ -127,7 +128,7 @@
               '<div class="sp-cap-overlay" id="mrCapOverlay">' +
                 '<div class="sp-cap-rect">' +
                   '<span class="sp-cap-dim">428 × 214 px</span>' +
-                  '<svg class="sp-cap-svg" viewBox="0 0 400 260"><rect x="132" y="42" width="224" height="128" rx="4" fill="rgba(248,113,113,0.06)" stroke="#ef4444" stroke-width="2.2"/></svg>' +
+                  '<svg class="sp-cap-svg" viewBox="0 0 400 260"><rect x="118" y="42" width="252" height="128" rx="4" fill="rgba(248,113,113,0.06)" stroke="#ef4444" stroke-width="2.2"/></svg>' +
                   '<div class="sp-cap-toolbar">' +
                     '<span class="sp-cap-btn is-active">' + svgIcon(ICONS.rect, 11, '18 18') + '</span>' +
                     '<span class="sp-cap-btn">' + svgIcon(ICONS.arrow, 11, '18 18') + '</span>' +

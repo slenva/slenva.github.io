@@ -652,14 +652,15 @@ html[lang="en"] .doc-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 78px;
+  min-height: 96px;
+  padding: 18px 0 26px;
 }
 
 .footer-watermark {
   font-size: clamp(3.6rem, 11vw, 7.2rem);
   font-weight: 800;
   letter-spacing: 0.15em;
-  line-height: 0.9;
+  line-height: 1.02;
   color: var(--watermark);
   user-select: none;
   pointer-events: none;

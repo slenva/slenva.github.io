@@ -96,7 +96,7 @@
   flex-direction: column;
   overflow: hidden;
   color: var(--sp-ink);
-  transition: border-color var(--sp-quick) var(--sp-ease-out), box-shadow var(--sp-smooth) var(--sp-ease-out);
+  transition: border-color 320ms var(--sp-ease-out), box-shadow 320ms var(--sp-ease-out);
 }
 
 .sp-win:hover {
@@ -199,10 +199,12 @@
   resize: none;
   background: var(--sp-editor-bg);
   color: #e4e4e4;
-  padding: 11px 13px;
+  padding: 11px 13px 18px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.62;
+  overflow-y: auto;
+  scroll-padding-bottom: 18px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
@@ -302,7 +304,7 @@
 .sp-ai-bubble { background: #222222; border: 1px solid #323232; color: #f1f1f1; padding: 7px 10px; border-radius: 10px 10px 3px 10px; font-size: 11.5px; line-height: 1.48; }
 .sp-ai-code { background: #0e0e0e; border: 1px solid #262626; border-radius: 7px; padding: 8px 10px; font-family: var(--font-mono); font-size: 10px; line-height: 1.52; color: #d8d8d8; white-space: pre; overflow-x: auto; }
 .sp-ai-caret { display: inline-block; width: 5px; height: 11px; background: #a3a3a3; vertical-align: middle; margin-left: 2px; }
-.tk-kw { color: #d4b3ff; }
+.tk-kw { color: #d7d7d7; }
 .tk-ty { color: #d4d4d4; }
 .tk-fn { color: #f5f5f5; }
 .tk-num { color: #fbbf24; }
@@ -689,7 +691,12 @@
   inset: 0;
   pointer-events: none;
   z-index: 520;
+  transition: opacity 420ms var(--sp-ease-out);
 }
+.edge-pin-layer.is-beyond-hero { opacity: 0; }
+.edge-pin-layer.is-beyond-hero .edge-dock-capsule,
+.edge-pin-layer.is-beyond-hero .floating-pin,
+.edge-pin-layer.is-beyond-hero .edge-dock-preview { pointer-events: none !important; }
 
 .edge-dock-glow {
   position: fixed;
@@ -883,50 +890,50 @@
 
 .workbench-mount[data-app-theme="default"],
 .mob-wb-shell[data-app-theme="default"] {
-  --wb-win-bg: linear-gradient(135deg, #eaf3fc 0%, #f5f7fc 48%, #edf2fa 100%);
+  --wb-win-bg: linear-gradient(135deg, #f3f3f3 0%, #f5f7fc 48%, #f3f3f3 100%);
   --wb-win-border: rgba(255, 255, 255, 0.72);
   --wb-win-top-rim: rgba(255, 255, 255, 0.92);
   --wb-rail-bg: rgba(255, 255, 255, 0.62);
-  --wb-rail-border: rgba(226, 232, 240, 0.85);
+  --wb-rail-border: rgba(233, 233, 233, 0.85);
   --wb-rail-hover: rgba(255, 255, 255, 0.58);
   --wb-rail-active-bg: rgba(255, 255, 255, 0.88);
-  --wb-rail-active-fg: #0067c0;
-  --wb-nav-indicator: #0067c0;
+  --wb-rail-active-fg: #363636;
+  --wb-nav-indicator: #363636;
   --wb-card-bg: rgba(255, 255, 255, 0.88);
   --wb-card-hover: rgba(255, 255, 255, 0.98);
-  --wb-card-border: rgba(226, 232, 240, 0.95);
-  --wb-card-hover-border: rgba(0, 122, 255, 0.68);
-  --wb-card-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
-  --wb-card-hover-shadow: 0 6px 18px rgba(0, 103, 192, 0.12);
+  --wb-card-border: rgba(233, 233, 233, 0.95);
+  --wb-card-hover-border: rgba(69, 69, 69, 0.68);
+  --wb-card-shadow: 0 3px 12px rgba(27, 27, 27, 0.06);
+  --wb-card-hover-shadow: 0 6px 18px rgba(54, 54, 54, 0.12);
   --wb-editor-bg: #ffffff;
   --wb-editor-header: #f3f5f8;
-  --wb-divider: #e5ebf3;
+  --wb-divider: #ececec;
   --wb-input-bg: rgba(255, 255, 255, 0.78);
   --wb-input-focus: #ffffff;
-  --wb-input-border: #dce3ed;
-  --wb-btn-bg: linear-gradient(135deg, #0067c0, #005bbe);
-  --wb-btn-hover: linear-gradient(135deg, #1879d6, #0067c0);
-  --wb-btn-border: #0067c0;
+  --wb-input-border: #e4e4e4;
+  --wb-btn-bg: linear-gradient(135deg, #363636, #343434);
+  --wb-btn-hover: linear-gradient(135deg, #424242, #363636);
+  --wb-btn-border: #363636;
   --wb-btn-fg: #ffffff;
   --wb-badge-bg: rgba(255, 255, 255, 0.22);
   --wb-badge-fg: #ffffff;
-  --wb-ink-strong: #0f172a;
-  --wb-ink: #1c1f26;
-  --wb-ink-sec: #475569;
-  --wb-muted: #64748b;
-  --wb-accent: #0067c0;
-  --wb-accent-soft: #f0f6ff;
-  --wb-accent-border: #93c5fd;
+  --wb-ink-strong: #1b1b1b;
+  --wb-ink: #202020;
+  --wb-ink-sec: #575757;
+  --wb-muted: #767676;
+  --wb-accent: #363636;
+  --wb-accent-soft: #f7f7f7;
+  --wb-accent-border: #6d6d6d;
   --wb-on-accent: #ffffff;
   --wb-emerald: #059669;
   --wb-red: #dc2626;
   --wb-session-bg: rgba(255, 255, 255, 0.72);
-  --wb-session-border: rgba(226, 232, 240, 0.9);
+  --wb-session-border: rgba(233, 233, 233, 0.9);
   --wb-pop-bg: #fafbfd;
-  --wb-pop-border: #d8e1ec;
+  --wb-pop-border: #e2e2e2;
   --wb-hover-bar-bg: rgba(255, 255, 255, 0.96);
-  --wb-hover-bar-border: #dce3ed;
-  --wb-toast-bg: rgba(15, 23, 42, 0.90);
+  --wb-hover-bar-border: #e4e4e4;
+  --wb-toast-bg: rgba(27, 27, 27, 0.90);
   --wb-toast-border: rgba(255, 255, 255, 0.22);
   --wb-toast-ink: #f8fafc;
 }
@@ -945,7 +952,7 @@
   --wb-card-bg: #ffffff;
   --wb-card-hover: #fafafc;
   --wb-card-border: #e7e7eb;
-  --wb-card-hover-border: #c6cad2;
+  --wb-card-hover-border: #cbcbcb;
   --wb-card-shadow: 0 2px 10px rgba(34, 36, 41, 0.04);
   --wb-card-hover-shadow: 0 6px 16px rgba(34, 36, 41, 0.09);
   --wb-editor-bg: #ffffff;
@@ -957,16 +964,16 @@
   --wb-btn-bg: #f5f5f7;
   --wb-btn-hover: #eaeaef;
   --wb-btn-border: #e2e2e7;
-  --wb-btn-fg: #2b2e34;
+  --wb-btn-fg: #2f2f2f;
   --wb-badge-bg: #e8e8ed;
-  --wb-badge-fg: #454952;
+  --wb-badge-fg: #4b4b4b;
   --wb-ink-strong: #222429;
-  --wb-ink: #2b2e34;
-  --wb-ink-sec: #454952;
-  --wb-muted: #7d828c;
-  --wb-accent: #454952;
+  --wb-ink: #2f2f2f;
+  --wb-ink-sec: #4b4b4b;
+  --wb-muted: #848484;
+  --wb-accent: #4b4b4b;
   --wb-accent-soft: #f5f5f7;
-  --wb-accent-border: #c0c4cc;
+  --wb-accent-border: #c5c5c5;
   --wb-on-accent: #ffffff;
   --wb-emerald: #059669;
   --wb-red: #dc2626;
@@ -1093,7 +1100,7 @@
 .wb-theme-opt:hover { background: var(--wb-rail-hover); }
 .wb-theme-opt.is-active { background: var(--wb-accent-soft); border-color: var(--wb-accent-border); color: var(--wb-ink-strong); font-weight: 580; }
 .wb-swatch { width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(128, 128, 128, 0.35); flex-shrink: 0; }
-.wb-swatch.is-default { background: linear-gradient(135deg, #dcecff 0%, #f5f7fc 55%, #0067c0 100%); }
+.wb-swatch.is-default { background: linear-gradient(135deg, #ededed 0%, #f5f7fc 55%, #363636 100%); }
 .wb-swatch.is-pure-light { background: linear-gradient(135deg, #ffffff 55%, #e7e7eb 100%); }
 .wb-swatch.is-dark { background: linear-gradient(135deg, #121212 50%, #2e2e2e 100%); }
 .wb-theme-check { margin-left: auto; font-size: 11px; color: var(--wb-accent); opacity: 0; }
@@ -1209,7 +1216,7 @@
 .wb-note-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border-radius: 4px; background: var(--wb-accent-soft); border: 0.8px solid var(--wb-divider); font-size: 9.5px; font-weight: 500; color: var(--wb-ink-sec); }
 .wb-note-chars { font-family: var(--font-mono); font-size: 9.5px; color: var(--wb-muted); }
 .wb-note-body { flex: 1; padding: 6px 8px; background: var(--wb-editor-bg); overflow: hidden; }
-.wb-note-clamp { font-size: 10.5px; line-height: 1.5; color: var(--wb-ink); opacity: 0.88; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-note-clamp { font-size: 10.5px; line-height: 15px; max-height: 45px; color: var(--wb-ink); opacity: 0.88; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wb-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .wb-hover-bar {
@@ -1259,7 +1266,7 @@
 .wb-tile { position: relative; overflow: hidden; background: var(--wb-editor-bg); min-width: 0; min-height: 0; }
 .wb-tile-note { height: 100%; padding: 6px 7px; border-top: 2px solid var(--wb-accent-border); background: var(--wb-editor-bg); }
 .wb-tile-h { font-size: 10px; font-weight: 600; color: var(--wb-ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wb-tile-p { margin-top: 2px; font-size: 9px; line-height: 1.35; color: var(--wb-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-tile-p { margin-top: 2px; font-size: 9px; line-height: 12px; max-height: 24px; color: var(--wb-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .wb-ws-info { padding: 7px 2px 1px; display: flex; flex-direction: column; gap: 2px; }
 .wb-ws-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .wb-ws-name { font-size: 12px; font-weight: 560; color: var(--wb-ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1274,7 +1281,7 @@
 .wb-session-left { display: inline-flex; align-items: center; gap: 7px; }
 .wb-live-dot { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--wb-emerald); }
 .wb-session-actions { display: inline-flex; align-items: center; gap: 3px; }
-.wb-ghost-btn { height: 21px; padding: 0 7px; border: 0; border-radius: 5px; background: transparent; color: var(--wb-ink-sec); font-size: 11px; cursor: pointer; }
+.wb-ghost-btn { height: 21px; padding: 0 8px; border: 1px solid var(--wb-session-border); border-radius: 5px; background: var(--wb-rail-hover); color: var(--wb-ink-sec); font-size: 11px; cursor: pointer; opacity: 1; }
 .wb-ghost-btn:hover { background: var(--wb-rail-hover); color: var(--wb-ink-strong); }
 .wb-ghost-btn.primary { color: var(--wb-ink-strong); font-weight: 540; }
 
@@ -1446,7 +1453,7 @@
   .mob-reel-note-badge { padding: 1px 5px; border-radius: 4px; background: #2a2a2a; font-size: 9.5px; color: #cfcfcf; }
   .mob-reel-note-cnt { font-family: var(--font-mono); font-size: 9.5px; color: #808080; }
   .mob-reel-note-body { flex: 1; padding: 6px 8px; overflow: hidden; }
-  .mob-reel-note-clamp { font-size: 10.5px; line-height: 1.5; color: #e2e2e2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mob-reel-note-clamp { font-size: 10.5px; line-height: 15px; max-height: 45px; color: #e2e2e2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .mob-reel-card-title { font-size: 11.5px; line-height: 17px; font-weight: 520; color: #f1f1f1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
 
   /* ACT 2: 1:1 Bright Poster Capture -> OCR -> Translate */

@@ -123,12 +123,13 @@
     if (item.kind === 'image') {
       body = '<img class="wb-thumb-img" src="' + item.src + '" alt="" draggable="false">';
     } else {
-      var isMd = item.kind === 'doc' || item.chars >= 350;
       var text = state.lang === 'en' ? item.textEn : item.textZh;
+      var realChars = text.trim().length;
+      var isMd = item.kind === 'doc' || realChars >= 350;
       body =
         '<div class="wb-note-head">' +
           '<span class="wb-note-badge">' + svgIcon(isMd ? ICONS.doc : ICONS.note, 10) + esc(isMd ? T('mdBadge') : T('noteBadge')) + '</span>' +
-          '<span class="wb-note-chars">' + item.chars + ' ' + T('charsUnit') + '</span>' +
+          '<span class="wb-note-chars">' + realChars + ' ' + T('charsUnit') + '</span>' +
         '</div>' +
         '<div class="wb-note-body"><div class="wb-note-clamp">' + esc(text) + '</div></div>';
     }

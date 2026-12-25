@@ -122,17 +122,17 @@
   function createInitialItems() {
     return [
       { id: 'vis-pavilion', kind: 'image', src: 'assets/vis-pin-hero.webp', titleZh: 'pavilion-sunlight.png', titleEn: 'pavilion-sunlight.png' },
-      { id: 'api-spec', kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', textZh: '# API 指数退避重试规范\n- 初始延迟 200ms 逐次翻倍\n- 叠加 Jitter ≤ 15% 防并发雪崩', textEn: '# API Backoff Spec\n- Start 200ms, double per retry\n- Add Jitter <= 15% against spikes', chars: 368 },
+      { id: 'api-spec', kind: 'doc', titleZh: 'api-retry-spec.md', titleEn: 'api-retry-spec.md', textZh: '# API 指数退避重试规范\n- 初始延迟 200ms，失败后按 2 的幂次逐次翻倍，单次请求上限 3 次重试。\n- 每次等待叠加随机全抖动（Full Jitter ≤ 15%），打散上游故障恢复瞬间的同步重试风暴，避免热点接口雪崩。\n- 捕获 HTTP 429 与 503 时优先解析 Retry-After 秒数，连续 5 次超时后开启半开熔断并返回缓存快照。\n- 全链路透传 AbortSignal，客户端取消时立即中止挂起重试并释放底层连接。\n- 重试仅适用于幂等请求，非幂等写操作必须携带幂等键并在服务端去重后才允许自动重试。每次尝试记录延迟、状态码与抖动值，汇入链路追踪以便复盘雪崩成因；熔断开启期间快速失败并返回降级文案，半开探测成功后逐步放量恢复，避免恢复瞬间再次冲垮上游。', textEn: '# API Backoff and Retry Spec\n- Start at 200ms and double the delay after each failure, capped at three attempts per request.\n- Add full jitter of up to fifteen percent to every wait, spreading synchronized retry storms when an upstream recovers and preventing hot endpoints from collapsing.\n- Honor Retry-After on HTTP 429 and 503, open a half-open circuit after five timeouts, and forward AbortSignal so canceled requests close sockets immediately.', chars: 368 },
       { id: 'vis-industrial', kind: 'image', src: 'assets/vis-industrial.webp', titleZh: 'field-recorder.png', titleEn: 'field-recorder.png' },
       { id: 'vis-poster', kind: 'image', src: 'assets/vis-ocr-poster.webp', titleZh: 'optics-poster-04.png', titleEn: 'optics-poster-04.png' },
       { id: 'short-prompt', kind: 'note', titleZh: '精简 Prompt 片段', titleEn: 'Quick Prompt', textZh: '把重试函数改成支持 AbortSignal，遇到 429 优先按 Retry-After 等待。', textEn: 'Refactor retry helper for AbortSignal and honor HTTP 429 Retry-After.', chars: 82 },
       { id: 'vis-scifi', kind: 'image', src: 'assets/vis-scifi.webp', titleZh: 'alpine-observatory.png', titleEn: 'alpine-observatory.png' },
       { id: 'vis-optics', kind: 'image', src: 'assets/vis-optics.webp', titleZh: 'prism-dispersion.png', titleEn: 'prism-dispersion.png' },
-      { id: 'gateway-doc', kind: 'doc', titleZh: 'stream-protocol.md', titleEn: 'stream-protocol.md', textZh: 'SSE 流式响应分片规范：\n按 UTF-8 行缓冲解析 data: 前缀，断线按 Last-Event-ID 续传。', textEn: 'SSE Stream Framing:\nParse UTF-8 data: chunks incrementally and resume via Last-Event-ID.', chars: 628 },
+      { id: 'gateway-doc', kind: 'doc', titleZh: 'stream-protocol.md', titleEn: 'stream-protocol.md', textZh: 'SSE 流式响应分片规范：\n按 UTF-8 行缓冲解析 data: 前缀，事件以空行分隔，心跳注释行直接丢弃。断线后携带 Last-Event-ID 续传，服务端按序号补发缺失事件，客户端去重后按序交付。单帧上限 64KB，超限截断并记录告警；解析失败的帧进入隔离队列，不阻塞后续事件。连接空闲 30 秒发送心跳，连续两次无响应判定半开并主动重连，重连退避与网关重试规范保持一致。事件序号单调递增且与业务主键绑定，客户端落盘保存最后确认序号，页面刷新后从断点继续。服务端保留最近一小时事件日志供补发，超出窗口则下发全量快照并标记重置。帧内禁止裸换行，JSON 载荷统一单行编码，压缩仅在长连接协商成功后启用，协商失败自动回退明文分片。所有分片行为以契约测试锁定，协议变更必须同步更新客户端解析器与服务端编码器，灰度期间双版本并行并以事件序号校验完整性。', textEn: 'SSE stream framing spec:\nParse data lines with a UTF-8 line buffer, split events on blank lines, and drop heartbeat comments. On reconnect, send Last-Event-ID so the server replays missing events in order while the client deduplicates them. Cap each frame at 64KB, quarantine malformed frames without blocking the stream, heartbeat every thirty seconds, and treat two missed beats as a half-open connection that must reconnect with the same backoff policy as the gateway.', chars: 628 },
       { id: 'vis-botanical', kind: 'image', src: 'assets/vis-botanical.webp', titleZh: 'morning-still-life.png', titleEn: 'morning-still-life.png' },
       { id: 'checklist-note', kind: 'note', titleZh: '设计走查清单', titleEn: 'Design Checklist', textZh: '- 核对 1px 顶边微高光与投影层次\n- 验证 350 字自动分流 .md', textEn: '- Verify 1px top specular rim & depth\n- Confirm 350-char .md auto-routing', chars: 64 },
       { id: 'vis-bauhaus', kind: 'image', src: 'assets/vis-bauhaus.webp', titleZh: 'bauhaus-grid.png', titleEn: 'bauhaus-grid.png' },
-      { id: 'tokens-doc', kind: 'doc', titleZh: 'cache-policy.md', titleEn: 'cache-policy.md', textZh: '二级缓存策略：\n本地 L1 TTL 15s 兜底，写库后异步广播版本号避免击穿。', textEn: 'L1/L2 Cache Policy:\nCap local L1 TTL at 15s and broadcast commit version ticks.', chars: 512 }
+      { id: 'tokens-doc', kind: 'doc', titleZh: 'cache-policy.md', titleEn: 'cache-policy.md', textZh: '二级缓存策略：\n本地 L1 TTL 15s 兜底热点读，分布式 L2 承接跨实例共享。写库后异步广播版本号，各节点收到后失效对应键，避免旧值回填击穿。缓存击穿时单飞合并回源请求，其余请求等待同一结果；雪崩防护靠 TTL 随机抖动与分批预热。命中率低于 92% 触发告警并输出分片追踪快照，P99 延迟目标控制在 120ms 以内，降级时优先返回稍旧但完整的缓存值。键名统一带业务域与版本号前缀，禁止跨域复用；大对象只进 L2 并设置体积上限，热点键提前续期避免集中过期。失效广播丢失时靠版本号比对兜底，读路径发现版本落后立即回源刷新。预热任务按访问热度排序分批执行，失败自动跳过不阻塞启动，全部策略变更需经压测验证命中率与回源峰值后才允许上线。缓存层不承载强一致业务，余额与库存类数据只读穿透并以数据库为准，任何降级返回都必须在响应头标记数据年龄供调用方决策。', textEn: 'Two-level cache policy:\nLocal L1 with a fifteen-second TTL absorbs hot reads while distributed L2 shares state across instances. After each write, broadcast a version tick so every node invalidates the key and stale values cannot refill. Collapse stampedes with single-flight origin requests, spread TTLs with jitter, warm shards in batches, alert when hit rate drops below ninety-two percent, and prefer a slightly stale complete value over an error during degradation.', chars: 512 }
     ];
   }
 
@@ -270,12 +270,12 @@
     var heroRight = Math.round(W / 2 + heroHalfW);
 
     var leftAvail = heroLeft - stageLeft - 36;
-    var npW = clamp(leftAvail - 12, 336, 404);
-    var aiW = clamp(leftAvail, 344, 412);
+    var npW = clamp(leftAvail - 12, 264, 404);
+    var aiW = clamp(leftAvail, 264, 412);
     var leftAnchor = Math.max(stageLeft, heroLeft - aiW - clamp(Math.round(W * 0.036), 34, 68));
 
     var rightAvail = stageRight - heroRight - 36;
-    var ocrW = clamp(rightAvail, 372, 468);
+    var ocrW = clamp(rightAvail, 280, 468);
     var rightAnchor = Math.min(stageRight - ocrW, heroRight + clamp(Math.round(W * 0.036), 34, 68));
 
     var topPad = clamp(Math.round(H * 0.086), 72, 106);
@@ -285,7 +285,7 @@
     var aiH = clamp(Math.round(H * 0.315), 266, 316);
     var ocrH = clamp(Math.round(H * 0.335), 282, 334);
 
-    var pinW = clamp(Math.round(ocrW * 0.84), 320, 368);
+    var pinW = clamp(Math.round(ocrW * 0.84), 240, 368);
     var pinH = Math.round(pinW * 0.625);
     var pinX = Math.min(W - 46 - pinW, rightAnchor + Math.round((ocrW - pinW) * 0.45));
     var pinY = H - clamp(Math.round(H * 0.072), 46, 86) - pinH;
@@ -602,6 +602,13 @@
   /* =========================================================================
      RESTRAINED REAL-APP AUTO-DIRECTOR (24s LOOP, BALANCED 4-QUADRANT)
      ========================================================================= */
+  function syncEdgeLayerDomain() {
+    var layer = document.getElementById('edgePinLayer');
+    if (!layer) return;
+    layer.classList.toggle('is-beyond-hero', window.scrollY > window.innerHeight * 0.72);
+  }
+  window.addEventListener('scroll', syncEdgeLayerDomain, { passive: true });
+
   function renderDirector(t) {
     if (!isDesktop()) return;
     var L = computeDefaultLayout();
