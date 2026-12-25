@@ -346,6 +346,7 @@
           '<button type="button" class="sp-icon-btn" id="spNpPinBtn" data-tip-key="npPinTip">' + svgIcon(ICONS.pin, 12, '20 20') + '</button>' +
         '</div>' +
         '<textarea class="sp-np-editor" id="spNpEditor" spellcheck="false"></textarea>' +
+        '<div class="sp-md-threshold" id="spMdThreshold">≥350 → .md</div>' +
         '<div class="sp-np-status"><span id="spNpTime"></span><span id="spNpChars"></span></div>' +
       '</div>' +
 
@@ -377,6 +378,7 @@
           '<img class="sp-ocr-poster-img" src="assets/vis-ocr-poster.webp" alt="" draggable="false">' +
           '<div class="sp-ocr-poster-scrim"></div>' +
           '<div class="sp-ocr-blocks" id="spOcrBlocks"></div>' +
+          '<div class="sp-scanline" id="spScanline"></div><div class="sp-cap-cursor" id="spCapCursor"></div>' +
 
           '<div class="sp-cap-overlay" id="spCapOverlay">' +
             '<div class="sp-cap-rect">' +
@@ -442,7 +444,7 @@
         '<div class="edge-preview-foot"><span class="edge-preview-title" id="edgePreviewTitle"></span><span class="edge-preview-dim">922 × 680</span></div>' +
       '</div>' +
       '<div class="floating-pin is-open" id="floatingPin">' +
-        '<img class="floating-pin-img" src="assets/vis-pin-hero.webp" alt="" draggable="false">' +
+        '<img class="floating-pin-img" src="assets/vis-pin-hero.webp" alt="" draggable="false"><div class="sp-pin-hint" id="spPinHint"></div>' +
       '</div>' +
       '<div class="sp-drag-ghost" id="spDragGhost"></div>' +
       '<div class="sp-toast" id="spToast"></div>';
@@ -455,7 +457,7 @@
       'spOcrPopover', 'spPopDrag', 'spPopSrcBtn', 'spPopSwapBtn', 'spPopTgtBtn', 'spPopCloseBtn', 'spPopEditor', 'spPopCopyBtn', 'spPopOverlayBtn', 'spPopToNoteBtn',
       'spOcrBarCopyBtn', 'spOcrBarToggleBtn', 'spOcrBarExitBtn',
       'edgeDockGlow', 'edgeDockCapsule', 'edgeDockPreview', 'edgePreviewTitle', 'floatingPin',
-      'spDragGhost', 'spToast'
+      'spDragGhost', 'spToast', 'spScanline', 'spCapCursor', 'spPinHint', 'spMdThreshold'
     ];
     $ = {};
     ids.forEach(function (id) { $[id] = document.getElementById(id); });
@@ -620,6 +622,10 @@
     var fullLen = (NP_BASE[state.lang] + fullExtra).trim().length;
     $.spNpEditor.value = typedText;
     $.spNpChars.textContent = typedText.trim().length + ' ' + T('charsUnit');
+    if ($.spMdThreshold) $.spMdThreshold.classList.toggle('is-on', typedText.trim().length >= 350 && t < 3.9);
+    if ($.spScanline) { var scanP = seg(t, 8.6, 10.4); $.spScanline.style.opacity = (t >= 8.6 && t < 10.6) ? '1' : '0'; $.spScanline.style.top = (12 + scanP * 72) + '%'; }
+    if ($.spCapCursor) { var curP = easeOutQuint(seg(t, 7.6, 8.35)); $.spCapCursor.style.opacity = (t >= 7.6 && t < 8.6) ? '1' : '0'; $.spCapCursor.style.left = (8 + curP * 78) + '%'; $.spCapCursor.style.top = (10 + curP * 62) + '%'; }
+    if ($.spPinHint) { var hint = t >= 16.0 && t < 17.6 ? '滚轮 · 缩放' : (t >= 17.6 && t < 19.2 ? 'Shift + 滚轮 · 透明度' : ''); $.spPinHint.textContent = hint; $.spPinHint.classList.toggle('is-on', Boolean(hint)); }
     $.spNpSaveBtn.classList.toggle('is-pressed', t >= 1.9 && t < 2.2);
 
     var flyingMd = t >= 2.2 && t < 3.85;

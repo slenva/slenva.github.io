@@ -867,8 +867,8 @@
   --wb-badge-fg: #b0b0b0;
   --wb-ink-strong: #fafafa;
   --wb-ink: #f1f1f1;
-  --wb-ink-sec: #b0b0b0;
-  --wb-muted: #808080;
+  --wb-ink-sec: #c4c4c4;
+  --wb-muted: #9a9a9a;
   --wb-accent: #e5e5e5;
   --wb-accent-soft: #2c2c2c;
   --wb-accent-border: #5c5c5c;
@@ -886,57 +886,8 @@
   --wb-toast-ink: #fafafa;
 }
 
-.workbench-mount { width: 100%; max-width: 1088px; }
+.workbench-mount { width: 100%; max-width: 984px; }
 
-.workbench-mount[data-app-theme="default"],
-.mob-wb-shell[data-app-theme="default"] {
-  --wb-win-bg: linear-gradient(135deg, #f3f3f3 0%, #f5f7fc 48%, #f3f3f3 100%);
-  --wb-win-border: rgba(255, 255, 255, 0.72);
-  --wb-win-top-rim: rgba(255, 255, 255, 0.92);
-  --wb-rail-bg: rgba(255, 255, 255, 0.62);
-  --wb-rail-border: rgba(233, 233, 233, 0.85);
-  --wb-rail-hover: rgba(255, 255, 255, 0.58);
-  --wb-rail-active-bg: rgba(255, 255, 255, 0.88);
-  --wb-rail-active-fg: #363636;
-  --wb-nav-indicator: #363636;
-  --wb-card-bg: rgba(255, 255, 255, 0.88);
-  --wb-card-hover: rgba(255, 255, 255, 0.98);
-  --wb-card-border: rgba(233, 233, 233, 0.95);
-  --wb-card-hover-border: rgba(69, 69, 69, 0.68);
-  --wb-card-shadow: 0 3px 12px rgba(27, 27, 27, 0.06);
-  --wb-card-hover-shadow: 0 6px 18px rgba(54, 54, 54, 0.12);
-  --wb-editor-bg: #ffffff;
-  --wb-editor-header: #f3f5f8;
-  --wb-divider: #ececec;
-  --wb-input-bg: rgba(255, 255, 255, 0.78);
-  --wb-input-focus: #ffffff;
-  --wb-input-border: #e4e4e4;
-  --wb-btn-bg: linear-gradient(135deg, #363636, #343434);
-  --wb-btn-hover: linear-gradient(135deg, #424242, #363636);
-  --wb-btn-border: #363636;
-  --wb-btn-fg: #ffffff;
-  --wb-badge-bg: rgba(255, 255, 255, 0.22);
-  --wb-badge-fg: #ffffff;
-  --wb-ink-strong: #1b1b1b;
-  --wb-ink: #202020;
-  --wb-ink-sec: #575757;
-  --wb-muted: #767676;
-  --wb-accent: #363636;
-  --wb-accent-soft: #f7f7f7;
-  --wb-accent-border: #6d6d6d;
-  --wb-on-accent: #ffffff;
-  --wb-emerald: #059669;
-  --wb-red: #dc2626;
-  --wb-session-bg: rgba(255, 255, 255, 0.72);
-  --wb-session-border: rgba(233, 233, 233, 0.9);
-  --wb-pop-bg: #fafbfd;
-  --wb-pop-border: #e2e2e2;
-  --wb-hover-bar-bg: rgba(255, 255, 255, 0.96);
-  --wb-hover-bar-border: #e4e4e4;
-  --wb-toast-bg: rgba(27, 27, 27, 0.90);
-  --wb-toast-border: rgba(255, 255, 255, 0.22);
-  --wb-toast-ink: #f8fafc;
-}
 
 .workbench-mount[data-app-theme="pure-light"],
 .mob-wb-shell[data-app-theme="pure-light"] {
@@ -992,7 +943,7 @@
 .wb-app-win {
   position: relative;
   width: 100%;
-  height: 616px;
+  height: 655px;
   background: var(--wb-win-bg);
   border: 1px solid var(--wb-win-border);
   border-top-color: var(--wb-win-top-rim);
@@ -1011,7 +962,7 @@
 .wb-app-win textarea { font-family: inherit; user-select: text; }
 
 .wb-rail {
-  width: 60px;
+  width: 64px;
   background: var(--wb-rail-bg);
   border-right: 1px solid var(--wb-rail-border);
   display: flex;
@@ -1108,9 +1059,9 @@
 
 .wb-body { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
 .wb-caption-strip { height: 24px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-end; gap: 15px; font-size: 11px; color: var(--wb-muted); }
-.wb-header { height: 42px; padding: 2px 22px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wb-header { height: 46px; padding: 2px 22px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wb-header-left { display: flex; align-items: center; gap: 6px; }
-.wb-view-title { font-size: 17px; font-weight: 620; color: var(--wb-ink-strong); }
+.wb-view-title { font-size: 18px; letter-spacing: -0.01em; font-weight: 620; color: var(--wb-ink-strong); }
 .wb-view-count { font-family: var(--font-mono); font-size: 11.5px; color: var(--wb-muted); margin-left: 2px; }
 .wb-vdiv { width: 1px; height: 15px; background: var(--wb-divider); margin: 0 5px; }
 .wb-quick-actions { display: inline-flex; align-items: center; gap: 3px; }
@@ -1216,7 +1167,7 @@
 .wb-note-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border-radius: 4px; background: var(--wb-accent-soft); border: 0.8px solid var(--wb-divider); font-size: 9.5px; font-weight: 500; color: var(--wb-ink-sec); }
 .wb-note-chars { font-family: var(--font-mono); font-size: 9.5px; color: var(--wb-muted); }
 .wb-note-body { flex: 1; padding: 6px 8px; background: var(--wb-editor-bg); overflow: hidden; }
-.wb-note-clamp { font-size: 10.5px; line-height: 15px; max-height: 45px; color: var(--wb-ink); opacity: 0.88; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-note-clamp { font-size: 11.5px; line-height: 16px; max-height: 48px; color: var(--wb-ink); opacity: 0.88; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wb-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .wb-hover-bar {
@@ -1697,3 +1648,13 @@
     border-radius: 99px;
   }
 }
+
+/* Round-2 causal demo helpers */
+.sp-scanline{position:absolute;left:6%;right:6%;height:2px;background:#6ee7b7;box-shadow:0 0 12px rgba(110,231,183,.75);opacity:0;pointer-events:none;z-index:6}
+.sp-cap-cursor{position:absolute;width:14px;height:14px;border-left:2px solid #fafafa;border-top:2px solid #fafafa;opacity:0;pointer-events:none;z-index:7;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.sp-md-threshold{position:absolute;right:10px;bottom:34px;padding:3px 8px;border-radius:6px;background:#e5e5e5;color:#121212;font:600 10px var(--font-mono);opacity:0;transform:translateY(4px);transition:opacity 260ms var(--sp-ease-out),transform 260ms var(--sp-ease-out);pointer-events:none;z-index:8}
+.sp-md-threshold.is-on{opacity:1;transform:translateY(0)}
+.sp-pin-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:3px 9px;border-radius:99px;background:rgba(18,18,18,.82);border:1px solid #3a3a3a;color:#e5e5e5;font:11px var(--font-mono);white-space:nowrap;opacity:0;transition:opacity 260ms var(--sp-ease-out);pointer-events:none}
+.sp-pin-hint.is-on{opacity:1}
+.mob-act{transition:opacity 520ms var(--sp-ease-out),transform 520ms var(--sp-ease-quint)}
+.mob-act:not(.is-active){transform:translateY(10px)}

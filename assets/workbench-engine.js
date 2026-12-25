@@ -40,7 +40,7 @@
       saveWorkspace: '+ 存为工作区', saveWsTitle: '保存当前图钉为工作区',
       saveWsDefaultName: '核心联调现场', saveWsConfirm: '保存', saveWsCancel: '取消',
       wsRestore: '恢复', wsActiveLabel: '收起', wsMetaPins: '个图钉', wsMetaDocs: '篇文档', wsMetaNotes: '条便签', wsJustNow: '刚刚',
-      themeMenuTitle: '外观主题', themeDefault: '默认浅色玻璃', themePureLight: '纯白', themeDark: '夜间',
+      themeMenuTitle: '外观主题', themePureLight: '纯白', themeDark: '黑曜石（默认）',
       capRect: '矩形', capEllipse: '椭圆', capPen: '画笔', capArrow: '箭头', capText: '文字', capMosaic: '马赛克',
       capUndo: '撤销', capRedo: '重做', capSave: '保存', capPin: '钉住', capCancel: '取消', capDone: '完成',
       emptySearch: '未找到匹配的记录',
@@ -65,7 +65,7 @@
       saveWorkspace: '+ Save Workspace', saveWsTitle: 'Save active pins as workspace',
       saveWsDefaultName: 'Core Debug Session', saveWsConfirm: 'Save', saveWsCancel: 'Cancel',
       wsRestore: 'Restore', wsActiveLabel: 'Close', wsMetaPins: 'pins', wsMetaDocs: 'doc', wsMetaNotes: 'note', wsJustNow: 'Just now',
-      themeMenuTitle: 'Appearance', themeDefault: 'Default Glass', themePureLight: 'Pure White', themeDark: 'Dark',
+      themeMenuTitle: 'Appearance', themePureLight: 'Pure White', themeDark: 'Obsidian (Default)',
       capRect: 'Rectangle', capEllipse: 'Ellipse', capPen: 'Pen', capArrow: 'Arrow', capText: 'Text', capMosaic: 'Mosaic',
       capUndo: 'Undo', capRedo: 'Redo', capSave: 'Save', capPin: 'Pin', capCancel: 'Cancel', capDone: 'Done',
       emptySearch: 'No matching items',
@@ -267,7 +267,6 @@
 
         '<div class="wb-theme-popover" id="wbThemePopover">' +
           '<div class="wb-theme-head" data-wb-i18n="themeMenuTitle"></div>' +
-          '<button type="button" class="wb-theme-opt" data-wb-theme-pick="default"><span class="wb-swatch is-default"></span><span data-wb-i18n="themeDefault"></span><span class="wb-theme-check">✓</span></button>' +
           '<button type="button" class="wb-theme-opt" data-wb-theme-pick="pure-light"><span class="wb-swatch is-pure-light"></span><span data-wb-i18n="themePureLight"></span><span class="wb-theme-check">✓</span></button>' +
           '<button type="button" class="wb-theme-opt is-active" data-wb-theme-pick="dark"><span class="wb-swatch is-dark"></span><span data-wb-i18n="themeDark"></span><span class="wb-theme-check">✓</span></button>' +
         '</div>' +
